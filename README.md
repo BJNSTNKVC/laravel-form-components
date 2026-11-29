@@ -190,21 +190,14 @@ for everything it does.
 #### Search
 
 ```blade
-<x-form::search name="search" placeholder="Search placeholder" />
+<x-form::search
+    name="search"
+    placeholder="Search posts"
+/>
 ```
 
-Depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                   | label-type="row"                                                | label-type="floating"                                                  |
-|-----------------------------------------------------------------------|-----------------------------------------------------------------|------------------------------------------------------------------------|
-| ![Search Column Label Type](docs/images/components/column/Search.png) | ![Search Row Label Type](docs/images/components/row/Search.png) | ![Search Float Label Type](docs/images/components/floating/Search.gif) |
-
-Search components comes with 'Search Clearing' feature which is by default turned on.
-
-![Search Clearing](docs/images/components/Search%20Clear.gif)
-
-In case you'd like to disable it, add `search-clearing="false"` to the component. Alternatively, you can disable this feature for all Search fields through the project by setting `search_clearing` to `false`  in your published `form_components.php` file.
-
+The field shows a magnifier icon and, while it holds text, a button that clears it. See the
+[Search docs](src/Components/Search/docs/README.md) for everything it does.
 
 #### Textarea
 

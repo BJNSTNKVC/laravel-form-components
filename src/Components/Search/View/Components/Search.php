@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\Search\View\Components;
 
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
@@ -10,125 +11,129 @@ use Illuminate\View\Component;
 class Search extends Component
 {
     /**
-     * Search component name.
+     * Name the field submits its value under.
      */
-    public $name;
+    public readonly string $name;
 
     /**
-     * Search component id.
+     * Id of the input, defaulting to its name.
      */
-    public $id;
+    public readonly string $id;
 
     /**
-     * Search component title.
+     * Title naming the field, defaulting to its name.
      */
-    public $title;
+    public readonly string $title;
 
     /**
-     * Search component value.
+     * Value the input starts with, preferring old input.
      */
-    public $value;
+    public readonly ?string $value;
 
     /**
-     * Search component additional label classes.
+     * Where the title sits: column, row or floating.
      */
-    public $label;
+    public readonly string $labelType;
 
     /**
-     * Search component label type.
+     * Border style: bottom or full.
      */
-    public $labelType;
+    public readonly string $border;
 
     /**
-     * Search component border style.
+     * Corners of a full border: squared, rounded-s or rounded.
      */
-    public $border;
+    public readonly string $borderRadius;
 
     /**
-     * Search component border radius.
+     * Whether the title takes the error colour when invalid.
      */
-    public $borderRadius;
+    public readonly bool $invalidatedTitle;
 
     /**
-     * Search component Title invalidation state.
+     * Whether the error hides while the input holds a value.
      */
-    public $invalidatedTitle;
+    public readonly bool $interactive;
 
     /**
-     * Whether Search component errors disappear on input.
+     * Whether the icon is shown.
      */
-    public bool $interactive;
+    public readonly bool $showIcon;
 
     /**
-     * Search component icon visibility state.
+     * Whether the button clearing the search renders.
      */
-    public $showIcon;
+    public readonly bool $searchClearing;
 
     /**
-     * @var bool Determine Search component clearing state.
+     * Markup of the button icon that clears the search.
      */
-    public $searchClearing;
+    public readonly string $searchClearIcon;
 
     /**
-     * @var string Search component 'clear' icon.
+     * Markup of the icon shown beside the value.
      */
-    public $searchClearIcon;
-
-    /**
-     * Search component icon.
-     */
-    public $icon;
+    public readonly string $icon;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($name, $id = null, $title = null, $value = null, $label = null, $labelType = null, $border = null, $borderRadius = null, $invalidatedTitle = null, bool|string|null $interactive = null, $showIcon = null, $searchClearing = null, $icon = null)
-    {
+    public function __construct(
+        string $name,
+        ?string $id = null,
+        ?string $title = null,
+        ?string $value = null,
+        /**
+         * Extra classes for the label wrapping the field.
+         */
+        public readonly ?string $label = null,
+        ?string $labelType = null,
+        ?string $border = null,
+        ?string $borderRadius = null,
+        bool|string|null $invalidatedTitle = null,
+        bool|string|null $interactive = null,
+        bool|string|null $showIcon = null,
+        bool|string|null $searchClearing = null,
+        ?string $icon = null,
+    ) {
         $this->name = Str::slug($name, '_');
         $this->id = $id ?: $this->name;
-        $this->title = $title ?: Str::title($name);
-        $this->value = old($this->name) ?: $value;
-        $this->label = $label;
-        $this->labelType = $labelType ?: config('form_components.label_type');
-        $this->border = $border ?: config('form_components.border');
-        $this->borderRadius = $borderRadius ?: config('form_components.radius');
-        $this->invalidatedTitle = filter_var($invalidatedTitle ?: config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
-        $this->interactive = filter_var($interactive ?: config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
-        $this->showIcon = filter_var($showIcon ?: config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
-        $this->searchClearing = filter_var($searchClearing ?: config('form_components.search_clearing'), FILTER_VALIDATE_BOOLEAN);
-        $this->searchClearIcon = $this->renderIcon(config('form_components.icons.search.clear'));
-        $this->icon = $this->renderIcon($icon ?: config('form_components.icons.search.icon'));
+        $this->title = $title ?: Str::headline($name);
+        $this->value = is_string($old = old($this->name)) ? $old : $value;
+        $this->labelType = $labelType ?: config()->string('form_components.label_type');
+        $this->border = $border ?: config()->string('form_components.border');
+        $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
+        $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
+        $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
+        $this->showIcon = filter_var($showIcon ?? config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
+        $this->searchClearing = filter_var($searchClearing ?? config('form_components.search_clearing'), FILTER_VALIDATE_BOOLEAN);
+        $this->searchClearIcon = $this->markup(config()->string('form_components.icons.search.clear', ''));
+        $this->icon = $this->markup($icon ?: config()->string('form_components.icons.search.icon', ''));
     }
 
     /**
-     * Render component icon depending on the type.
-     *
-     *
-     * @return false|string
+     * Markup of an icon given as markup, image or SVG file.
      */
-    public function renderIcon(?string $icon)
+    private function markup(string $icon): string
     {
-        // If an icon is a 'svg' file, and it's not part of 'image_formats' array, render an icon as '<svg>'.
-        if (Str::contains($icon, '.svg') && ! in_array('.svg', config('form_components.image_formats'))) {
-            return file_get_contents($icon);
+        /** @var list<string> $formats */
+        $formats = config()->array('form_components.image_formats', []);
+
+        if (Str::contains($icon, '.svg') && ! in_array('.svg', $formats, true)) {
+            return (string) file_get_contents($icon);
         }
 
-        // If an icon is part of 'image_formats' array, render an icon as '<img>'
-        if (Str::contains($icon, config('form_components.image_formats'))) {
-            return '<img src="'.$icon.'" alt="">';
+        if (Str::contains($icon, $formats)) {
+            return '<img src="'.e($icon).'" alt="">';
         }
 
         return $icon;
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::search');
     }
