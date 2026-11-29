@@ -202,35 +202,14 @@ The field shows a magnifier icon and, while it holds text, a button that clears 
 #### Textarea
 
 ```blade
-<x-form::textarea name="textarea" placeholder="Textarea placeholder" />
+<x-form::textarea
+    name="bio"
+    auto-expand="true"
+/>
 ```
 
-Depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                       | label-type="row"                                                    | label-type="floating"                                                      |
-|---------------------------------------------------------------------------|---------------------------------------------------------------------|----------------------------------------------------------------------------|
-| ![Textarea Column Label Type](docs/images/components/column/Textarea.png) | ![Textarea Row Label Type](docs/images/components/row/Textarea.png) | ![Textarea Float Label Type](docs/images/components/floating/Textarea.gif) |
-
-In case the field was not valid, depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                                | label-type="row"                                                             |
-|------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| ![Textarea Column Label Error](docs/images/components/column/Textarea%20Error.png) | ![Textarea Row Label Error](docs/images/components/row/Textarea%20Error.png) |
-
-Textarea component comes with an option to auto-expand when typing which is by default turned off. In order to have it
-enable, use the following syntax:
-
-```blade
-<x-form::textarea name="textarea" placeholder="Textarea placeholder" auto-expand="true" />
-```
-
-Depending on the `label-type` choice, component will display following behaviour:
-
-| label-type="column"                                                                        | label-type="row"                                                                     |
-|--------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|
-| ![Textarea Column Auto Expand](docs/images/components/column/Textarea%20Auto%20Expand.gif) | ![Textarea Row Auto Expand](docs/images/components/row/Textarea%20Auto%20Expand.gif) |
-
-In case you wish auto expansion to be a default behaviour for all Textarea components, set `auto_expand` to `true`  in your published `form_components.php` file.
+The field takes longer text and, with `auto-expand` on, grows to fit it. See the
+[Textarea docs](src/Components/Textarea/docs/README.md) for everything it does.
 
 #### Select
 

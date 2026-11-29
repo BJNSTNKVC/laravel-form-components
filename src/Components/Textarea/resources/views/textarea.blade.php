@@ -32,16 +32,17 @@
             'fc:pr-10' => $hasIcon && ! $bottom,
             'fc:pr-6' => $hasIcon && $bottom,
             'fc:focus:placeholder:text-transparent' => $labelType === 'floating',
+        ])->merge([
+            'placeholder' => $title,
+            'rows' => 2,
         ]) }}
         id="{{ $id }}"
         name="{{ $name }}"
-        placeholder="{{ $title ?: Str::title($name) }}"
-        rows="2"
         aria-labelledby="{{ $id }}-title"
         @error($name) aria-invalid="true" @enderror
         @error($name) aria-describedby="{{ $id }}-error" @enderror
         x-ref="textarea"
-    >{!! $value !!}</textarea>
+    >{{ $value }}</textarea>
 
     @if($notched)
         <fieldset
@@ -55,7 +56,9 @@
                 'fc:rounded-pill' => $borderRadius === 'rounded',
             ])
         >
-            <legend><span class="fc:px-2">{!! $title !!}</span></legend>
+            <legend>
+                <span class="fc:px-2">{{ $title }}</span>
+            </legend>
         </fieldset>
     @endif
 
@@ -73,7 +76,7 @@
         ])
         id="{{ $id }}-title"
     >
-        {!! $title !!}
+        {{ $title }}
     </span>
 
     @if($hasIcon)
