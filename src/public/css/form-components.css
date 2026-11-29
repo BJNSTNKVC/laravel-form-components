@@ -207,7 +207,7 @@
   border-color: transparent;
 }
 .fc\:bg-field {
-  background-color: var(--fc-field, Field);
+  background-color: var(--fc-field, transparent);
 }
 .fc\:bg-muted\/20 {
   background-color: var(--fc-muted, oklch(55.3% 0.013 58.071));
@@ -510,7 +510,7 @@
 }
 .fc\:before\:bg-field::before {
   content: var(--tw-content);
-  background-color: var(--fc-field, Field);
+  background-color: var(--fc-field, transparent);
 }
 .fc\:before\:content-\[\'\'\]::before {
   --tw-content: '';
