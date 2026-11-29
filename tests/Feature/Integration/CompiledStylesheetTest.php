@@ -79,7 +79,7 @@ class CompiledStylesheetTest extends TestCase
     {
         yield 'primary' => ['--fc-primary', 'light-dark(#000, #fff)'];
         yield 'primary foreground' => ['--fc-primary-foreground', 'light-dark(#fff, #000)'];
-        yield 'field' => ['--fc-field', 'Field'];
+        yield 'field' => ['--fc-field', 'transparent'];
         yield 'field foreground' => ['--fc-field-foreground', 'FieldText'];
         yield 'danger' => ['--fc-danger', 'light-dark(oklch(57.7% 0.245 27.325), oklch(70.4% 0.191 22.216))'];
         yield 'muted' => ['--fc-muted', 'oklch(55.3% 0.013 58.071)'];

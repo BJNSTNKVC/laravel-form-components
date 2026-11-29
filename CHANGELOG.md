@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Component views are named `form-components::<name>` instead of `form-components::form.<name>`.
 - Component styles are rebuilt on Tailwind CSS 4 as `fc:` prefixed utility classes in each component's template, compiled into the shipped stylesheet. It has no preflight or unprefixed classes and keeps its utilities out of cascade layers, so it never resets or clashes with an app's own styles, Tailwind included.
 - Focused fields no longer glow around their border.
+- Fields have no fill of their own and show the page behind them in light and dark mode, leaving their border and text to mark them. Set `--fc-field` to give them one.
 - Fields and buttons use the font of the page instead of the browser's form font.
 - Checked switches, checkboxes and radios take the brand colour, black by default, instead of green and the browser's blue.
 - The Textarea component's `autoexpand` attribute is renamed to `auto-expand`.

@@ -91,7 +91,7 @@ class ThemeTest extends TestCase
             $this->assertSame('rgb(255, 255, 255)', $this->style($browser, 'button[type="submit"]', 'color'));
             $this->assertSame('rgb(0, 0, 0)', $this->style($browser, 'label[for="checkbox_switch"] i', 'background-color'));
             $this->assertSame('rgb(0, 0, 0)', $this->style($browser, 'input[name="checkbox"]', 'accent-color'));
-            $this->assertSame('rgb(255, 255, 255)', $this->style($browser, 'input[name="input_column_squared"]', 'background-color'));
+            $this->assertSame('rgba(0, 0, 0, 0)', $this->style($browser, 'input[name="input_column_squared"]', 'background-color'));
             $this->assertSame('rgb(0, 0, 0)', $this->style($browser, 'input[name="input_column_squared"]', 'color'));
             $this->assertSame('oklch(0.577 0.245 27.325)', $this->style($browser, 'label[for="input_error"] [role="alert"]', 'color'));
         });
@@ -164,7 +164,7 @@ class ThemeTest extends TestCase
         $this->assertSame('rgb(255, 255, 255)', $this->style($browser, 'button[type="submit"]', 'background-color'));
         $this->assertSame('rgb(0, 0, 0)', $this->style($browser, 'button[type="submit"]', 'color'));
         $this->assertStyleSettles($browser, 'label[for="checkbox_switch"] i', 'background-color', 'rgb(255, 255, 255)');
-        $this->assertNotSame('rgb(255, 255, 255)', $this->style($browser, 'input[name="input_column_squared"]', 'background-color'));
+        $this->assertSame('rgba(0, 0, 0, 0)', $this->style($browser, 'input[name="input_column_squared"]', 'background-color'));
         $this->assertSame('oklch(0.704 0.191 22.216)', $this->style($browser, 'label[for="input_error"] [role="alert"]', 'color'));
     }
 }

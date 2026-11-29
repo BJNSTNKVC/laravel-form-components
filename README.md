@@ -652,7 +652,7 @@ them in your own stylesheet, in any order relative to the components' one:
 |---------------------------|-------------------------------------------------------------|-----------------------------|
 | `--fc-primary`            | Button background, checked switches, checkboxes and radios  | Black, white in dark mode   |
 | `--fc-primary-foreground` | Button text and the knob of a checked switch                | White, black in dark mode   |
-| `--fc-field`              | Field background                                            | The browser's field colour  |
+| `--fc-field`              | Field background                                            | Transparent                 |
 | `--fc-field-foreground`   | Field text and border                                       | The browser's field text    |
 | `--fc-danger`             | Validation errors and invalid fields                        | Red, lighter in dark mode   |
 | `--fc-muted`              | Disabled buttons and unchecked switches                     | Grey                        |
