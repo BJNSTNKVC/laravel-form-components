@@ -141,6 +141,15 @@ All other attributes wil be merged directly on to the HTML component element.
 The form adds the CSRF token and, for `PUT`, `PATCH` and `DELETE`, the `_method` field. See the
 [Base docs](src/Components/Base/docs/README.md) for everything it does.
 
+#### Error
+
+```blade
+<x-form::error name="email" />
+```
+
+Every field shows its own validation messages, so use it to show a field's messages somewhere else on the page. See the
+[Error docs](src/Components/Error/docs/README.md) for everything it does.
+
 #### Input
 
 ```blade

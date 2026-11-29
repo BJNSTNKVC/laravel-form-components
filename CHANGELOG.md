@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Every field tells assistive technology its title, whether it is invalid and which error belongs to it. The control is named after its title, and an invalid control is marked with `aria-invalid` and described by its error, staying in step as interactive errors hide and return.
 - Text the components show on their own, such as the Password and Search button names and the number of files a File field shows, comes from translation files under the `form-components` namespace, which apps can publish with the `form-lang` tag to change or translate.
 - A docs page for the Base component.
+- A docs page for the Error component.
 
 ### Changed
 

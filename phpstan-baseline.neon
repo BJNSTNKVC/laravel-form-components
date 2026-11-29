@@ -782,18 +782,6 @@ parameters:
 			path: src/Components/Email/View/Components/Email.php
 
 		-
-			message: '#^Method Bjnstnkvc\\FormComponents\\Components\\Error\\View\\Components\\Error\:\:__construct\(\) has parameter \$name with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Components/Error/View/Components/Error.php
-
-		-
-			message: '#^Property Bjnstnkvc\\FormComponents\\Components\\Error\\View\\Components\\Error\:\:\$name has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Components/Error/View/Components/Error.php
-
-		-
 			message: '#^Method Bjnstnkvc\\FormComponents\\Components\\File\\View\\Components\\File\:\:__construct\(\) has parameter \$border with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1

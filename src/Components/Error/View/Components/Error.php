@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\Error\View\Components;
 
 use Illuminate\Contracts\View\View;
@@ -8,26 +10,19 @@ use Illuminate\View\Component;
 class Error extends Component
 {
     /**
-     * Error component name.
-     */
-    public $name;
-
-    /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($name)
-    {
-        $this->name = $name;
-    }
+    public function __construct(
+        /**
+         * Field whose validation messages the component shows.
+         */
+        public readonly string $name
+    ) {}
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|\Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::error');
     }
