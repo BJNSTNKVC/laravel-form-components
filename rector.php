@@ -20,7 +20,6 @@ return RectorConfig::configure()
         __DIR__.'/src/Components/DateTime/View/Components/DateTime.php',
         __DIR__.'/src/Components/Email/View/Components/Email.php',
         __DIR__.'/src/Components/File/View/Components/File.php',
-        __DIR__.'/src/Components/Input/View/Components/Input.php',
         __DIR__.'/src/Components/Password/View/Components/Password.php',
         __DIR__.'/src/Components/Radio/View/Components/Radio.php',
         __DIR__.'/src/Components/Search/View/Components/Search.php',

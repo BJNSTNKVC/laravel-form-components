@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Text the components show on their own, such as the Password and Search button names and the number of files a File field shows, comes from translation files under the `form-components` namespace, which apps can publish with the `form-lang` tag to change or translate.
 - A docs page for the Base component.
 - A docs page for the Error component.
+- A docs page for the Input component.
 
 ### Changed
 
@@ -42,6 +43,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Field icons are hidden from screen readers, and image icons have an empty `alt` instead of one like "Email icon".
 - The text showing a File field's chosen files is left out of the tab order and hidden from screen readers, which hear the file input instead.
 - The Base component's `action` is optional, so a form without one submits to the current URL, and its `action` and `id` reach the `<form>` as plain attributes.
+- An Input without a `title` takes it from its name in headline case, e.g. `First Name` for `first_name` instead of `First_name`.
+- Input titles are escaped like the rest of the field. Pass an `HtmlString` to keep markup in a title.
+- A `type` or `placeholder` given to an Input replaces its own instead of rendering a second attribute.
 
 ### Fixed
 
@@ -57,6 +61,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Base components sending `GET` leave out the CSRF token, so it no longer ends up in the URL.
 - The Base component reads `method` in any letter case, so `method="get"` sends a `GET` form instead of spoofing it as `POST`.
 - A Base component without an `id` no longer renders an empty `id` attribute.
+- An Input bound with `:interactive="false"`, `:invalidated-title="false"` or `:show-icon="false"` turns the switch off instead of falling back to the config.
+- An Input shows old input of `0` instead of its `value`.
+- An Input's image icon escapes its path in the `src` attribute.
 
 ### Removed
 
@@ -66,6 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `form-styles` and `form-resources` publish tags and the `publish_path` config value, as the package serves its own stylesheet.
 - The `renderVisibilityIcon()` method of the Password component and the `renderSearchIcon()` method of the Search component, as their icons no longer need a class injected.
 - The `fc-form` class on the Base component, which only served the old stylesheet.
+- The public `renderIcon()` method of the Input component, which only prepared its icon.
 
 ## [1.5.1] - 2023-02-25
 
