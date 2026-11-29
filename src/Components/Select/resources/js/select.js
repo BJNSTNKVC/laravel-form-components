@@ -39,19 +39,7 @@ export default () => ({
      * @return { void }
      */
     addEventListeners() {
-        this.$select.addEventListener('input', () => {
-            this.mirror();
-            this.validate();
-        });
-    },
-
-    /**
-     * Copy the current value into the value attribute styles rely on.
-     *
-     * @return { void }
-     */
-    mirror() {
-        this.$select.setAttribute('value', this.$select.value);
+        this.$select.addEventListener('input', () => this.validate());
     },
 
     /**
