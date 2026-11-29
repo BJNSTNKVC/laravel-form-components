@@ -309,20 +309,14 @@ In case the field was not valid, depending on the `label-type` choice, component
 #### Checkbox
 
 ```blade
-<x-form::checkbox name="checkbox" />
+<x-form::checkbox
+    name="newsletter"
+    checked
+/>
 ```
 
-Depending on the `position` choice, component will look as follows:
-
-| position="left"                                                                | position="center"                                                                  |
-|--------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| ![Checkbox Position Left](docs/images/components/checkbox/Position%20Left.png) | ![Checkbox Position Center](docs/images/components/checkbox/Position%20Center.png) |
-
-In case the field was not valid, depending on the `position` choice, component will look as follows:
-
-| position="left"                                                                              | position="center"                                                                                |
-|----------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|
-| ![Checkbox Position Left Error](docs/images/components/checkbox/Position%20Left%20Error.png) | ![Checkbox Position Center Error](docs/images/components/checkbox/Position%20Center%20Error.png) |
+The field is a switch or a plain checkbox, centred or on the left. See the
+[Checkbox docs](src/Components/Checkbox/docs/README.md) for everything it does.
 
 #### Radio
 
