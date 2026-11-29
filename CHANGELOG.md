@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Base component.
 - A docs page for the Error component.
 - A docs page for the Input component.
+- A docs page for the Email component.
 
 ### Changed
 
@@ -46,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An Input without a `title` takes it from its name in headline case, e.g. `First Name` for `first_name` instead of `First_name`.
 - Input titles are escaped like the rest of the field. Pass an `HtmlString` to keep markup in a title.
 - A `type` or `placeholder` given to an Input replaces its own instead of rendering a second attribute.
+- An Email field takes its title from its name in headline case and escapes it like an Input, and a `type` or `placeholder` given to it replaces its own.
 
 ### Fixed
 
@@ -64,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An Input bound with `:interactive="false"`, `:invalidated-title="false"` or `:show-icon="false"` turns the switch off instead of falling back to the config.
 - An Input shows old input of `0` instead of its `value`.
 - An Input's image icon escapes its path in the `src` attribute.
+- The Email component gets the same fixes: bound `false` switches turn off, old input of `0` shows, and image icon paths are escaped.
 
 ### Removed
 
@@ -74,6 +77,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `renderVisibilityIcon()` method of the Password component and the `renderSearchIcon()` method of the Search component, as their icons no longer need a class injected.
 - The `fc-form` class on the Base component, which only served the old stylesheet.
 - The public `renderIcon()` method of the Input component, which only prepared its icon.
+- The public `renderIcon()` method of the Email component, for the same reason.
 
 ## [1.5.1] - 2023-02-25
 
