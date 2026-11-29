@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Search component.
 - A docs page for the Textarea component.
 - A docs page for the Select component.
+- A docs page for the Checkbox component.
 
 ### Changed
 
@@ -61,6 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Select's `values` given as an array or collection keep their keys as option values instead of turning them into slugs, and only the first colon of an option written as text separates its value, so its text can hold more.
 - A Select's `default` chooses the option whose text it matches exactly instead of treating it as a wildcard pattern.
 - A Select with `show-icon="false"` hides its arrow and shows the browser's own instead of ignoring the switch.
+- A Checkbox field takes its title from its name in headline case and escapes it like an Input.
 
 ### Fixed
 
@@ -89,6 +91,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Select written with `values` as text chooses the submitted option again after a failed submission, instead of falling back to its `default`.
 - A `multiple` Select submits every chosen option under `name[]` and chooses them all again after a failed submission, instead of submitting only one.
 - A Select's data attribute values are quoted, so a value with a space no longer breaks the option.
+- The Checkbox component gets the same fix for bound `false` switches, including `:switch="false"`, which draws a plain checkbox instead of falling back to the config.
+- A Checkbox given `checked` shows what was submitted after a failed submission, staying unchecked when people unchecked it, instead of checking itself again.
+- A Checkbox switch on the left no longer covers the start of its error, and a centred switch sits in the middle of its container.
 
 ### Removed
 
@@ -105,6 +110,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The public `renderIcon()` method of the Textarea component, for the same reason.
 - The public `renderIcon()` method of the Select component, for the same reason.
 - The `value` attribute the Select component put on its `<select>`, which HTML doesn't define.
+- The public `value` property of the Checkbox component, which only held whether old input checked it.
 
 ## [1.5.1] - 2023-02-25
 

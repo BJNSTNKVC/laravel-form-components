@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\Checkbox\View\Components;
 
 use Illuminate\Contracts\View\View;
@@ -9,80 +11,76 @@ use Illuminate\View\Component;
 class Checkbox extends Component
 {
     /**
-     * Checkbox component name.
+     * Name the field submits its value under.
      */
-    public $name;
+    public readonly string $name;
 
     /**
-     * Checkbox component title.
+     * Title naming the field, defaulting to its name.
      */
-    public $title;
+    public readonly string $title;
 
     /**
-     * Checkbox component id.
+     * Id of the checkbox, defaulting to its name.
      */
-    public $id;
+    public readonly string $id;
 
     /**
-     * Checkbox component value.
+     * Where the field sits: left or center.
      */
-    public $value;
+    public readonly string $position;
 
     /**
-     * Checkbox component position.
+     * Whether the title takes the error colour when invalid.
      */
-    public $position;
+    public readonly bool $invalidatedTitle;
 
     /**
-     * Checkbox component additional abel classes.
+     * Whether the error hides while the checkbox is checked.
      */
-    public $label;
+    public readonly bool $interactive;
 
     /**
-     * Checkbox component Title invalidation state.
+     * Whether the checkbox is drawn as a switch.
      */
-    public $invalidatedTitle;
+    public readonly bool $switch;
 
     /**
-     * Whether Checkbox component errors disappear on input.
+     * Whether the checkbox starts checked, preferring old input.
      */
-    public bool $interactive;
-
-    /**
-     * Checkbox component style.
-     */
-    public $switch;
-
-    /**
-     * Checkbox component checked status.
-     */
-    public $checked;
+    public readonly bool $checked;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($name, $title = null, $id = null, $position = null, $label = null, $invalidatedTitle = null, bool|string|null $interactive = null, $switch = null, $checked = null)
-    {
+    public function __construct(
+        string $name,
+        ?string $title = null,
+        ?string $id = null,
+        ?string $position = null,
+        /**
+         * Extra classes for the label wrapping the field.
+         */
+        public readonly ?string $label = null,
+        bool|string|null $invalidatedTitle = null,
+        bool|string|null $interactive = null,
+        bool|string|null $switch = null,
+        bool|string|null $checked = null,
+    ) {
         $this->name = Str::slug($name, '_');
-        $this->title = $title ?: Str::title($name);
+        $this->title = $title ?: Str::headline($name);
         $this->id = $id ?: $this->name;
-        $this->value = old($this->name) ? 'checked' : null;
-        $this->position = $position ?: config('form_components.position');
-        $this->label = $label;
-        $this->invalidatedTitle = filter_var($invalidatedTitle ?: config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
-        $this->interactive = filter_var($interactive ?: config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
-        $this->switch = filter_var($switch ?: config('form_components.switch'), FILTER_VALIDATE_BOOLEAN);
-        $this->checked = filter_var($checked, FILTER_VALIDATE_BOOLEAN);
+        $this->position = $position ?: config()->string('form_components.position');
+        $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
+        $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
+        $this->switch = filter_var($switch ?? config('form_components.switch'), FILTER_VALIDATE_BOOLEAN);
+        $this->checked = request()->old() ? request()->old($this->name) !== null : filter_var($checked, FILTER_VALIDATE_BOOLEAN);
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|\Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::checkbox');
     }

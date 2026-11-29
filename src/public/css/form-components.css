@@ -161,6 +161,9 @@
 .fc\:grid-cols-\[116px_16px\] {
   grid-template-columns: 116px 16px;
 }
+.fc\:grid-cols-\[116px_38px\] {
+  grid-template-columns: 116px 38px;
+}
 .fc\:grid-cols-\[min-content_1fr\] {
   grid-template-columns: min-content 1fr;
 }
