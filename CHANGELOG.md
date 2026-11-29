@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Email component.
 - A docs page for the Password component.
 - A docs page for the Search component.
+- A docs page for the Textarea component.
 
 ### Changed
 
@@ -52,6 +53,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An Email field takes its title from its name in headline case and escapes it like an Input, and a `type` or `placeholder` given to it replaces its own.
 - A Password field does the same with its title, `type` and `placeholder`.
 - A Search field does the same with its title, `type` and `placeholder`.
+- A Textarea field does the same with its title and `placeholder`, and a `rows` given to it replaces its own.
+- An auto-expanding Textarea fits the text it starts with, such as old input, when the page loads instead of only once typed in.
 
 ### Fixed
 
@@ -74,6 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Password component gets them too, including `:password-visibility="false"`, which turns the show and hide button off instead of falling back to the config.
 - A Password field's lock icon is hidden from screen readers, like the other field icons.
 - The Search component gets the same fixes, including `:search-clearing="false"`, which turns the clear button off instead of falling back to the config, and its magnifier icon is hidden from screen readers too.
+- The Textarea component gets the same fixes, including `:auto-expand="false"`, which keeps the textarea's height instead of falling back to the config.
+- A Textarea's value is escaped, so text from the request can no longer close the textarea and add markup to the page.
 
 ### Removed
 
@@ -87,6 +92,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The public `renderIcon()` method of the Email component, for the same reason.
 - The public `renderIcon()` method of the Password component, for the same reason.
 - The public `renderIcon()` method of the Search component, for the same reason.
+- The public `renderIcon()` method of the Textarea component, for the same reason.
 
 ## [1.5.1] - 2023-02-25
 
