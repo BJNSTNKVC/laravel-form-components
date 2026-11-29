@@ -32,11 +32,12 @@
             'fc:pr-[70px]' => $hasIcon && $passwordVisibility && ! $bottom,
             'fc:pr-12' => $hasIcon && $passwordVisibility && $bottom,
             'fc:focus:placeholder:text-transparent' => $labelType === 'floating',
+        ])->merge([
+            'type' => 'password',
+            'placeholder' => $title,
         ]) }}
-        type="password"
         id="{{ $id }}"
         name="{{ $name }}"
-        placeholder="{{ $title ?: Str::title($name) }}"
         value="{{ $value }}"
         aria-labelledby="{{ $id }}-title"
         @error($name) aria-invalid="true" @enderror
@@ -56,7 +57,9 @@
                 'fc:rounded-pill' => $borderRadius === 'rounded',
             ])
         >
-            <legend><span class="fc:px-2">{!! $title !!}</span></legend>
+            <legend>
+                <span class="fc:px-2">{{ $title }}</span>
+            </legend>
         </fieldset>
     @endif
 
@@ -74,7 +77,7 @@
         ])
         id="{{ $id }}-title"
     >
-        {!! $title !!}
+        {{ $title }}
     </span>
 
     @if($hasIcon || $passwordVisibility)
@@ -107,7 +110,12 @@
                 </button>
             @endif
             @if($hasIcon)
-                {!! $icon !!}
+                <span
+                    class="fc:flex fc:justify-center fc:*:fill-current"
+                    aria-hidden="true"
+                >
+                    {!! $icon !!}
+                </span>
             @endif
         </span>
     @endif
