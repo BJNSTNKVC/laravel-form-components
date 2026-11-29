@@ -43,7 +43,7 @@ abstract class TestCase extends Testbench
     /**
      * Validation errors shown on the page, keyed by field name.
      *
-     * @return array<string, string>
+     * @return array<string, string|list<string>>
      */
     protected function errors(): array
     {
