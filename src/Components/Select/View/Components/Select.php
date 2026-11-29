@@ -1,190 +1,227 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\Select\View\Components;
 
-use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
+use Stringable;
 
 class Select extends Component
 {
     /**
-     * Select component name.
+     * Name the field submits its value under.
      */
-    public $name;
+    public readonly string $name;
 
     /**
-     * Select component id.
+     * Id of the select, defaulting to its name.
      */
-    public $id;
+    public readonly string $id;
 
     /**
-     * Select component title.
+     * Title naming the field, defaulting to its name.
      */
-    public $title;
+    public readonly string $title;
 
     /**
-     * Select component value.
+     * Options the select offers, in order.
+     *
+     * @var list<array{value: string, label: string, data: string|null, selected: bool}>
      */
-    public $values;
+    public readonly array $options;
 
     /**
-     * A base Model to iterate through.
+     * Where the title sits: column, row or floating.
      */
-    public $model;
+    public readonly string $labelType;
 
     /**
-     * A Model key.
+     * Border style: bottom or full.
      */
-    public $modelKey;
+    public readonly string $border;
 
     /**
-     * A Model value.
+     * Corners of a full border: squared, rounded-s or rounded.
      */
-    public $modelValue;
+    public readonly string $borderRadius;
 
     /**
-     * A Model JavaScript data attribute.
+     * Whether the title takes the error colour when invalid.
      */
-    public $jsDataKey;
+    public readonly bool $invalidatedTitle;
 
     /**
-     * A Model JavaScript key.
+     * Whether the error hides while an option is chosen.
      */
-    public $jsDataValue;
+    public readonly bool $interactive;
 
     /**
-     * Select component placeholder.
+     * Whether the icon is shown.
      */
-    public $placeholder;
+    public readonly bool $showIcon;
 
     /**
-     * Select component additional label classes.
+     * Markup of the icon shown at the end of the select.
      */
-    public $label;
-
-    /**
-     * Select component label type.
-     */
-    public $labelType;
-
-    /**
-     * Select component border style.
-     */
-    public $border;
-
-    /**
-     * Select component border radius.
-     */
-    public $borderRadius;
-
-    /**
-     * Select component Title invalidation state.
-     */
-    public $invalidatedTitle;
-
-    /**
-     * Whether Select component errors disappear on input.
-     */
-    public bool $interactive;
-
-    /**
-     * Select component icon visibility state.
-     */
-    public $showIcon;
-
-    /**
-     * Select component icon.
-     */
-    public $icon;
-
-    /**
-     * Select component default value.
-     */
-    public $default;
+    public readonly string $icon;
 
     /**
      * Create a new component instance.
      *
-     * @return void
+     * @param  iterable<array-key, mixed>|string|null  $values
+     * @param  iterable<array-key, mixed>|null  $model
      */
-    public function __construct($name, $id = null, $title = null, $values = null, $model = null, $modelKey = null, $modelValue = null, $jsDataKey = null, $jsDataValue = null, $placeholder = null, $label = null, $labelType = null, $border = null, $borderRadius = null, $invalidatedTitle = null, bool|string|null $interactive = null, $showIcon = null, $icon = null, $default = null)
-    {
+    public function __construct(
+        string $name,
+        ?string $id = null,
+        ?string $title = null,
+        iterable|string|null $values = null,
+        ?iterable $model = null,
+        ?string $modelKey = null,
+        ?string $modelValue = null,
+        /**
+         * Name of the data attribute added to each model option.
+         */
+        public readonly ?string $jsDataKey = null,
+        ?string $jsDataValue = null,
+        /**
+         * Text of an empty first option.
+         */
+        public readonly ?string $placeholder = null,
+        /**
+         * Extra classes for the label wrapping the field.
+         */
+        public readonly ?string $label = null,
+        ?string $labelType = null,
+        ?string $border = null,
+        ?string $borderRadius = null,
+        bool|string|null $invalidatedTitle = null,
+        bool|string|null $interactive = null,
+        bool|string|null $showIcon = null,
+        ?string $icon = null,
+        ?string $default = null,
+    ) {
         $this->name = Str::slug($name, '_');
         $this->id = $id ?: $this->name;
-        $this->title = $title ?: Str::title($name);
-        $this->values = $this->toArray($values) ?: [];
-        $this->model = $model;
-        $this->modelKey = $modelKey ?: 'id';
-        $this->modelValue = $modelValue;
-        $this->jsDataKey = 'data-'.$jsDataKey.'=';
-        $this->jsDataValue = $jsDataValue;
-        $this->placeholder = $placeholder;
-        $this->label = $label;
-        $this->labelType = $labelType ?: config('form_components.label_type');
-        $this->border = $border ?: config('form_components.border');
-        $this->borderRadius = $borderRadius ?: config('form_components.radius');
-        $this->invalidatedTitle = filter_var($invalidatedTitle ?: config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
-        $this->interactive = filter_var($interactive ?: config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
-        $this->showIcon = filter_var($showIcon ?: config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
-        $this->icon = $this->renderIcon($icon ?: config('form_components.icons.select'));
-        $this->default = $default;
+        $this->title = $title ?: Str::headline($name);
+        $this->options = $this->choose(
+            $model === null ? $this->parse($values) : $this->records($model, $modelKey ?: 'id', $modelValue, $jsDataKey ? $jsDataValue : null),
+            $default,
+        );
+        $this->labelType = $labelType ?: config()->string('form_components.label_type');
+        $this->border = $border ?: config()->string('form_components.border');
+        $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
+        $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
+        $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
+        $this->showIcon = filter_var($showIcon ?? config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
+        $this->icon = $this->markup($icon ?: config()->string('form_components.icons.select', ''));
     }
 
     /**
-     * Convert String values to array.
+     * Options given as text or as an array.
+     *
+     * @param  iterable<array-key, mixed>|string|null  $values
+     * @return list<array{value: string, label: string, data: null}>
      */
-    protected function toArray($values): array
+    private function parse(iterable|string|null $values): array
     {
-        // Initialize values array.
-        $preparedValues = [];
-
-        if (is_null($values)) {
-            return [];
-        }
+        $options = [];
 
         if (is_string($values)) {
-            foreach (Str::of($values)->split('/(\s*,*\s*)*,+(\s*,*\s*)*/') as $value) {
-                $exploded = Str::of($value)->explode(':');
+            foreach (preg_split('/\s*,\s*/', trim($values), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $value) {
+                [$key, $label] = str_contains($value, ':') ? explode(':', $value, 2) : [Str::slug($value), $value];
 
-                $preparedValues[$exploded->first()] = $exploded->last();
+                $options[] = ['value' => trim($key), 'label' => trim($label), 'data' => null];
             }
 
-            return $preparedValues;
+            return $options;
         }
 
-        return $values;
+        foreach ($values ?? [] as $key => $label) {
+            $options[] = ['value' => (string) $key, 'label' => $this->text($label), 'data' => null];
+        }
+
+        return $options;
     }
 
     /**
-     * Render component icon depending on the type.
+     * Options taken from the records of a model.
      *
-     *
-     * @return false|string
+     * @param  iterable<array-key, mixed>  $model
+     * @return list<array{value: string, label: string, data: string|null}>
      */
-    public function renderIcon(?string $icon)
+    private function records(iterable $model, string $key, ?string $label, ?string $data): array
     {
-        // If an icon is a 'svg' file, and it's not part of 'image_formats' array, render an icon as '<svg>'.
-        if (Str::contains($icon, '.svg') && ! in_array('.svg', config('form_components.image_formats'))) {
-            return file_get_contents($icon);
+        $options = [];
+
+        foreach ($model as $record) {
+            $value = $this->text(data_get($record, $key));
+
+            $options[] = [
+                'value' => $value,
+                'label' => $label === null ? $value : $this->text(data_get($record, $label)),
+                'data' => $data === null ? null : $this->text(data_get($record, $data)),
+            ];
         }
 
-        // If an icon is part of 'image_formats' array, render an icon as '<img>'
-        if (Str::contains($icon, config('form_components.image_formats'))) {
-            return '<img src="'.$icon.'" alt="">';
+        return $options;
+    }
+
+    /**
+     * Mark the options chosen by old input or the default.
+     *
+     * @param  list<array{value: string, label: string, data: string|null}>  $options
+     * @return list<array{value: string, label: string, data: string|null, selected: bool}>
+     */
+    private function choose(array $options, ?string $default): array
+    {
+        $old = old($this->name);
+        $chosen = match (true) {
+            is_scalar($old) => [(string) $old],
+            is_array($old) => array_map($this->text(...), array_values($old)),
+            default => null,
+        };
+
+        return array_map(fn (array $option): array => [
+            ...$option,
+            'selected' => $chosen === null ? $default !== null && $option['label'] === $default : in_array($option['value'], $chosen, true),
+        ], $options);
+    }
+
+    /**
+     * Text of a scalar value, or empty text otherwise.
+     */
+    private function text(mixed $value): string
+    {
+        return is_scalar($value) || $value instanceof Stringable ? (string) $value : '';
+    }
+
+    /**
+     * Markup of an icon given as markup, image or SVG file.
+     */
+    private function markup(string $icon): string
+    {
+        /** @var list<string> $formats */
+        $formats = config()->array('form_components.image_formats', []);
+
+        if (Str::contains($icon, '.svg') && ! in_array('.svg', $formats, true)) {
+            return (string) file_get_contents($icon);
+        }
+
+        if (Str::contains($icon, $formats)) {
+            return '<img src="'.e($icon).'" alt="">';
         }
 
         return $icon;
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return Application|Factory|View
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::select');
     }
