@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Password component.
 - A docs page for the Search component.
 - A docs page for the Textarea component.
+- A docs page for the Select component.
 
 ### Changed
 
@@ -55,6 +56,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Search field does the same with its title, `type` and `placeholder`.
 - A Textarea field does the same with its title and `placeholder`, and a `rows` given to it replaces its own.
 - An auto-expanding Textarea fits the text it starts with, such as old input, when the page loads instead of only once typed in.
+- A Select field takes its title from its name in headline case and escapes it like an Input.
+- A floating Select title rests while the empty placeholder option is chosen, read from the chosen option instead of a `value` attribute on the `<select>`, so a select without a placeholder shows its title risen above the option it starts on.
+- A Select's `values` given as an array or collection keep their keys as option values instead of turning them into slugs, and only the first colon of an option written as text separates its value, so its text can hold more.
+- A Select's `default` chooses the option whose text it matches exactly instead of treating it as a wildcard pattern.
+- A Select with `show-icon="false"` hides its arrow and shows the browser's own instead of ignoring the switch.
 
 ### Fixed
 
@@ -79,6 +85,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Search component gets the same fixes, including `:search-clearing="false"`, which turns the clear button off instead of falling back to the config, and its magnifier icon is hidden from screen readers too.
 - The Textarea component gets the same fixes, including `:auto-expand="false"`, which keeps the textarea's height instead of falling back to the config.
 - A Textarea's value is escaped, so text from the request can no longer close the textarea and add markup to the page.
+- The Select component gets the same fixes: bound `false` switches turn off and image icon paths are escaped.
+- A Select written with `values` as text chooses the submitted option again after a failed submission, instead of falling back to its `default`.
+- A `multiple` Select submits every chosen option under `name[]` and chooses them all again after a failed submission, instead of submitting only one.
+- A Select's data attribute values are quoted, so a value with a space no longer breaks the option.
 
 ### Removed
 
@@ -93,6 +103,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The public `renderIcon()` method of the Password component, for the same reason.
 - The public `renderIcon()` method of the Search component, for the same reason.
 - The public `renderIcon()` method of the Textarea component, for the same reason.
+- The public `renderIcon()` method of the Select component, for the same reason.
+- The `value` attribute the Select component put on its `<select>`, which HTML doesn't define.
 
 ## [1.5.1] - 2023-02-25
 
