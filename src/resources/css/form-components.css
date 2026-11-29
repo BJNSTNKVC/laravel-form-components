@@ -8,7 +8,7 @@
 @theme inline reference {
     --color-primary: var(--fc-primary, light-dark(#000, #fff));
     --color-primary-foreground: var(--fc-primary-foreground, light-dark(#fff, #000));
-    --color-field: var(--fc-field, Field);
+    --color-field: var(--fc-field, transparent);
     --color-field-foreground: var(--fc-field-foreground, FieldText);
     --color-danger: var(--fc-danger, light-dark(oklch(57.7% 0.245 27.325), oklch(70.4% 0.191 22.216)));
     --color-muted: var(--fc-muted, oklch(55.3% 0.013 58.071));
