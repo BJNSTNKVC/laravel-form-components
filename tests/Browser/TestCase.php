@@ -95,7 +95,7 @@ abstract class TestCase extends Testbench
         view()->share('errors', (new ViewErrorBag)->put('default', new MessageBag($this->errors())));
 
         return view()->file(__DIR__.'/resources/views/page.blade.php', [
-            'content' => Blade::render($this->page()),
+            'content' => Blade::render($this->page(), deleteCachedView: true),
             'script' => $this->script(),
         ]);
     }
