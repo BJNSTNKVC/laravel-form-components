@@ -44,42 +44,6 @@ parameters:
 			path: src/FormComponentsServiceProvider.php
 
 		-
-			message: '#^Method Bjnstnkvc\\FormComponents\\Components\\Base\\View\\Components\\Base\:\:__construct\(\) has parameter \$action with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Components/Base/View/Components/Base.php
-
-		-
-			message: '#^Method Bjnstnkvc\\FormComponents\\Components\\Base\\View\\Components\\Base\:\:__construct\(\) has parameter \$id with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Components/Base/View/Components/Base.php
-
-		-
-			message: '#^Method Bjnstnkvc\\FormComponents\\Components\\Base\\View\\Components\\Base\:\:__construct\(\) has parameter \$method with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: src/Components/Base/View/Components/Base.php
-
-		-
-			message: '#^Property Bjnstnkvc\\FormComponents\\Components\\Base\\View\\Components\\Base\:\:\$action has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Components/Base/View/Components/Base.php
-
-		-
-			message: '#^Property Bjnstnkvc\\FormComponents\\Components\\Base\\View\\Components\\Base\:\:\$id has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Components/Base/View/Components/Base.php
-
-		-
-			message: '#^Property Bjnstnkvc\\FormComponents\\Components\\Base\\View\\Components\\Base\:\:\$method has no type specified\.$#'
-			identifier: missingType.property
-			count: 1
-			path: src/Components/Base/View/Components/Base.php
-
-		-
 			message: '#^Method Bjnstnkvc\\FormComponents\\Components\\Button\\View\\Components\\Button\:\:__construct\(\) has parameter \$borderRadius with no type specified\.$#'
 			identifier: missingType.parameter
 			count: 1

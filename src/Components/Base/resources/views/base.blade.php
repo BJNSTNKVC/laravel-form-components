@@ -1,10 +1,10 @@
 <form
-    {{ $attributes->merge(['class' => 'fc-form']) }}
-    id="{{ $id }}"
-    method="{{ $method == 'GET' ? 'GET' : 'POST' }}"
-    action="{{ $action }}"
+    {{ $attributes }}
+    method="{{ $method === 'GET' ? 'GET' : 'POST' }}"
 >
-    @csrf
+    @if($method !== 'GET')
+        @csrf
+    @endif
 
     @if(! in_array($method, ['GET', 'POST']))
         @method($method)
