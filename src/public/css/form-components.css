@@ -470,6 +470,15 @@
 :is(:where(.fc\:peer):focus-visible ~ .fc\:peer-focus-visible\:outline-primary) {
   outline-color: var(--fc-primary, light-dark(#000, #fff));
 }
+:is(:where(.fc\:peer):has(:is(option[value='']:checked)) ~ .fc\:peer-has-\[option\[value\=\'\'\]\:checked\]\:top-2\.5) {
+  top: calc(var(--fc-spacing) * 2.5);
+}
+:is(:where(.fc\:peer):has(:is(option[value='']:checked)) ~ .fc\:peer-has-\[option\[value\=\'\'\]\:checked\]\:opacity-0) {
+  opacity: 0%;
+}
+:is(:is(:where(.fc\:peer):has(:is(option[value='']:checked)) ~ .fc\:peer-has-\[option\[value\=\'\'\]\:checked\]\:\*\:max-w-\[0\.01px\]) > *) {
+  max-width: 0.01px;
+}
 :is(:where(.fc\:peer):is([value='']) ~ .fc\:peer-\[\[value\=\'\'\]\]\:top-2\.5) {
   top: calc(var(--fc-spacing) * 2.5);
 }
