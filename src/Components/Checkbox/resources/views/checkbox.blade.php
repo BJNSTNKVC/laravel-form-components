@@ -1,6 +1,8 @@
 <label
     @class([
-        "fc-form-group fc:group fc:relative fc:grid fc:items-center fc:w-fit fc:grid-cols-[116px_16px] fc:text-left fc:text-sm fc:leading-4 fc:[.fc-form-group+&]:mt-4 fc:font-base fc:dark:scheme-dark",
+        "fc-form-group fc:group fc:relative fc:grid fc:items-center fc:w-fit fc:text-left fc:text-sm fc:leading-4 fc:[.fc-form-group+&]:mt-4 fc:font-base fc:dark:scheme-dark",
+        'fc:grid-cols-[116px_16px]' => ! $switch,
+        'fc:grid-cols-[116px_38px]' => $switch,
         "fc:mr-auto fc:[grid-template-areas:'title_input_._error'] fc:*:[[role=alert]]:mt-0 fc:*:[[role=alert]]:ml-2 fc:*:[[role=alert]]:whitespace-nowrap" => $position === 'left',
         "fc:mx-auto fc:[grid-template-areas:'title_input'_'error_error'] fc:*:[[role=alert]]:whitespace-nowrap" => $position !== 'left',
         $label,
@@ -20,8 +22,7 @@
         @if($switch) role="switch" @endif
         id="{{ $id }}"
         name="{{ $name }}"
-        {{ $value }}
-        @if ($checked) checked @endif
+        @checked($checked)
         aria-labelledby="{{ $id }}-title"
         @error($name) aria-invalid="true" @enderror
         @error($name) aria-describedby="{{ $id }}-error" @enderror
@@ -42,7 +43,7 @@
         ])
         id="{{ $id }}-title"
     >
-        {!! $title !!}
+        {{ $title }}
     </span>
 
     <x-form::error
