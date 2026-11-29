@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\Base\View\Components;
 
 use Illuminate\Contracts\View\View;
@@ -8,38 +10,22 @@ use Illuminate\View\Component;
 class Base extends Component
 {
     /**
-     * Form Base component action.
+     * HTTP method the form submits with.
      */
-    public $action;
-
-    /**
-     * Form Base component ID.
-     */
-    public $id;
-
-    /**
-     * Form Base component method.
-     */
-    public $method;
+    public readonly string $method;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($action, $id = null, $method = 'POST')
+    public function __construct(string $method = 'POST')
     {
-        $this->action = $action;
-        $this->id = $id;
-        $this->method = $method;
+        $this->method = strtoupper($method);
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|\Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::base');
     }

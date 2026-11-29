@@ -130,30 +130,16 @@ All other attributes wil be merged directly on to the HTML component element.
 #### Base
 
 ```blade
-<x-form::base method="PUT" action="{{ route('email.update') }}" >
-    <x-form::email name="email" placeholder="Email placeholder" />
+<x-form::base
+    action="{{ route('profile.update') }}"
+    method="PUT"
+>
+    <x-form::input name="name" />
 </x-form::base>
 ```
 
-Depending on the `method` choice, component will automatically add `_method` token if needed. 
-
-Above will generate the following options:
-
-```html
-<form class="fc-form" method="POST" action="http://form-components.com/email/update">
-    <!-- CSRF Token -->
-    <input type="hidden" name="_token" value="9G8i7aDB0loPj25Xwwm2Smosz3yjAhY3tOrvc6P3">
-    <!-- Method Token -->
-    <input type="hidden" name="_method" value="PUT">
-    
-    <label class="fc-form-group  tg-caption" label-type="column" for="email">
-        <input class="form-group__input" placeholder="Email placeholder" type="email" id="email" name="email" value="" border="bottom" border-radius="rounded-s" with-icon="true" invalidated-title="false" interactive="false">
-        <span class="form-group__title ">Email</span>
-    </label>
-</form>
-```
-
-> Note that by default, Form Base component `method` attribute is set to `POST`.
+The form adds the CSRF token and, for `PUT`, `PATCH` and `DELETE`, the `_method` field. See the
+[Base docs](src/Components/Base/docs/README.md) for everything it does.
 
 #### Input
 

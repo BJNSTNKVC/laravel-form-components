@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `components:publish` copies a component's script into `resources/js/components/form` along with its class and view, and switches the app's Alpine registration to the copy. `components:restore` switches it back, and `--delete` removes the copied script too. `form-components:install` registers copied scripts in place of the package ones.
 - Every field tells assistive technology its title, whether it is invalid and which error belongs to it. The control is named after its title, and an invalid control is marked with `aria-invalid` and described by its error, staying in step as interactive errors hide and return.
 - Text the components show on their own, such as the Password and Search button names and the number of files a File field shows, comes from translation files under the `form-components` namespace, which apps can publish with the `form-lang` tag to change or translate.
+- A docs page for the Base component.
 
 ### Changed
 
@@ -38,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Switches stay reachable from the keyboard and screen readers, show an outline on keyboard focus, and Checkbox switches are announced as switches.
 - Field icons are hidden from screen readers, and image icons have an empty `alt` instead of one like "Email icon".
 - The text showing a File field's chosen files is left out of the tab order and hidden from screen readers, which hear the file input instead.
+- The Base component's `action` is optional, so a form without one submits to the current URL, and its `action` and `id` reach the `<form>` as plain attributes.
 
 ### Fixed
 
@@ -50,6 +52,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fields show their errors with a published Error component instead of always using the package one.
 - `components:publish` and `components:restore` clear compiled views, so components already rendered pick up a published or restored component straight away.
 - `components:restore` no longer fails when no component has been published.
+- Base components sending `GET` leave out the CSRF token, so it no longer ends up in the URL.
+- The Base component reads `method` in any letter case, so `method="get"` sends a `GET` form instead of spoofing it as `POST`.
+- A Base component without an `id` no longer renders an empty `id` attribute.
 
 ### Removed
 
@@ -58,6 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `@componentScripts` directive, the `form-scripts` publish tag and the `form-components.js` script, as apps register each field's Alpine data themselves.
 - The `form-styles` and `form-resources` publish tags and the `publish_path` config value, as the package serves its own stylesheet.
 - The `renderVisibilityIcon()` method of the Password component and the `renderSearchIcon()` method of the Search component, as their icons no longer need a class injected.
+- The `fc-form` class on the Base component, which only served the old stylesheet.
 
 ## [1.5.1] - 2023-02-25
 
