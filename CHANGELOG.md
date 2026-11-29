@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Input component.
 - A docs page for the Email component.
 - A docs page for the Password component.
+- A docs page for the Search component.
 
 ### Changed
 
@@ -50,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A `type` or `placeholder` given to an Input replaces its own instead of rendering a second attribute.
 - An Email field takes its title from its name in headline case and escapes it like an Input, and a `type` or `placeholder` given to it replaces its own.
 - A Password field does the same with its title, `type` and `placeholder`.
+- A Search field does the same with its title, `type` and `placeholder`.
 
 ### Fixed
 
@@ -71,6 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Email component gets the same fixes: bound `false` switches turn off, old input of `0` shows, and image icon paths are escaped.
 - The Password component gets them too, including `:password-visibility="false"`, which turns the show and hide button off instead of falling back to the config.
 - A Password field's lock icon is hidden from screen readers, like the other field icons.
+- The Search component gets the same fixes, including `:search-clearing="false"`, which turns the clear button off instead of falling back to the config, and its magnifier icon is hidden from screen readers too.
 
 ### Removed
 
@@ -83,6 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The public `renderIcon()` method of the Input component, which only prepared its icon.
 - The public `renderIcon()` method of the Email component, for the same reason.
 - The public `renderIcon()` method of the Password component, for the same reason.
+- The public `renderIcon()` method of the Search component, for the same reason.
 
 ## [1.5.1] - 2023-02-25
 
