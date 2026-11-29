@@ -30,6 +30,8 @@ export default () => ({
         this.$textarea = this.$refs.textarea;
         this.$error    = this.$refs.error;
 
+        this.resize();
+
         this.addEventListeners();
     },
 
