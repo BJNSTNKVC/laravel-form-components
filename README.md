@@ -190,21 +190,14 @@ In case you'd like to disable it, add `password-visibility="false"` to the compo
 #### Email
 
 ```blade
-<x-form::email name="email" placeholder="Email placeholder" />
+<x-form::email
+    name="email"
+    autocomplete="email"
+/>
 ```
 
-Depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                 | label-type="row"                                              | label-type="floating"                                                |
-|---------------------------------------------------------------------|---------------------------------------------------------------|----------------------------------------------------------------------|
-| ![Email Column Label Type](docs/images/components/column/Email.png) | ![Email Row Label Type](docs/images/components/row/Email.png) | ![Email Float Label Type](docs/images/components/floating/Email.gif) |
-
-In case the field was not valid, depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                          | label-type="row"                                                       |
-|------------------------------------------------------------------------------|------------------------------------------------------------------------|
-| ![Email Column Label Error](docs/images/components/column/Email%20Error.png) | ![Email Row Label Error](docs/images/components/row/Email%20Error.png) |_
-
+The field takes email addresses and shows an envelope icon. See the [Email docs](src/Components/Email/docs/README.md)
+for everything it does.
 
 #### Search
 
