@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Tests;
 
 use Bjnstnkvc\FormComponents\Tests\Concerns\LoadsThePackage;
+use Illuminate\Session\Store;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Lang;
 use Orchestra\Testbench\TestCase as Testbench;
@@ -27,6 +28,24 @@ abstract class TestCase extends Testbench
     protected function iconMarkup(): string
     {
         return trim((string) file_get_contents($this->iconFile()));
+    }
+
+    /**
+     * Flash old input as if a submission failed validation.
+     *
+     * @param  array<string, mixed>  $input
+     */
+    protected function withOldInput(array $input): static
+    {
+        $session = $this->app?->make('session.store');
+
+        $this->assertInstanceOf(Store::class, $session);
+
+        $session->flashInput($input);
+
+        request()->setLaravelSession($session);
+
+        return $this;
     }
 
     /**

@@ -153,20 +153,15 @@ Every field shows its own validation messages, so use it to show a field's messa
 #### Input
 
 ```blade
-<x-form::input name="input" placeholder="Input placeholder" />
+<x-form::input
+    name="full_name"
+    value="Freddie Mercury"
+/>
 ```
 
-Depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                 | label-type="row"                                              | label-type="floating"                                                |
-|---------------------------------------------------------------------|---------------------------------------------------------------|----------------------------------------------------------------------|
-| ![Input Column Label Type](docs/images/components/column/Input.png) | ![Input Row Label Type](docs/images/components/row/Input.png) | ![Input Float Label Type](docs/images/components/floating/Input.gif) |
-
-In case the field was not valid, depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                          | label-type="row"                                                       |
-|------------------------------------------------------------------------------|------------------------------------------------------------------------|
-| ![Input Column Label Error](docs/images/components/column/Input%20Error.png) | ![Input Row Label Error](docs/images/components/row/Input%20Error.png) |
+The field shows its title, its value or the old input after a failed submission, and its validation messages. See the
+[Input docs](src/Components/Input/docs/README.md) for everything it does, including the label types, borders, errors
+and icons every field shares.
 
 #### Password
 
