@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\Password\View\Components;
 
-use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
@@ -10,131 +11,135 @@ use Illuminate\View\Component;
 class Password extends Component
 {
     /**
-     * Password component name.
+     * Name the field submits its value under.
      */
-    public $name;
+    public readonly string $name;
 
     /**
-     * Password component id.
+     * Id of the input, defaulting to its name.
      */
-    public $id;
+    public readonly string $id;
 
     /**
-     * Password component title.
+     * Title naming the field, defaulting to its name.
      */
-    public $title;
+    public readonly string $title;
 
     /**
-     * Password component value.
+     * Value the input starts with, preferring old input.
      */
-    public $value;
+    public readonly ?string $value;
 
     /**
-     * Password component additional label classes.
+     * Where the title sits: column, row or floating.
      */
-    public $label;
+    public readonly string $labelType;
 
     /**
-     * Password component label type.
+     * Border style: bottom or full.
      */
-    public $labelType;
+    public readonly string $border;
 
     /**
-     * Password component border style.
+     * Corners of a full border: squared, rounded-s or rounded.
      */
-    public $border;
+    public readonly string $borderRadius;
 
     /**
-     * Password component border radius.
+     * Whether the title takes the error colour when invalid.
      */
-    public $borderRadius;
+    public readonly bool $invalidatedTitle;
 
     /**
-     * Password component title invalidation state.
+     * Whether the error hides while the input holds a value.
      */
-    public $invalidatedTitle;
+    public readonly bool $interactive;
 
     /**
-     * Whether Password component errors disappear on input.
+     * Whether the icon is shown.
      */
-    public bool $interactive;
+    public readonly bool $showIcon;
 
     /**
-     * Password component icon visibility state.
+     * Markup of the icon shown beside the value.
      */
-    public $showIcon;
+    public readonly string $icon;
 
     /**
-     * @var bool Determine Password component visibility state.
+     * Whether the buttons showing and hiding the password render.
      */
-    public $passwordVisibility;
+    public readonly bool $passwordVisibility;
 
     /**
-     * @var string Password component 'show' icon.
+     * Markup of the button icon that shows the password.
      */
-    public $showPasswordIcon;
+    public readonly string $showPasswordIcon;
 
     /**
-     * @var string Password component 'hide' icon.
+     * Markup of the button icon that hides the password.
      */
-    public $hidePasswordIcon;
-
-    /**
-     * Password component icon.
-     */
-    public $icon;
+    public readonly string $hidePasswordIcon;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($name, $id = null, $title = null, $value = null, $label = null, $labelType = null, $border = null, $borderRadius = null, $invalidatedTitle = null, bool|string|null $interactive = null, $showIcon = null, $icon = null, $passwordVisibility = null)
-    {
+    public function __construct(
+        string $name,
+        ?string $id = null,
+        ?string $title = null,
+        ?string $value = null,
+        /**
+         * Extra classes for the label wrapping the field.
+         */
+        public readonly ?string $label = null,
+        ?string $labelType = null,
+        ?string $border = null,
+        ?string $borderRadius = null,
+        bool|string|null $invalidatedTitle = null,
+        bool|string|null $interactive = null,
+        bool|string|null $showIcon = null,
+        ?string $icon = null,
+        bool|string|null $passwordVisibility = null,
+    ) {
         $this->name = Str::slug($name, '_');
         $this->id = $id ?: $this->name;
-        $this->title = $title ?: Str::title($name);
-        $this->value = old($this->name) ?: $value;
-        $this->label = $label;
-        $this->labelType = $labelType ?: config('form_components.label_type');
-        $this->border = $border ?: config('form_components.border');
-        $this->borderRadius = $borderRadius ?: config('form_components.radius');
-        $this->invalidatedTitle = filter_var($invalidatedTitle ?: config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
-        $this->interactive = filter_var($interactive ?: config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
-        $this->showIcon = filter_var($showIcon ?: config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
-        $this->passwordVisibility = filter_var($passwordVisibility ?: config('form_components.password_visibility'), FILTER_VALIDATE_BOOLEAN);
-        $this->showPasswordIcon = $this->renderIcon(config('form_components.icons.password.show'));
-        $this->hidePasswordIcon = $this->renderIcon(config('form_components.icons.password.hide'));
-        $this->icon = $this->renderIcon($icon ?: config('form_components.icons.password.icon'));
+        $this->title = $title ?: Str::headline($name);
+        $this->value = is_string($old = old($this->name)) ? $old : $value;
+        $this->labelType = $labelType ?: config()->string('form_components.label_type');
+        $this->border = $border ?: config()->string('form_components.border');
+        $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
+        $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
+        $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
+        $this->showIcon = filter_var($showIcon ?? config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
+        $this->icon = $this->markup($icon ?: config()->string('form_components.icons.password.icon', ''));
+        $this->passwordVisibility = filter_var($passwordVisibility ?? config('form_components.password_visibility'), FILTER_VALIDATE_BOOLEAN);
+        $this->showPasswordIcon = $this->markup(config()->string('form_components.icons.password.show', ''));
+        $this->hidePasswordIcon = $this->markup(config()->string('form_components.icons.password.hide', ''));
     }
 
     /**
-     * Render component icon depending on the type.
-     *
-     *
-     * @return false|string
+     * Markup of an icon given as markup, image or SVG file.
      */
-    public function renderIcon(?string $icon)
+    private function markup(string $icon): string
     {
-        // If an icon is a 'svg' file, and it's not part of 'image_formats' array, render an icon as '<svg>'.
-        if (Str::contains($icon, '.svg') && ! in_array('.svg', config('form_components.image_formats'))) {
-            return file_get_contents($icon);
+        /** @var list<string> $formats */
+        $formats = config()->array('form_components.image_formats', []);
+
+        if (Str::contains($icon, '.svg') && ! in_array('.svg', $formats, true)) {
+            return (string) file_get_contents($icon);
         }
 
-        // If an icon is part of 'image_formats' array, render an icon as '<img>'
-        if (Str::contains($icon, config('form_components.image_formats'))) {
-            return '<img src="'.$icon.'" alt="">';
+        if (Str::contains($icon, $formats)) {
+            return '<img src="'.e($icon).'" alt="">';
         }
 
         return $icon;
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::password');
     }
