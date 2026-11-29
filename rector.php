@@ -14,7 +14,6 @@ return RectorConfig::configure()
         '*.blade.php',
         __DIR__.'/src/FormComponentsServiceProvider.php',
         __DIR__.'/src/Helpers/Publisher.php',
-        __DIR__.'/src/Components/Base/View/Components/Base.php',
         __DIR__.'/src/Components/Button/View/Components/Button.php',
         __DIR__.'/src/Components/Checkbox/View/Components/Checkbox.php',
         __DIR__.'/src/Components/Date/View/Components/Date.php',
