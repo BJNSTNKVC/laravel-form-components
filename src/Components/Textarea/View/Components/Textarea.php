@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\Textarea\View\Components;
 
 use Illuminate\Contracts\View\View;
@@ -9,119 +11,123 @@ use Illuminate\View\Component;
 class Textarea extends Component
 {
     /**
-     * Textarea component name.
+     * Name the field submits its value under.
      */
-    public $name;
+    public readonly string $name;
 
     /**
-     * Textarea component id.
+     * Id of the textarea, defaulting to its name.
      */
-    public $id;
+    public readonly string $id;
 
     /**
-     * Textarea component title.
+     * Title naming the field, defaulting to its name.
      */
-    public $title;
+    public readonly string $title;
 
     /**
-     * Textarea component value.
+     * Text the textarea starts with, preferring old input.
      */
-    public $value;
+    public readonly ?string $value;
 
     /**
-     * Textarea component additional label classes.
+     * Where the title sits: column, row or floating.
      */
-    public $label;
+    public readonly string $labelType;
 
     /**
-     * Textarea component label type.
+     * Border style: bottom or full.
      */
-    public $labelType;
+    public readonly string $border;
 
     /**
-     * Textarea component border style.
+     * Corners of a full border: squared, rounded-s or rounded.
      */
-    public $border;
+    public readonly string $borderRadius;
 
     /**
-     * Textarea component border radius.
+     * Whether the title takes the error colour when invalid.
      */
-    public $borderRadius;
+    public readonly bool $invalidatedTitle;
 
     /**
-     * Textarea component Title invalidation state.
+     * Whether the error hides while the textarea holds text.
      */
-    public $invalidatedTitle;
+    public readonly bool $interactive;
 
     /**
-     * Whether Textarea component errors disappear on input.
+     * Whether the icon is shown.
      */
-    public bool $interactive;
+    public readonly bool $showIcon;
 
     /**
-     * Textarea component icon visibility state.
+     * Markup of the icon shown beside the text.
      */
-    public $showIcon;
+    public readonly string $icon;
 
     /**
-     * Textarea component icon.
+     * Whether the textarea grows to fit its text.
      */
-    public $icon;
-
-    /**
-     * Whether Textarea component height grows with its text.
-     */
-    public bool $autoExpand;
+    public readonly bool $autoExpand;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($name, $id = null, $title = null, $value = null, $label = null, $labelType = null, $border = null, $borderRadius = null, $invalidatedTitle = null, bool|string|null $interactive = null, $showIcon = null, $icon = null, bool|string|null $autoExpand = null)
-    {
+    public function __construct(
+        string $name,
+        ?string $id = null,
+        ?string $title = null,
+        ?string $value = null,
+        /**
+         * Extra classes for the label wrapping the field.
+         */
+        public readonly ?string $label = null,
+        ?string $labelType = null,
+        ?string $border = null,
+        ?string $borderRadius = null,
+        bool|string|null $invalidatedTitle = null,
+        bool|string|null $interactive = null,
+        bool|string|null $showIcon = null,
+        ?string $icon = null,
+        bool|string|null $autoExpand = null,
+    ) {
         $this->name = Str::slug($name, '_');
         $this->id = $id ?: $this->name;
-        $this->title = $title ?: Str::title($name);
-        $this->value = old($this->name) ?: $value;
-        $this->label = $label;
-        $this->labelType = $labelType ?: config('form_components.label_type');
-        $this->border = $border ?: config('form_components.border');
-        $this->borderRadius = $borderRadius ?: config('form_components.radius');
-        $this->invalidatedTitle = filter_var($invalidatedTitle ?: config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
-        $this->interactive = filter_var($interactive ?: config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
-        $this->showIcon = filter_var($showIcon ?: config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
-        $this->icon = $this->renderIcon($icon ?: config('form_components.icons.textarea'));
-        $this->autoExpand = filter_var($autoExpand ?: config('form_components.auto_expand'), FILTER_VALIDATE_BOOLEAN);
+        $this->title = $title ?: Str::headline($name);
+        $this->value = is_string($old = old($this->name)) ? $old : $value;
+        $this->labelType = $labelType ?: config()->string('form_components.label_type');
+        $this->border = $border ?: config()->string('form_components.border');
+        $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
+        $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
+        $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
+        $this->showIcon = filter_var($showIcon ?? config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
+        $this->icon = $this->markup($icon ?: config()->string('form_components.icons.textarea', ''));
+        $this->autoExpand = filter_var($autoExpand ?? config('form_components.auto_expand'), FILTER_VALIDATE_BOOLEAN);
     }
 
     /**
-     * Render component icon depending on the type.
-     *
-     *
-     * @return false|string
+     * Markup of an icon given as markup, image or SVG file.
      */
-    public function renderIcon(?string $icon)
+    private function markup(string $icon): string
     {
-        // If an icon is a 'svg' file, and it's not part of 'image_formats' array, render an icon as '<svg>'.
-        if (Str::contains($icon, '.svg') && ! in_array('.svg', config('form_components.image_formats'))) {
-            return file_get_contents($icon);
+        /** @var list<string> $formats */
+        $formats = config()->array('form_components.image_formats', []);
+
+        if (Str::contains($icon, '.svg') && ! in_array('.svg', $formats, true)) {
+            return (string) file_get_contents($icon);
         }
 
-        // If an icon is part of 'image_formats' array, render an icon as '<img>'
-        if (Str::contains($icon, config('form_components.image_formats'))) {
-            return '<img src="'.$icon.'" alt="">';
+        if (Str::contains($icon, $formats)) {
+            return '<img src="'.e($icon).'" alt="">';
         }
 
         return $icon;
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|\Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::textarea');
     }
