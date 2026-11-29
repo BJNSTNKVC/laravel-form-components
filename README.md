@@ -166,26 +166,14 @@ and icons every field shares.
 #### Password
 
 ```blade
-<x-form::password name="password" placeholder="Password placeholder" />
+<x-form::password
+    name="password"
+    autocomplete="current-password"
+/>
 ```
 
-Depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                       | label-type="row"                                                    | label-type="floating"                                                      |
-|---------------------------------------------------------------------------|---------------------------------------------------------------------|----------------------------------------------------------------------------|
-| ![Password Column Label Type](docs/images/components/column/Password.png) | ![Password Row Label Type](docs/images/components/row/Password.png) | ![Password Float Label Type](docs/images/components/floating/Password.gif) |
-
-In case the field was not valid, depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                                | label-type="row"                                                             |
-|------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| ![Password Column Label Error](docs/images/components/column/Password%20Error.png) | ![Password Row Label Error](docs/images/components/row/Password%20Error.png) |
-
-Password components comes with 'Password Visibility' feature which is by default turned on. 
-
-![Password Visibility](docs/images/components/Password%20Visibility.gif)
-
-In case you'd like to disable it, add `password-visibility="false"` to the component. Alternatively, you can disable this feature for all password fields through the project by setting `password_visibility` to `false` in your published `form_components.php` file.
+The field hides what is typed, shows a lock icon and has a button that shows and hides the password. See the
+[Password docs](src/Components/Password/docs/README.md) for everything it does.
 
 #### Email
 
