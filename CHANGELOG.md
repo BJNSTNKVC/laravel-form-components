@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Keyboard focus on a File field draws an outline around it, since its file input doesn't show.
 - A docs page for the Date component.
 - A docs page for the Time component.
+- A docs page for the Date-Time component.
 
 ### Changed
 
@@ -76,6 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A File field's `value` shows until a file is chosen and comes back once the choice is removed. It is no longer put on the file input, which browsers ignore, and old input no longer replaces it, as files are never kept as old input.
 - A Date field takes its title from its name in headline case and escapes it like an Input.
 - A Time field takes its title from its name in headline case and escapes it like an Input.
+- A Date-Time field takes its title from its name in headline case and escapes it like an Input.
+- A Date-Time field writes its `value` as a local date and time, such as `2026-02-15T18:30:00`, the way the browser submits it, instead of with a space before the time.
 
 ### Fixed
 
@@ -114,6 +117,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Date component gets the same fixes: bound `false` switches turn off and image icon paths are escaped.
 - The Time component gets the same fixes: bound `false` switches turn off and image icon paths are escaped.
 - A Time field given a `step` renders that `step` only, instead of next to its default `step="1"`.
+- The Date-Time component gets the same fixes: bound `false` switches turn off and image icon paths are escaped.
+- A Date-Time field given a `step` renders that `step` only, instead of next to its default `step="1"`.
 
 ### Removed
 
@@ -134,6 +139,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The public `renderIcon()` method of the File component, which only prepared its icon.
 - The public `renderIcon()` method of the Date component, for the same reason.
 - The public `renderIcon()` method of the Time component, for the same reason.
+- The public `renderIcon()` method of the Date-Time component, for the same reason.
 
 ## [1.5.1] - 2023-02-25
 
