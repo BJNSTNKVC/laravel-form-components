@@ -25,12 +25,13 @@ abstract class TestCase extends Testbench
     use LoadsThePackage;
 
     /**
-     * Talk to Selenium using the W3C WebDriver protocol.
+     * Drive Chrome over W3C WebDriver like a mouse-driven desktop.
      */
     #[Override]
     public static function setUpBeforeClass(): void
     {
         Options::$w3cCompliant = true;
+        Options::addArgument('--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4');
 
         parent::setUpBeforeClass();
     }

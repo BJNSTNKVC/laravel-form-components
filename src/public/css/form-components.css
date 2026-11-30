@@ -623,6 +623,16 @@
 .fc\:focus\:placeholder\:text-transparent:focus::placeholder {
   color: transparent;
 }
+.fc\:focus-visible\:outline-2:focus-visible {
+  outline-style: var(--tw-outline-style);
+  outline-width: 2px;
+}
+.fc\:focus-visible\:outline-offset-2:focus-visible {
+  outline-offset: 2px;
+}
+.fc\:focus-visible\:outline-primary:focus-visible {
+  outline-color: var(--fc-primary, light-dark(#000, #fff));
+}
 .fc\:disabled\:pointer-events-none:disabled {
   pointer-events: none;
 }
