@@ -1,125 +1,128 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\DateTime\View\Components;
 
-use Carbon\Carbon;
-use Exception;
+use DateTimeInterface;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
 
 class DateTime extends Component
 {
     /**
-     * DateTime component name.
+     * Name the field submits its date and time under.
      */
-    public $name;
+    public readonly string $name;
 
     /**
-     * DateTime component id.
+     * Id of the input, defaulting to its name.
      */
-    public $id;
+    public readonly string $id;
 
     /**
-     * DateTime component title.
+     * Title naming the field, defaulting to its name.
      */
-    public $title;
+    public readonly string $title;
 
     /**
-     * DateTime component value.
+     * Date and time the input starts with, preferring old input.
      */
-    public $value;
+    public readonly ?string $value;
 
     /**
-     * DateTime component additional label classes.
+     * Where the title sits: column, row or floating.
      */
-    public $label;
+    public readonly string $labelType;
 
     /**
-     * DateTime component label type.
+     * Border style: bottom or full.
      */
-    public $labelType;
+    public readonly string $border;
 
     /**
-     * DateTime component border style.
+     * Corners of a full border: squared, rounded-s or rounded.
      */
-    public $border;
+    public readonly string $borderRadius;
 
     /**
-     * DateTime component border radius.
+     * Whether the title takes the error colour when invalid.
      */
-    public $borderRadius;
+    public readonly bool $invalidatedTitle;
 
     /**
-     * DateTime component Title invalidation state.
+     * Whether the error hides while the input holds a value.
      */
-    public $invalidatedTitle;
+    public readonly bool $interactive;
 
     /**
-     * Whether DateTime component errors disappear on input.
+     * Whether the icon is shown.
      */
-    public bool $interactive;
+    public readonly bool $showIcon;
 
     /**
-     * DateTime component icon visibility state.
+     * Markup of the icon shown beside the date and time.
      */
-    public $showIcon;
-
-    /**
-     * DateTime component icon.
-     */
-    public $icon;
+    public readonly string $icon;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
-     *
-     * @throws Exception
      */
-    public function __construct($name, $id = null, $title = null, $value = null, $label = null, $labelType = null, $border = null, $borderRadius = null, $invalidatedTitle = null, bool|string|null $interactive = null, $showIcon = null, $icon = null)
-    {
+    public function __construct(
+        string $name,
+        ?string $id = null,
+        ?string $title = null,
+        DateTimeInterface|string|null $value = null,
+        /**
+         * Extra classes for the label wrapping the field.
+         */
+        public readonly ?string $label = null,
+        ?string $labelType = null,
+        ?string $border = null,
+        ?string $borderRadius = null,
+        bool|string|null $invalidatedTitle = null,
+        bool|string|null $interactive = null,
+        bool|string|null $showIcon = null,
+        ?string $icon = null,
+    ) {
         $this->name = Str::slug($name, '_');
         $this->id = $id ?: $this->name;
-        $this->title = $title ?: Str::title($name);
-        $this->value = old($this->name) ?: ($value ? Carbon::parse($value)->toDateTimeString() : $value);
-        $this->label = $label;
-        $this->labelType = $labelType ?: config('form_components.label_type');
-        $this->border = $border ?: config('form_components.border');
-        $this->borderRadius = $borderRadius ?: config('form_components.radius');
-        $this->invalidatedTitle = filter_var($invalidatedTitle ?: config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
-        $this->interactive = filter_var($interactive ?: config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
-        $this->showIcon = filter_var($showIcon ?: config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
-        $this->icon = $this->renderIcon($icon ?: config('form_components.icons.date-time'));
+        $this->title = $title ?: Str::headline($name);
+        $this->value = is_string($old = old($this->name)) ? $old : ($value ? Carbon::parse($value)->toDateTimeLocalString() : null);
+        $this->labelType = $labelType ?: config()->string('form_components.label_type');
+        $this->border = $border ?: config()->string('form_components.border');
+        $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
+        $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
+        $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
+        $this->showIcon = filter_var($showIcon ?? config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
+        $this->icon = $this->markup($icon ?: config()->string('form_components.icons.date-time', ''));
     }
 
     /**
-     * Render component icon depending on the type.
-     *
-     *
-     * @return false|string
+     * Markup of an icon given as markup, image or SVG file.
      */
-    public function renderIcon(?string $icon)
+    private function markup(string $icon): string
     {
-        // If an icon is a 'svg' file, and it's not part of 'image_formats' array, render an icon as '<svg>'.
-        if (Str::contains($icon, '.svg') && ! in_array('.svg', config('form_components.image_formats'))) {
-            return file_get_contents($icon);
+        /** @var list<string> $formats */
+        $formats = config()->array('form_components.image_formats', []);
+
+        if (Str::contains($icon, '.svg') && ! in_array('.svg', $formats, true)) {
+            return (string) file_get_contents($icon);
         }
 
-        // If an icon is part of 'image_formats' array, render an icon as '<img>'
-        if (Str::contains($icon, config('form_components.image_formats'))) {
-            return '<img src="'.$icon.'" alt="">';
+        if (Str::contains($icon, $formats)) {
+            return '<img src="'.e($icon).'" alt="">';
         }
 
         return $icon;
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|\Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::date-time');
     }

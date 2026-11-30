@@ -251,26 +251,14 @@ date object. See the [Time docs](src/Components/Time/docs/README.md) for everyth
 #### Date-Time
 
 ```blade
-<x-form::date-time name="date & time" />
+<x-form::date-time
+    name="starts_at"
+    :value="$event->starts_at"
+/>
 ```
 
-Depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                       | label-type="row"                                                    | label-type="floating"                                                      |
-|---------------------------------------------------------------------------|---------------------------------------------------------------------|----------------------------------------------------------------------------|
-| ![DateTime Column Label Type](docs/images/components/column/DateTime.png) | ![DateTime Row Label Type](docs/images/components/row/DateTime.png) | ![DateTime Float Label Type](docs/images/components/floating/DateTime.gif) |
-
-In case the field was not valid, depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                                | label-type="row"                                                             |
-|------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| ![DateTime Column Label Error](docs/images/components/column/DateTime%20Error.png) | ![DateTime Row Label Error](docs/images/components/row/DateTime%20Error.png) |
-
-> The Date-Time component utilizes built-in HTML elements.
-> 
-> Clicking on the component icon will open native browser Input UI.
->
-> Additionally, you can pass a value to the field which utilizes `Carbon` behind the scenes in order to parse the value prior to rendering the component.
+The field shows the browser's local date and time input with a calendar icon, takes seconds by default, and takes its
+value as text or a date object. See the [Date-Time docs](src/Components/DateTime/docs/README.md) for everything it does.
 
 #### File
 

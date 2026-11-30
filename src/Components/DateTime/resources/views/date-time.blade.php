@@ -17,7 +17,7 @@
 >
     <input
         {{ $attributes->class([
-            'fc:peer fc:[grid-area:input] fc:block fc:box-border fc:w-full fc:h-10 fc:m-0 fc:text-[length:inherit] fc:leading-[inherit] fc:font-base fc:text-field-foreground fc:bg-field fc:outline-0',
+            'fc:peer fc:[grid-area:input] fc:block fc:box-border fc:w-full fc:min-w-0 fc:h-10 fc:m-0 fc:text-[length:inherit] fc:leading-[inherit] fc:font-base fc:text-field-foreground fc:bg-field fc:outline-0',
             'fc:border-current fc:group-[[invalid]]:border-danger' => ! $notched,
             'fc:border-transparent' => $notched,
             'fc:px-4' => ! $bottom,
@@ -32,12 +32,13 @@
             'fc:[&::-webkit-calendar-picker-indicator]:absolute fc:[&::-webkit-calendar-picker-indicator]:opacity-0 fc:[&::-webkit-calendar-picker-indicator]:appearance-none fc:[&::-webkit-inner-spin-button]:absolute fc:[&::-webkit-inner-spin-button]:opacity-0 fc:[&::-webkit-inner-spin-button]:appearance-none',
             'fc:[&::-webkit-calendar-picker-indicator]:right-4 fc:[&::-webkit-inner-spin-button]:right-4' => ! $bottom,
             'fc:[&::-webkit-calendar-picker-indicator]:right-0 fc:[&::-webkit-inner-spin-button]:right-0' => $bottom,
+        ])->merge([
+            'step' => '1',
         ]) }}
         type="datetime-local"
         id="{{ $id }}"
         name="{{ $name }}"
         value="{{ $value }}"
-        step="1"
         aria-labelledby="{{ $id }}-title"
         @error($name) aria-invalid="true" @enderror
         @error($name) aria-describedby="{{ $id }}-error" @enderror
@@ -56,7 +57,9 @@
                 'fc:rounded-pill' => $borderRadius === 'rounded',
             ])
         >
-            <legend><span class="fc:px-2">{!! $title !!}</span></legend>
+            <legend>
+                <span class="fc:px-2">{{ $title }}</span>
+            </legend>
         </fieldset>
     @endif
 
@@ -74,7 +77,7 @@
         ])
         id="{{ $id }}-title"
     >
-        {!! $title !!}
+        {{ $title }}
     </span>
 
     @if($hasIcon)
