@@ -37,7 +37,6 @@
         id="{{ $id }}"
         name="{{ $name }}"
         value="{{ $value }}"
-        step="1"
         aria-labelledby="{{ $id }}-title"
         @error($name) aria-invalid="true" @enderror
         @error($name) aria-describedby="{{ $id }}-error" @enderror
@@ -56,7 +55,9 @@
                 'fc:rounded-pill' => $borderRadius === 'rounded',
             ])
         >
-            <legend><span class="fc:px-2">{!! $title !!}</span></legend>
+            <legend>
+                <span class="fc:px-2">{{ $title }}</span>
+            </legend>
         </fieldset>
     @endif
 
@@ -74,7 +75,7 @@
         ])
         id="{{ $id }}-title"
     >
-        {!! $title !!}
+        {{ $title }}
     </span>
 
     @if($hasIcon)

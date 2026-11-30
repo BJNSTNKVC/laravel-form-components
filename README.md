@@ -227,20 +227,14 @@ The field offers options written as text, given as an array or taken from models
 #### Date
 
 ```blade
-<x-form::date name="date"/>
+<x-form::date
+    name="start_date"
+    :value="$trip->starts_at"
+/>
 ```
 
-Depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                               | label-type="row"                                            | label-type="floating"                                              |
-|-------------------------------------------------------------------|-------------------------------------------------------------|--------------------------------------------------------------------|
-| ![Date Column Label Type](docs/images/components/column/Date.png) | ![Date Row Label Type](docs/images/components/row/Date.png) | ![Date Float Label Type](docs/images/components/floating/Date.gif) |
-
-In case the field was not valid, depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                        | label-type="row"                                                     |
-|----------------------------------------------------------------------------|----------------------------------------------------------------------|
-| ![Date Column Label Error](docs/images/components/column/Date%20Error.png) | ![Date Row Label Error](docs/images/components/row/Date%20Error.png) |
+The field shows the browser's date input with a calendar icon, and takes its value as text or a date object. See the
+[Date docs](src/Components/Date/docs/README.md) for everything it does.
 
 #### Time
 
@@ -278,11 +272,11 @@ In case the field was not valid, depending on the `label-type` choice, component
 |------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
 | ![DateTime Column Label Error](docs/images/components/column/DateTime%20Error.png) | ![DateTime Row Label Error](docs/images/components/row/DateTime%20Error.png) |
 
-> Date, Time and Date-Time components utilize built-in HTML elements.
+> Time and Date-Time components utilize built-in HTML elements.
 > 
 > Clicking on the component icon will open native browser Input UI.
 >
-> Additionally, you can pass a value to all three fields which utilizes `Carbon` behind the scenes in order to parse the value prior to rendering the component.
+> Additionally, you can pass a value to both fields which utilizes `Carbon` behind the scenes in order to parse the value prior to rendering the component.
 
 #### File
 

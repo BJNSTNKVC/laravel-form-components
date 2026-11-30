@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `value` attribute on the Radio component, so radios sharing a name form a group. Each radio takes its id from its name and value, e.g. `plan_pro`, and its title from its value.
 - A docs page for the File component.
 - Keyboard focus on a File field draws an outline around it, since its file input doesn't show.
+- A docs page for the Date component.
 
 ### Changed
 
@@ -72,6 +73,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A File field takes its title from its name in headline case and escapes it like an Input.
 - A File field's `class` and `placeholder` go on the text showing the chosen files, and every other attribute goes on the file input only, instead of both inputs getting all of them.
 - A File field's `value` shows until a file is chosen and comes back once the choice is removed. It is no longer put on the file input, which browsers ignore, and old input no longer replaces it, as files are never kept as old input.
+- A Date field takes its title from its name in headline case and escapes it like an Input.
 
 ### Fixed
 
@@ -107,6 +109,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - After a failed submission, only the Radio whose value was submitted is chosen again, instead of every radio of the group, and a Radio given `checked` stays unchosen when another option was submitted.
 - The File component gets the same fixes: bound `false` switches turn off and image icon paths are escaped.
 - A `multiple` File field submits every chosen file under `name[]` instead of only the last one.
+- The Date component gets the same fixes: bound `false` switches turn off and image icon paths are escaped.
 
 ### Removed
 
@@ -125,6 +128,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The `value` attribute the Select component put on its `<select>`, which HTML doesn't define.
 - The public `value` property of the Checkbox component, which only held whether old input checked it.
 - The public `renderIcon()` method of the File component, which only prepared its icon.
+- The public `renderIcon()` method of the Date component, for the same reason.
 
 ## [1.5.1] - 2023-02-25
 
