@@ -21,14 +21,22 @@ export default () => ({
     $error: undefined,
 
     /**
+     * Listener reacting to a choice anywhere on the page.
+     *
+     * @type { (event: Event) => void }
+     */
+    listener: undefined,
+
+    /**
      * Initialize the radio.
      *
      * @return { void }
      */
     init() {
-        this.$field = this.$el;
-        this.$input = this.$refs.input;
-        this.$error = this.$refs.error;
+        this.$field   = this.$el;
+        this.$input   = this.$refs.input;
+        this.$error   = this.$refs.error;
+        this.listener = (event) => this.choose(event);
 
         this.addEventListeners();
     },
@@ -39,11 +47,33 @@ export default () => ({
      * @return { void }
      */
     addEventListeners() {
-        this.$input.addEventListener('input', () => this.validate());
+        document.addEventListener('input', this.listener);
     },
 
     /**
-     * Hide a reported error while the radio holds a value.
+     * Remove the event listeners once the radio leaves the page.
+     *
+     * @return { void }
+     */
+    destroy() {
+        document.removeEventListener('input', this.listener);
+    },
+
+    /**
+     * Validate the radio when an option of its group is chosen.
+     *
+     * @param { Event } event
+     *
+     * @return { void }
+     */
+    choose(event) {
+        if (this.belongs(event.target)) {
+            this.validate();
+        }
+    },
+
+    /**
+     * Hide a reported error once the group holds a value.
      *
      * @return { void }
      */
@@ -76,12 +106,26 @@ export default () => ({
     },
 
     /**
-     * Determine if the radio holds no value.
+     * Determine if an element is a radio of the same group.
+     *
+     * @param { EventTarget | null } element
+     *
+     * @return { Boolean }
+     */
+    belongs(element) {
+        return element instanceof HTMLInputElement
+            && element.type === 'radio'
+            && element.name === this.$input.name
+            && element.form === this.$input.form;
+    },
+
+    /**
+     * Determine if no radio of the group is chosen.
      *
      * @return { Boolean }
      */
     get isEmpty() {
-        return !this.$input.checked;
+        return ![...document.querySelectorAll('input[type="radio"]:checked')].some((radio) => this.belongs(radio));
     },
 
     /**
