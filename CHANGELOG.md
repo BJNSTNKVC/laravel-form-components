@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Textarea component.
 - A docs page for the Select component.
 - A docs page for the Checkbox component.
+- A docs page for the Radio component.
+- `value` attribute on the Radio component, so radios sharing a name form a group. Each radio takes its id from its name and value, e.g. `plan_pro`, and its title from its value.
 
 ### Changed
 
@@ -63,6 +65,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Select's `default` chooses the option whose text it matches exactly instead of treating it as a wildcard pattern.
 - A Select with `show-icon="false"` hides its arrow and shows the browser's own instead of ignoring the switch.
 - A Checkbox field takes its title from its name in headline case and escapes it like an Input.
+- A Radio field does the same with its title, and an interactive Radio hides the error of every option in its group once any of them is chosen.
+- The Radio component's public `value` property holds the value the radio submits instead of whether old input checked it.
 
 ### Fixed
 
@@ -94,6 +98,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Checkbox component gets the same fix for bound `false` switches, including `:switch="false"`, which draws a plain checkbox instead of falling back to the config.
 - A Checkbox given `checked` shows what was submitted after a failed submission, staying unchecked when people unchecked it, instead of checking itself again.
 - A Checkbox switch on the left no longer covers the start of its error, and a centred switch sits in the middle of its container.
+- The Radio component gets the same fixes for bound `false` switches and for switch placement.
+- After a failed submission, only the Radio whose value was submitted is chosen again, instead of every radio of the group, and a Radio given `checked` stays unchosen when another option was submitted.
 
 ### Removed
 

@@ -321,40 +321,20 @@ The field is a switch or a plain checkbox, centred or on the left. See the
 #### Radio
 
 ```blade
-<x-form::radio name="radio" />
+<x-form::radio
+    name="plan"
+    value="basic"
+/>
+
+<x-form::radio
+    name="plan"
+    value="pro"
+    checked
+/>
 ```
 
-Depending on the `position` choice, component will look as follows:
-
-| position="left"                                                          | position="center"                                                            |
-|--------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| ![Radio Position Left](docs/images/components/radio/Position%20Left.png) | ![Radio Position Center](docs/images/components/radio/Position%20Center.png) |
-
-In case the field was not valid, depending on the `position` choice, component will look as follows:
-
-| position="left"                                                                        | position="center"                                                                          |
-|----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| ![Radio Position Left Error](docs/images/components/radio/Position%20Left%20Error.png) | ![Radio Position Center Error](docs/images/components/radio/Position%20Center%20Error.png) |
-
-#### Switch
-
-Alternatively, if you set `switch` attribute to `true` to Checkbox or Radio component, it will look as follows:
-
-| Checkbox                                                                    | Radio                                                              |
-|-----------------------------------------------------------------------------|--------------------------------------------------------------------|
-| ![Checkbox Switcher](docs/images/components/checkbox/Checkbox%20Switch.gif) | ![Radio Switcher](docs/images/components/radio/Radio%20Switch.gif) |
-
-#### Checked 
-
-Both Checkbox and Radio component come with `checked` attribute that expects `boolean`. Depending on the result, component will be renders as checked. 
-
-```blade
-<x-form::checkbox name="checkbox" checked="{{ 2 + 2 == 4 }}" />
-```
-
-```blade
-<x-form::radio name="radio" checked="{{ ! 2 + 2 === 4 }}" />
-```
+Radios sharing a name form a group, drawn as switches or plain radios, centred or on the left. See the
+[Radio docs](src/Components/Radio/docs/README.md) for everything it does.
 
 ### Buttons
 
