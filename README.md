@@ -308,32 +308,12 @@ Radios sharing a name form a group, drawn as switches or plain radios, centred o
 
 #### Button
 
-In order to render a Button component, use the following syntax:
-
 ```blade
-<x-form::button name="login" />
+<x-form::button name="save" />
 ```
 
-The component utilizes Laravel Slots, so in case you need to inject HTML into the button, use the following syntax:
-
-```blade
-<x-form::button> Button Content </x-form::button>
-```
-
-Additionally, in case you'd like the form button to actually be a link, all you need to do is add `link` property to the
-component.
-
-```blade
-<x-form::button title="Login" link="login" />
-```
-
-Above property will render the component as an anchor tag.
-
-Depending on the `border-radius` choice, component will look as follows:
-
-| border-radius="squared"                                      | border-radius="rounded-s"                                                  | border-radius="rounded-m"                                                    | border-radius="rounded"                                      |
-|--------------------------------------------------------------|----------------------------------------------------------------------------|------------------------------------------------------------------------------|--------------------------------------------------------------|
-| ![Button Squared](docs/images/components/button/Squared.png) | ![Button Rounded Small](docs/images/components/button/Rounded%20Small.png) | ![Button Rounded Medium](docs/images/components/button/Rounded%20Medium.png) | ![Button Rounded](docs/images/components/button/Rounded.png) |
+The button submits its form, or with a `link` becomes a link drawn the same way, with the corners you choose. See the
+[Button docs](src/Components/Button/docs/README.md) for everything it does.
 
 ## Border
 

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\Button\View\Components;
 
 use Illuminate\Contracts\View\View;
@@ -9,50 +11,45 @@ use Illuminate\View\Component;
 class Button extends Component
 {
     /**
-     * Button component name.
+     * Id of the button, defaulting to its name in camel case.
      */
-    public $name;
+    public readonly ?string $id;
 
     /**
-     * Button component id.
+     * Text the button shows without content of its own.
      */
-    public $id;
+    public readonly string $title;
 
     /**
-     * Button component title.
+     * Corners of the button: squared, rounded-s, rounded-m or rounded.
      */
-    public $title;
-
-    /**
-     * Button component link.
-     */
-    public $link;
-
-    /**
-     * Button component border radius.
-     */
-    public $borderRadius;
+    public readonly string $borderRadius;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($name = null, $id = null, $title = null, $link = null, $borderRadius = null)
-    {
-        $this->name = $name;
-        $this->id = $id ?: Str::camel($name);
-        $this->title = $title ?: Str::title($name);
-        $this->link = $link;
-        $this->borderRadius = $borderRadius ?: config('form_components.button_radius');
+    public function __construct(
+        /**
+         * Name the id and title are taken from.
+         */
+        public readonly ?string $name = null,
+        ?string $id = null,
+        ?string $title = null,
+        /**
+         * Address that turns the button into a link.
+         */
+        public readonly ?string $link = null,
+        ?string $borderRadius = null,
+    ) {
+        $this->id = $id ?: ($name === null || $name === '' ? null : Str::camel($name));
+        $this->title = $title ?: Str::headline((string) $name);
+        $this->borderRadius = $borderRadius ?: config()->string('form_components.button_radius');
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|\Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::button');
     }
