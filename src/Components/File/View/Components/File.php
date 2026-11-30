@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Bjnstnkvc\FormComponents\Components\File\View\Components;
 
 use Illuminate\Contracts\View\View;
@@ -9,113 +11,113 @@ use Illuminate\View\Component;
 class File extends Component
 {
     /**
-     * File component name.
+     * Name the field submits its files under.
      */
-    public $name;
+    public readonly string $name;
 
     /**
-     * File component id.
+     * Id of the file input, defaulting to its name.
      */
-    public $id;
+    public readonly string $id;
 
     /**
-     * File component title.
+     * Title naming the field, defaulting to its name.
      */
-    public $title;
+    public readonly string $title;
 
     /**
-     * File component value.
+     * Where the title sits: column, row or floating.
      */
-    public $value;
+    public readonly string $labelType;
 
     /**
-     * File component additional label classes.
+     * Border style: bottom or full.
      */
-    public $label;
+    public readonly string $border;
 
     /**
-     * File component label type.
+     * Corners of a full border: squared, rounded-s or rounded.
      */
-    public $labelType;
+    public readonly string $borderRadius;
 
     /**
-     * File component border style.
+     * Whether the title takes the error colour when invalid.
      */
-    public $border;
+    public readonly bool $invalidatedTitle;
 
     /**
-     * File component border radius.
+     * Whether the error hides once a file is chosen.
      */
-    public $borderRadius;
+    public readonly bool $interactive;
 
     /**
-     * File component title invalidation state.
+     * Whether the icon is shown.
      */
-    public $invalidatedTitle;
+    public readonly bool $showIcon;
 
     /**
-     * Whether File component errors disappear on input.
+     * Markup of the icon shown beside the chosen files.
      */
-    public bool $interactive;
-
-    /**
-     * File component icon visibility state.
-     */
-    public $showIcon;
-
-    /**
-     * File component icon.
-     */
-    public $icon;
+    public readonly string $icon;
 
     /**
      * Create a new component instance.
-     *
-     * @return void
      */
-    public function __construct($name, $id = null, $title = null, $value = null, $label = null, $labelType = null, $border = null, $borderRadius = null, $invalidatedTitle = null, bool|string|null $interactive = null, $showIcon = null, $icon = null)
-    {
+    public function __construct(
+        string $name,
+        ?string $id = null,
+        ?string $title = null,
+        /**
+         * Name of a file shown until another is chosen.
+         */
+        public readonly ?string $value = null,
+        /**
+         * Extra classes for the label wrapping the field.
+         */
+        public readonly ?string $label = null,
+        ?string $labelType = null,
+        ?string $border = null,
+        ?string $borderRadius = null,
+        bool|string|null $invalidatedTitle = null,
+        bool|string|null $interactive = null,
+        bool|string|null $showIcon = null,
+        ?string $icon = null,
+    ) {
         $this->name = Str::slug($name, '_');
         $this->id = $id ?: $this->name;
-        $this->title = $title ?: Str::title($name);
-        $this->value = old($this->name) ?: $value;
-        $this->label = $label;
-        $this->labelType = $labelType ?: config('form_components.label_type');
-        $this->border = $border ?: config('form_components.border');
-        $this->borderRadius = $borderRadius ?: config('form_components.radius');
-        $this->invalidatedTitle = filter_var($invalidatedTitle ?: config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
-        $this->interactive = filter_var($interactive ?: config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
-        $this->showIcon = filter_var($showIcon ?: config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
-        $this->icon = $this->renderIcon($icon ?: config('form_components.icons.file'));
+        $this->title = $title ?: Str::headline($name);
+        $this->labelType = $labelType ?: config()->string('form_components.label_type');
+        $this->border = $border ?: config()->string('form_components.border');
+        $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
+        $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
+        $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
+        $this->showIcon = filter_var($showIcon ?? config('form_components.icon'), FILTER_VALIDATE_BOOLEAN);
+        $this->icon = $this->markup($icon ?: config()->string('form_components.icons.file', ''));
     }
 
     /**
-     * Render component icon depending on the type.
-     *
-     *
-     * @return false|string
+     * Markup of an icon given as markup, image or SVG file.
      */
-    public function renderIcon(?string $icon)
+    private function markup(string $icon): string
     {
-        // If an icon is a 'svg' file, and it's not part of 'image_formats' array, render an icon as '<svg>'.
-        if (Str::contains($icon, '.svg') && ! in_array('.svg', config('form_components.image_formats'))) {
-            return file_get_contents($icon);
+        /** @var list<string> $formats */
+        $formats = config()->array('form_components.image_formats', []);
+
+        if (Str::contains($icon, '.svg') && ! in_array('.svg', $formats, true)) {
+            return (string) file_get_contents($icon);
         }
 
-        // If an icon is part of 'image_formats' array, render an icon as '<img>'
-        if (Str::contains($icon, config('form_components.image_formats'))) {
-            return '<img src="'.$icon.'" alt="">';
+        if (Str::contains($icon, $formats)) {
+            return '<img src="'.e($icon).'" alt="">';
         }
 
         return $icon;
     }
 
     /**
-     * Get the view / contents that represent the component.
-     *
-     * @return View|\Closure|string
+     * Get the view that represents the component.
      */
-    public function render()
+    public function render(): View
     {
         return view('form-components::file');
     }
