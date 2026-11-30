@@ -36,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Date component.
 - A docs page for the Time component.
 - A docs page for the Date-Time component.
+- A docs page for the Button component.
 
 ### Changed
 
@@ -79,6 +80,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Time field takes its title from its name in headline case and escapes it like an Input.
 - A Date-Time field takes its title from its name in headline case and escapes it like an Input.
 - A Date-Time field writes its `value` as a local date and time, such as `2026-02-15T18:30:00`, the way the browser submits it, instead of with a space before the time.
+- A Button without a `title` takes it from its name in headline case, e.g. `Save Changes` for `save_changes` instead of `Save_changes`, and escapes it. Give the button content of its own to show markup.
+- A `type` given to a Button replaces its own `submit` instead of rendering a second `type`.
+- Buttons and Button links show an outline in the brand colour on keyboard focus.
 
 ### Fixed
 
@@ -119,6 +123,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Time field given a `step` renders that `step` only, instead of next to its default `step="1"`.
 - The Date-Time component gets the same fixes: bound `false` switches turn off and image icon paths are escaped.
 - A Date-Time field given a `step` renders that `step` only, instead of next to its default `step="1"`.
+- A Button without a `name` or `id` no longer renders an empty `id` attribute.
 
 ### Removed
 
