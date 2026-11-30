@@ -54,14 +54,14 @@ export default () => ({
     },
 
     /**
-     * Show the name of the chosen file, or how many were chosen.
+     * Show the chosen file, how many were chosen, or the starting value.
      *
      * @return { void }
      */
     describe() {
         const files = this.$input.files;
 
-        this.$holder.value = files.length > 1 ? this.chosen.replace(':count', files.length) : (files[0]?.name ?? '');
+        this.$holder.value = files.length > 1 ? this.chosen.replace(':count', files.length) : (files[0]?.name ?? this.$holder.defaultValue);
     },
 
     /**

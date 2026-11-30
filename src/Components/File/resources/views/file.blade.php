@@ -1,6 +1,7 @@
 @php($bottom = $border === 'bottom')
 @php($notched = $labelType === 'floating' && ! $bottom)
 @php($hasIcon = $showIcon && $icon)
+@php($multiple = (bool) $attributes['multiple'])
 
 <label
     @class([
@@ -17,11 +18,10 @@
     @if($interactive) data-interactive @endif
 >
     <input
-        {{ $attributes->class('fc:absolute fc:inset-0 fc:size-full fc:m-0 fc:p-0 fc:opacity-0 fc:cursor-pointer fc:file:hidden') }}
+        {{ $attributes->except(['class', 'placeholder'])->class('fc:peer/file fc:absolute fc:inset-0 fc:size-full fc:m-0 fc:p-0 fc:opacity-0 fc:cursor-pointer fc:file:hidden') }}
         type="file"
         id="{{ $id }}"
-        name="{{ $name }}"
-        value="{{ $value }}"
+        name="{{ $multiple ? $name.'[]' : $name }}"
         aria-labelledby="{{ $id }}-title"
         @error($name) aria-invalid="true" @enderror
         @error($name) aria-describedby="{{ $id }}-error" @enderror
@@ -29,8 +29,9 @@
     >
 
     <input
-        {{ $attributes->merge(['placeholder' => $title ?: Str::title($name)])->class([
+        {{ $attributes->only(['class', 'placeholder'])->class([
             'fc:peer fc:[grid-area:input] fc:block fc:box-border fc:w-full fc:h-10 fc:m-0 fc:text-[length:inherit] fc:leading-[inherit] fc:font-base fc:text-field-foreground fc:bg-field fc:outline-0',
+            'fc:peer-focus-visible/file:outline-2 fc:peer-focus-visible/file:outline-offset-2 fc:peer-focus-visible/file:outline-primary',
             'fc:border-current fc:group-[[invalid]]:border-danger' => ! $notched,
             'fc:border-transparent' => $notched,
             'fc:text-ellipsis',
@@ -43,6 +44,8 @@
             'fc:rounded-pill' => ! $bottom && $borderRadius === 'rounded',
             'fc:pr-10' => $hasIcon && ! $bottom,
             'fc:pr-6' => $hasIcon && $bottom,
+        ])->merge([
+            'placeholder' => $title,
         ]) }}
         type="text"
         value="{{ $value }}"
@@ -57,13 +60,15 @@
             @class([
                 'fc:[grid-area:input] fc:-mt-2 fc:mx-0 fc:mb-0 fc:px-2 fc:py-0 fc:min-w-0 fc:pointer-events-none fc:border-2 fc:border-current fc:font-semibold fc:text-field-foreground fc:group-[[invalid]]:text-danger',
                 'fc:*:invisible fc:*:p-0 fc:*:h-4 fc:*:whitespace-nowrap fc:*:overflow-hidden fc:*:transition-[max-width] fc:*:duration-250 fc:*:ease-linear',
-                'fc:*:max-w-[0.01px] fc:peer-focus:*:max-w-full fc:peer-not-placeholder-shown:*:max-w-full',
+                'fc:*:max-w-[0.01px] fc:peer-not-placeholder-shown:*:max-w-full',
                 'fc:rounded-none' => $borderRadius === 'squared',
                 'fc:rounded-small' => $borderRadius === 'rounded-s',
                 'fc:rounded-pill' => $borderRadius === 'rounded',
             ])
         >
-            <legend><span class="fc:px-2">{!! $title !!}</span></legend>
+            <legend>
+                <span class="fc:px-2">{{ $title }}</span>
+            </legend>
         </fieldset>
     @endif
 
@@ -75,13 +80,13 @@
             'fc:mb-1' => $labelType === 'column',
             'fc:min-w-[100px] fc:mr-4 fc:py-2.5' => $labelType === 'row',
             'fc:[grid-area:input] fc:absolute fc:transition-all fc:duration-250 fc:ease-linear' => $labelType === 'floating',
-            'fc:top-2.5 fc:opacity-0 fc:peer-focus:-top-2 fc:peer-focus:opacity-100 fc:peer-not-placeholder-shown:-top-2 fc:peer-not-placeholder-shown:opacity-100' => $labelType === 'floating',
+            'fc:top-2.5 fc:opacity-0 fc:peer-not-placeholder-shown:-top-2 fc:peer-not-placeholder-shown:opacity-100' => $labelType === 'floating',
             'fc:left-2.5 fc:px-2 fc:rounded-full' => $labelType === 'floating' && ! $bottom,
             'fc:left-0' => $labelType === 'floating' && $bottom,
         ])
         id="{{ $id }}-title"
     >
-        {!! $title !!}
+        {{ $title }}
     </span>
 
     @if($hasIcon)
