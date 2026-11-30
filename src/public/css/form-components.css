@@ -473,6 +473,16 @@
 :is(:where(.fc\:peer):focus-visible ~ .fc\:peer-focus-visible\:outline-primary) {
   outline-color: var(--fc-primary, light-dark(#000, #fff));
 }
+:is(:where(.fc\:peer\/file):focus-visible ~ .fc\:peer-focus-visible\/file\:outline-2) {
+  outline-style: var(--tw-outline-style);
+  outline-width: 2px;
+}
+:is(:where(.fc\:peer\/file):focus-visible ~ .fc\:peer-focus-visible\/file\:outline-offset-2) {
+  outline-offset: 2px;
+}
+:is(:where(.fc\:peer\/file):focus-visible ~ .fc\:peer-focus-visible\/file\:outline-primary) {
+  outline-color: var(--fc-primary, light-dark(#000, #fff));
+}
 :is(:where(.fc\:peer):has(:is(option[value='']:checked)) ~ .fc\:peer-has-\[option\[value\=\'\'\]\:checked\]\:top-2\.5) {
   top: calc(var(--fc-spacing) * 2.5);
 }

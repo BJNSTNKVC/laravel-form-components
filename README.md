@@ -287,22 +287,14 @@ In case the field was not valid, depending on the `label-type` choice, component
 #### File
 
 ```blade
-<x-form::file name="file" placeholder="File placeholder" />
+<x-form::file
+    name="photo"
+    accept="image/*"
+/>
 ```
 
-Depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                               | label-type="row"                                            | label-type="floating"                                              |
-|-------------------------------------------------------------------|-------------------------------------------------------------|--------------------------------------------------------------------|
-| ![File Column Label Type](docs/images/components/column/File.png) | ![File Row Label Type](docs/images/components/row/File.png) | ![File Float Label Type](docs/images/components/floating/File.gif) |
-
-In case the field was not valid, depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                                        | label-type="row"                                                     |
-|----------------------------------------------------------------------------|----------------------------------------------------------------------|
-| ![File Column Label Error](docs/images/components/column/File%20Error.png) | ![File Row Label Error](docs/images/components/row/File%20Error.png) |
-
-> File component utilize built-in HTML element.
+The field shows an upload icon and the name of the chosen file, or how many were chosen. See the
+[File docs](src/Components/File/docs/README.md) for everything it does.
 
 ### Checkboxes and Radio Buttons
 
