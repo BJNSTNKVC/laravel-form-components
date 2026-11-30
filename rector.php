@@ -15,7 +15,6 @@ return RectorConfig::configure()
         __DIR__.'/src/FormComponentsServiceProvider.php',
         __DIR__.'/src/Helpers/Publisher.php',
         __DIR__.'/src/Components/Button/View/Components/Button.php',
-        __DIR__.'/src/Components/DateTime/View/Components/DateTime.php',
         __DIR__.'/src/config/form_components.php',
     ])
     ->withCache(__DIR__.'/build/rector')
