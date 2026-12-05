@@ -146,7 +146,7 @@ ones the page started with, so an `interactive` field hides them while it holds 
 
 The field takes the font of the page. A chosen radio and a switch turned on take `--fc-primary`, the knob of a switch
 turned on takes `--fc-primary-foreground`, and a switch turned off takes `--fc-muted`. Errors take `--fc-danger`. See
-[Theming](../../../../README.md#theming) for every variable. Add your own classes to the radio with `class` and to the
+[Theming](../../../../docs/theming.md) for every variable. Add your own classes to the radio with `class` and to the
 `<label>` with `label`. Consecutive fields space themselves.
 
 ## Accessibility

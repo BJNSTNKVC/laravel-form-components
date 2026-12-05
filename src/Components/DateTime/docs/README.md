@@ -175,7 +175,7 @@ one of the `image_formats` from the config renders as an `<img>`. An SVG file wh
 
 The field takes the font of the page and its text and border colour from `--fc-field-foreground`, with no fill of its
 own unless you set `--fc-field`. The icon takes the same colour. Errors take `--fc-danger`, and the corners of full
-borders take `--fc-radius-small` and `--fc-radius-pill`. See [Theming](../../../../README.md#theming) for every
+borders take `--fc-radius-small` and `--fc-radius-pill`. See [Theming](../../../../docs/theming.md) for every
 variable. In dark mode the field asks the browser for its dark date and time picker. Add your own classes to the input
 with `class` and to the `<label>` with `label`. Consecutive fields space themselves.
 

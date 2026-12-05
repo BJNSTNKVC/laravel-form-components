@@ -107,7 +107,7 @@ A `disabled` button greys out, ignores the pointer and can't be focused or press
 
 The button takes the font of the page, its fill from `--fc-primary` and its text from `--fc-primary-foreground`, black
 and white by default and the other way round in dark mode. A disabled button takes `--fc-muted`. The corners take
-`--fc-radius-small`, `--fc-radius-medium` and `--fc-radius-pill`. See [Theming](../../../../README.md#theming) for
+`--fc-radius-small`, `--fc-radius-medium` and `--fc-radius-pill`. See [Theming](../../../../docs/theming.md) for
 every variable. Add your own classes with `class`, which join the button's own.
 
 ## Accessibility

@@ -171,7 +171,7 @@ short with an ellipsis before they reach the icon.
 The field takes the font of the page and its text and border colour from `--fc-field-foreground`, with no fill of its
 own unless you set `--fc-field`. The icon takes the same colour. Errors take `--fc-danger`, the keyboard focus outline
 takes `--fc-primary`, and the corners of full borders take `--fc-radius-small` and `--fc-radius-pill`. See
-[Theming](../../../../README.md#theming) for every variable. Add your own classes to the text showing the chosen files
+[Theming](../../../../docs/theming.md) for every variable. Add your own classes to the text showing the chosen files
 with `class` and to the `<label>` with `label`. Consecutive fields space themselves.
 
 ## Accessibility
