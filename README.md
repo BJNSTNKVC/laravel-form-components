@@ -85,6 +85,7 @@ itself on every page that renders a component, so there is no tag to add. In a L
 - [Configuration](docs/configuration.md): the config file, its defaults and the translations.
 - [Theming](docs/theming.md): colours, fonts, corners and dark mode.
 - [Publishing components](docs/publishing.md): copying a component into your app to change it freely.
+- [Upgrading to 2.0](docs/upgrading.md): every breaking change since 1.x and what to do about it.
 
 ## Changelog
 
