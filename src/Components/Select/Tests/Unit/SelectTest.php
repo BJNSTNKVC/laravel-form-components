@@ -6,6 +6,7 @@ namespace Bjnstnkvc\FormComponents\Components\Select\Tests\Unit;
 
 use Bjnstnkvc\FormComponents\Components\Select\View\Components\Select;
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -15,38 +16,72 @@ class SelectTest extends TestCase
     #[DataProvider('names')]
     public function it_turns_the_name_into_a_slug(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Select($name))->name);
+        $this->assertSame($expected, $this->rendered(new Select($name))['name']);
+    }
+
+    #[Test]
+    #[DataProvider('models')]
+    public function it_takes_its_name_from_wire_model(string $attribute): void
+    {
+        $this->assertSame('profile.firstName', $this->rendered(new Select, [$attribute => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_prefers_a_given_name_over_wire_model(): void
+    {
+        $this->assertSame('first_name', $this->rendered(new Select('first_name'), ['wire:model' => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_needs_a_name_or_wire_model(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->rendered(new Select);
     }
 
     #[Test]
     public function it_takes_its_id_from_the_name(): void
     {
-        $this->assertSame('home_country', (new Select('Home country'))->id);
+        $this->assertSame('home_country', $this->rendered(new Select('Home country'))['id']);
     }
 
     #[Test]
     public function it_keeps_a_given_id(): void
     {
-        $this->assertSame('billing_country', (new Select('country', id: 'billing_country'))->id);
+        $this->assertSame('billing_country', $this->rendered(new Select('country', id: 'billing_country'))['id']);
+    }
+
+    #[Test]
+    public function it_takes_its_id_from_wire_model(): void
+    {
+        $this->assertSame('profile_firstName', $this->rendered(new Select, ['wire:model' => 'profile.firstName'])['id']);
     }
 
     #[Test]
     #[DataProvider('titles')]
     public function it_takes_its_title_from_the_name(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Select($name))->title);
+        $this->assertSame($expected, $this->rendered(new Select($name))['title']);
     }
 
     #[Test]
     public function it_keeps_a_given_title(): void
     {
-        $this->assertSame('Where you live', (new Select('country', title: 'Where you live'))->title);
+        $this->assertSame('Where you live', $this->rendered(new Select('country', title: 'Where you live'))['title']);
+    }
+
+    #[Test]
+    #[DataProvider('modelTitles')]
+    public function it_takes_its_title_from_wire_model(string $model, string $expected): void
+    {
+        $this->assertSame($expected, $this->rendered(new Select, ['wire:model' => $model])['title']);
     }
 
     #[Test]
     public function it_has_no_options_by_default(): void
     {
-        $this->assertSame([], (new Select('country'))->options);
+        $this->assertSame([], $this->rendered(new Select('country'))['options']);
     }
 
     #[Test]
@@ -106,7 +141,7 @@ class SelectTest extends TestCase
     {
         $select = new Select('user', model: $this->users(), modelValue: 'first_name');
 
-        $this->assertSame([null, null], array_column($select->options, 'data'));
+        $this->assertSame([null, null], array_column($this->offered($select), 'data'));
     }
 
     #[Test]
@@ -115,7 +150,7 @@ class SelectTest extends TestCase
         $select = new Select('user', model: $this->users(), modelValue: 'first_name', jsDataKey: 'last-name', jsDataValue: 'last_name');
 
         $this->assertSame('last-name', $select->jsDataKey);
-        $this->assertSame(['Doe', 'Does'], array_column($select->options, 'data'));
+        $this->assertSame(['Doe', 'Does'], array_column($this->offered($select), 'data'));
     }
 
     #[Test]
@@ -123,7 +158,7 @@ class SelectTest extends TestCase
     {
         $select = new Select('user', model: $this->users(), modelValue: 'first_name', jsDataValue: 'last_name');
 
-        $this->assertSame([null, null], array_column($select->options, 'data'));
+        $this->assertSame([null, null], array_column($this->offered($select), 'data'));
     }
 
     #[Test]
@@ -317,6 +352,18 @@ class SelectTest extends TestCase
     }
 
     /**
+     * wire:model attributes, with and without modifiers.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function models(): iterable
+    {
+        yield 'plain' => ['wire:model'];
+        yield 'live' => ['wire:model.live'];
+        yield 'debounced' => ['wire:model.live.debounce.500ms'];
+    }
+
+    /**
      * Names as written, with the title taken from them.
      *
      * @return iterable<string, array{string, string}>
@@ -326,6 +373,19 @@ class SelectTest extends TestCase
         yield 'one word' => ['country', 'Country'];
         yield 'snake case' => ['home_country', 'Home Country'];
         yield 'kebab case' => ['home-country', 'Home Country'];
+    }
+
+    /**
+     * Bound properties, with the title taken from them.
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function modelTitles(): iterable
+    {
+        yield 'property' => ['email', 'Email'];
+        yield 'camel case' => ['firstName', 'First Name'];
+        yield 'form object' => ['profile.firstName', 'First Name'];
+        yield 'array item' => ['items.0.name', 'Name'];
     }
 
     /**
@@ -394,11 +454,24 @@ class SelectTest extends TestCase
     }
 
     /**
+     * Options the select renders with.
+     *
+     * @return list<array{value: string, label: string, data: string|null, selected: bool}>
+     */
+    private function offered(Select $select): array
+    {
+        /** @var list<array{value: string, label: string, data: string|null, selected: bool}> $options */
+        $options = $this->rendered($select)['options'];
+
+        return $options;
+    }
+
+    /**
      * Options written as value and label pairs.
      */
     private function choices(Select $select): string
     {
-        return implode(', ', array_map(fn (array $option): string => $option['value'].': '.$option['label'], $select->options));
+        return implode(', ', array_map(fn (array $option): string => $option['value'].': '.$option['label'], $this->offered($select)));
     }
 
     /**
@@ -406,7 +479,7 @@ class SelectTest extends TestCase
      */
     private function selected(Select $select): string
     {
-        return implode(', ', array_column(array_filter($select->options, fn (array $option): bool => $option['selected']), 'value'));
+        return implode(', ', array_column(array_filter($this->offered($select), fn (array $option): bool => $option['selected']), 'value'));
     }
 
     /**

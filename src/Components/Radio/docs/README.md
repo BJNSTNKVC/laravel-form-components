@@ -54,7 +54,7 @@ Each option renders:
 
 | Attribute           | Default                          | Description                                                           |
 |---------------------|----------------------------------|-----------------------------------------------------------------------|
-| `name`              | Required                         | Name the group is submitted under, written as a slug such as `plan`.  |
+| `name`              | The `wire:model`                 | Name the group is submitted under, written as a slug such as `plan`.  |
 | `value`             | None                             | Value the radio submits once chosen. Without one, it submits `on`.    |
 | `title`             | Value, or name, in headline case | Title naming the option.                                              |
 | `id`                | Name and value, as a slug        | Id of the radio, such as `plan_basic`. Its title and error follow it. |
@@ -121,6 +121,26 @@ Errors stay until the next submission. With `interactive` on, every option of th
 them is chosen, so people see the error go away as they fix it. Radios belong to the same group when they share a name
 and a form. This needs the field's Alpine data, `form_radio`, which `php artisan form-components:install` registers.
 Without it, the field still renders and submits, and its error simply stays.
+
+## Livewire
+
+Bind the field to a Livewire property with `wire:model` and leave out `name`:
+
+```blade
+<x-form::radio
+    wire:model="profile.plan"
+    value="pro"
+/>
+```
+
+The field takes its name from the property as written, here `profile.plan`, so it shows the validation messages Livewire
+keeps for that property, nested properties and form objects included. Its id is the property with dots swapped for
+underscores, followed by the value, `profile_plan_pro`, and its title is its value, `Pro`, or the last part of the
+property when it has no value. Modifiers such as `wire:model.live` don't change any of these. A `name` you pass still
+wins, written as a slug, and a field with neither a `name` nor a `wire:model` throws an exception when it renders.
+
+Errors Livewire adds or removes after the page loads, such as those of a failed `$this->validate()`, behave like the
+ones the page started with, so an `interactive` field hides them while it holds a value.
 
 ## Styling
 

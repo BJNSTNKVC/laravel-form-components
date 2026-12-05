@@ -14,13 +14,6 @@ export default () => ({
     $input: undefined,
 
     /**
-     * Validation error.
-     *
-     * @type { HTMLSpanElement | undefined }
-     */
-    $error: undefined,
-
-    /**
      * Initialize the input.
      *
      * @return { void }
@@ -28,7 +21,6 @@ export default () => ({
     init() {
         this.$field = this.$el;
         this.$input = this.$refs.input;
-        this.$error = this.$refs.error;
 
         this.addEventListeners();
     },
@@ -73,6 +65,15 @@ export default () => ({
             this.$input.removeAttribute('aria-invalid');
             this.$input.removeAttribute('aria-describedby');
         }
+    },
+
+    /**
+     * Validation error, which Livewire may add or remove later.
+     *
+     * @return { HTMLSpanElement | undefined }
+     */
+    get $error() {
+        return this.$refs.error;
     },
 
     /**

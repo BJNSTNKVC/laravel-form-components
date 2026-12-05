@@ -6,6 +6,7 @@ namespace Bjnstnkvc\FormComponents\Components\Radio\Tests\Unit;
 
 use Bjnstnkvc\FormComponents\Components\Radio\View\Components\Radio;
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -15,7 +16,28 @@ class RadioTest extends TestCase
     #[DataProvider('names')]
     public function it_turns_the_name_into_a_slug(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Radio($name))->name);
+        $this->assertSame($expected, $this->rendered(new Radio($name))['name']);
+    }
+
+    #[Test]
+    #[DataProvider('models')]
+    public function it_takes_its_name_from_wire_model(string $attribute): void
+    {
+        $this->assertSame('profile.firstName', $this->rendered(new Radio, [$attribute => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_prefers_a_given_name_over_wire_model(): void
+    {
+        $this->assertSame('first_name', $this->rendered(new Radio('first_name'), ['wire:model' => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_needs_a_name_or_wire_model(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->rendered(new Radio);
     }
 
     #[Test]
@@ -34,38 +56,51 @@ class RadioTest extends TestCase
     #[DataProvider('titles')]
     public function it_takes_its_title_from_the_name(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Radio($name))->title);
+        $this->assertSame($expected, $this->rendered(new Radio($name))['title']);
     }
 
     #[Test]
     #[DataProvider('titles')]
     public function it_takes_its_title_from_the_value(string $value, string $expected): void
     {
-        $this->assertSame($expected, (new Radio('plan', value: $value))->title);
+        $this->assertSame($expected, $this->rendered(new Radio('plan', value: $value))['title']);
     }
 
     #[Test]
     public function it_keeps_a_given_title(): void
     {
-        $this->assertSame('Monthly billing', (new Radio('billing', value: 'monthly', title: 'Monthly billing'))->title);
+        $this->assertSame('Monthly billing', $this->rendered(new Radio('billing', value: 'monthly', title: 'Monthly billing'))['title']);
+    }
+
+    #[Test]
+    #[DataProvider('modelTitles')]
+    public function it_takes_its_title_from_wire_model(string $model, string $expected): void
+    {
+        $this->assertSame($expected, $this->rendered(new Radio, ['wire:model' => $model])['title']);
     }
 
     #[Test]
     public function it_takes_its_id_from_the_name(): void
     {
-        $this->assertSame('billing_plan', (new Radio('Billing plan'))->id);
+        $this->assertSame('billing_plan', $this->rendered(new Radio('Billing plan'))['id']);
     }
 
     #[Test]
     public function it_takes_its_id_from_the_name_and_value(): void
     {
-        $this->assertSame('billing_plan_pro_yearly', (new Radio('Billing plan', value: 'Pro Yearly'))->id);
+        $this->assertSame('billing_plan_pro_yearly', $this->rendered(new Radio('Billing plan', value: 'Pro Yearly'))['id']);
     }
 
     #[Test]
     public function it_keeps_a_given_id(): void
     {
-        $this->assertSame('signup_plan', (new Radio('plan', value: 'pro', id: 'signup_plan'))->id);
+        $this->assertSame('signup_plan', $this->rendered(new Radio('plan', value: 'pro', id: 'signup_plan'))['id']);
+    }
+
+    #[Test]
+    public function it_takes_its_id_from_wire_model_and_value(): void
+    {
+        $this->assertSame('profile_plan_pro', $this->rendered(new Radio(value: 'pro'), ['wire:model' => 'profile.plan'])['id']);
     }
 
     #[Test]
@@ -126,14 +161,14 @@ class RadioTest extends TestCase
     #[Test]
     public function it_is_unchecked_by_default(): void
     {
-        $this->assertFalse((new Radio('plan'))->checked);
+        $this->assertFalse($this->rendered(new Radio('plan'))['checked']);
     }
 
     #[Test]
     #[DataProvider('checks')]
     public function it_reads_the_checked_state(bool|string $given, bool $expected): void
     {
-        $this->assertSame($expected, (new Radio('plan', checked: $given))->checked);
+        $this->assertSame($expected, $this->rendered(new Radio('plan', checked: $given))['checked']);
     }
 
     #[Test]
@@ -141,8 +176,8 @@ class RadioTest extends TestCase
     {
         $this->withOldInput(['plan' => 'pro']);
 
-        $this->assertTrue((new Radio('plan', value: 'pro'))->checked);
-        $this->assertFalse((new Radio('plan', value: 'basic', checked: true))->checked);
+        $this->assertTrue($this->rendered(new Radio('plan', value: 'pro'))['checked']);
+        $this->assertFalse($this->rendered(new Radio('plan', value: 'basic', checked: true))['checked']);
     }
 
     #[Test]
@@ -150,7 +185,7 @@ class RadioTest extends TestCase
     {
         $this->withOldInput(['plan' => 'on']);
 
-        $this->assertTrue((new Radio('plan'))->checked);
+        $this->assertTrue($this->rendered(new Radio('plan'))['checked']);
     }
 
     #[Test]
@@ -158,7 +193,7 @@ class RadioTest extends TestCase
     {
         $this->withOldInput(['email' => 'john@example.com']);
 
-        $this->assertFalse((new Radio('plan', value: 'pro', checked: true))->checked);
+        $this->assertFalse($this->rendered(new Radio('plan', value: 'pro', checked: true))['checked']);
     }
 
     #[Test]
@@ -166,7 +201,7 @@ class RadioTest extends TestCase
     {
         $this->withOldInput([]);
 
-        $this->assertTrue((new Radio('plan', value: 'pro', checked: true))->checked);
+        $this->assertTrue($this->rendered(new Radio('plan', value: 'pro', checked: true))['checked']);
     }
 
     /**
@@ -182,6 +217,18 @@ class RadioTest extends TestCase
     }
 
     /**
+     * wire:model attributes, with and without modifiers.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function models(): iterable
+    {
+        yield 'plain' => ['wire:model'];
+        yield 'live' => ['wire:model.live'];
+        yield 'debounced' => ['wire:model.live.debounce.500ms'];
+    }
+
+    /**
      * Names or values as written, with the title taken from them.
      *
      * @return iterable<string, array{string, string}>
@@ -191,6 +238,19 @@ class RadioTest extends TestCase
         yield 'one word' => ['plan', 'Plan'];
         yield 'snake case' => ['billing_plan', 'Billing Plan'];
         yield 'kebab case' => ['billing-plan', 'Billing Plan'];
+    }
+
+    /**
+     * Bound properties, with the title taken from them.
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function modelTitles(): iterable
+    {
+        yield 'property' => ['email', 'Email'];
+        yield 'camel case' => ['firstName', 'First Name'];
+        yield 'form object' => ['profile.firstName', 'First Name'];
+        yield 'array item' => ['items.0.name', 'Name'];
     }
 
     /**

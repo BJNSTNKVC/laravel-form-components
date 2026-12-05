@@ -42,7 +42,7 @@ This renders:
 
 | Attribute           | Default                    | Description                                                                |
 |---------------------|----------------------------|----------------------------------------------------------------------------|
-| `name`              | Required                   | Name the text is submitted under, written as a slug such as `bio`.         |
+| `name`              | The `wire:model`           | Name the text is submitted under, written as a slug such as `bio`.         |
 | `id`                | The name                   | Id of the textarea. Its title and error take their ids from it.            |
 | `title`             | Name in headline case      | Title naming the field, also used as its placeholder.                      |
 | `value`             | None                       | Text the textarea starts with.                                             |
@@ -104,6 +104,23 @@ and the border takes the error colour. With `invalidated-title` on, the title ta
 Errors stay until the next submission. With `interactive` on, the field hides its error while the textarea holds text
 and shows it again once the text is removed, so people see the error go away as they fix it. This also needs
 `form_textarea`. Without it, the error simply stays.
+
+## Livewire
+
+Bind the field to a Livewire property with `wire:model` and leave out `name`:
+
+```blade
+<x-form::textarea wire:model="profile.bio" />
+```
+
+The field takes its name from the property as written, here `profile.bio`, so it shows the validation messages Livewire
+keeps for that property, nested properties and form objects included. Its id is the property with dots swapped for
+underscores, `profile_bio`, and its title is the last part of the property in headline case, `Bio`. Modifiers such as
+`wire:model.live` don't change any of these. A `name` you pass still wins, written as a slug, and a field with neither a
+`name` nor a `wire:model` throws an exception when it renders.
+
+Errors Livewire adds or removes after the page loads, such as those of a failed `$this->validate()`, behave like the
+ones the page started with, so an `interactive` field hides them while it holds a value.
 
 ## Icons
 

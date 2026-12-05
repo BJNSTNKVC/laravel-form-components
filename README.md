@@ -102,6 +102,15 @@ document.addEventListener('alpine:init', () => {
 | Textarea | `textarea` | `form_textarea` |
 | Time | `time` | `form_time` |
 
+### Livewire
+
+Bind a field to a Livewire property with `wire:model` and leave out its name. The field takes its name, id and title
+from the property and shows the property's validation messages, nested properties and form objects included:
+
+```blade
+<x-form::input wire:model="profile.firstName" />
+```
+
 ### Form Components
 
 In order to use the Form components, use standard [Blade Component syntax from the [docs](https://laravel.com/docs/9.x/blade#rendering-components). By the default, the Form
@@ -110,7 +119,7 @@ Form components are using attributes which dictate how the component will be ren
 
 Following attributes are worth mentioning:
 
-- **name** - Name of the component (required).
+- **name** - Name of the component (when not provided the `wire:model` property will be used).
 - **id** - ID of the component (when not provided the `name` will be used).
 - **title** - Title of the component (when not provided the `name` will be used).
 - **placeholder** - Placeholder of the component (when not provided the `name` will be used).

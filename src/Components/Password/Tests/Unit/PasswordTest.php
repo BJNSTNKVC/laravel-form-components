@@ -6,6 +6,7 @@ namespace Bjnstnkvc\FormComponents\Components\Password\Tests\Unit;
 
 use Bjnstnkvc\FormComponents\Components\Password\View\Components\Password;
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -15,44 +16,78 @@ class PasswordTest extends TestCase
     #[DataProvider('names')]
     public function it_turns_the_name_into_a_slug(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Password($name))->name);
+        $this->assertSame($expected, $this->rendered(new Password($name))['name']);
+    }
+
+    #[Test]
+    #[DataProvider('models')]
+    public function it_takes_its_name_from_wire_model(string $attribute): void
+    {
+        $this->assertSame('profile.firstName', $this->rendered(new Password, [$attribute => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_prefers_a_given_name_over_wire_model(): void
+    {
+        $this->assertSame('first_name', $this->rendered(new Password('first_name'), ['wire:model' => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_needs_a_name_or_wire_model(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->rendered(new Password);
     }
 
     #[Test]
     public function it_takes_its_id_from_the_name(): void
     {
-        $this->assertSame('new_password', (new Password('New password'))->id);
+        $this->assertSame('new_password', $this->rendered(new Password('New password'))['id']);
     }
 
     #[Test]
     public function it_keeps_a_given_id(): void
     {
-        $this->assertSame('account_password', (new Password('password', id: 'account_password'))->id);
+        $this->assertSame('account_password', $this->rendered(new Password('password', id: 'account_password'))['id']);
+    }
+
+    #[Test]
+    public function it_takes_its_id_from_wire_model(): void
+    {
+        $this->assertSame('profile_firstName', $this->rendered(new Password, ['wire:model' => 'profile.firstName'])['id']);
     }
 
     #[Test]
     #[DataProvider('titles')]
     public function it_takes_its_title_from_the_name(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Password($name))->title);
+        $this->assertSame($expected, $this->rendered(new Password($name))['title']);
     }
 
     #[Test]
     public function it_keeps_a_given_title(): void
     {
-        $this->assertSame('Your password', (new Password('password', title: 'Your password'))->title);
+        $this->assertSame('Your password', $this->rendered(new Password('password', title: 'Your password'))['title']);
+    }
+
+    #[Test]
+    #[DataProvider('modelTitles')]
+    public function it_takes_its_title_from_wire_model(string $model, string $expected): void
+    {
+        $this->assertSame($expected, $this->rendered(new Password, ['wire:model' => $model])['title']);
     }
 
     #[Test]
     public function it_has_no_value_by_default(): void
     {
-        $this->assertNull((new Password('password'))->value);
+        $this->assertNull($this->rendered(new Password('password'))['value']);
     }
 
     #[Test]
     public function it_keeps_a_given_value(): void
     {
-        $this->assertSame('correct-horse', (new Password('password', value: 'correct-horse'))->value);
+        $this->assertSame('correct-horse', $this->rendered(new Password('password', value: 'correct-horse'))['value']);
     }
 
     #[Test]
@@ -61,7 +96,7 @@ class PasswordTest extends TestCase
     {
         $this->withOldInput(['password' => $old]);
 
-        $this->assertSame($old, (new Password('password', value: 'correct-horse'))->value);
+        $this->assertSame($old, $this->rendered(new Password('password', value: 'correct-horse'))['value']);
     }
 
     #[Test]
@@ -70,7 +105,7 @@ class PasswordTest extends TestCase
     {
         $this->withOldInput(['password' => $old]);
 
-        $this->assertSame('correct-horse', (new Password('password', value: 'correct-horse'))->value);
+        $this->assertSame('correct-horse', $this->rendered(new Password('password', value: 'correct-horse'))['value']);
     }
 
     #[Test]
@@ -282,6 +317,18 @@ class PasswordTest extends TestCase
     }
 
     /**
+     * wire:model attributes, with and without modifiers.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function models(): iterable
+    {
+        yield 'plain' => ['wire:model'];
+        yield 'live' => ['wire:model.live'];
+        yield 'debounced' => ['wire:model.live.debounce.500ms'];
+    }
+
+    /**
      * Names as written, with the title taken from them.
      *
      * @return iterable<string, array{string, string}>
@@ -291,6 +338,19 @@ class PasswordTest extends TestCase
         yield 'one word' => ['password', 'Password'];
         yield 'snake case' => ['new_password', 'New Password'];
         yield 'kebab case' => ['new-password', 'New Password'];
+    }
+
+    /**
+     * Bound properties, with the title taken from them.
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function modelTitles(): iterable
+    {
+        yield 'property' => ['email', 'Email'];
+        yield 'camel case' => ['firstName', 'First Name'];
+        yield 'form object' => ['profile.firstName', 'First Name'];
+        yield 'array item' => ['items.0.name', 'Name'];
     }
 
     /**

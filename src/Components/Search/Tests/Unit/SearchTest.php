@@ -6,6 +6,7 @@ namespace Bjnstnkvc\FormComponents\Components\Search\Tests\Unit;
 
 use Bjnstnkvc\FormComponents\Components\Search\View\Components\Search;
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -15,44 +16,78 @@ class SearchTest extends TestCase
     #[DataProvider('names')]
     public function it_turns_the_name_into_a_slug(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Search($name))->name);
+        $this->assertSame($expected, $this->rendered(new Search($name))['name']);
+    }
+
+    #[Test]
+    #[DataProvider('models')]
+    public function it_takes_its_name_from_wire_model(string $attribute): void
+    {
+        $this->assertSame('profile.firstName', $this->rendered(new Search, [$attribute => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_prefers_a_given_name_over_wire_model(): void
+    {
+        $this->assertSame('first_name', $this->rendered(new Search('first_name'), ['wire:model' => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_needs_a_name_or_wire_model(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->rendered(new Search);
     }
 
     #[Test]
     public function it_takes_its_id_from_the_name(): void
     {
-        $this->assertSame('search_query', (new Search('Search query'))->id);
+        $this->assertSame('search_query', $this->rendered(new Search('Search query'))['id']);
     }
 
     #[Test]
     public function it_keeps_a_given_id(): void
     {
-        $this->assertSame('site_search', (new Search('query', id: 'site_search'))->id);
+        $this->assertSame('site_search', $this->rendered(new Search('query', id: 'site_search'))['id']);
+    }
+
+    #[Test]
+    public function it_takes_its_id_from_wire_model(): void
+    {
+        $this->assertSame('profile_firstName', $this->rendered(new Search, ['wire:model' => 'profile.firstName'])['id']);
     }
 
     #[Test]
     #[DataProvider('titles')]
     public function it_takes_its_title_from_the_name(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Search($name))->title);
+        $this->assertSame($expected, $this->rendered(new Search($name))['title']);
     }
 
     #[Test]
     public function it_keeps_a_given_title(): void
     {
-        $this->assertSame('Search the site', (new Search('query', title: 'Search the site'))->title);
+        $this->assertSame('Search the site', $this->rendered(new Search('query', title: 'Search the site'))['title']);
+    }
+
+    #[Test]
+    #[DataProvider('modelTitles')]
+    public function it_takes_its_title_from_wire_model(string $model, string $expected): void
+    {
+        $this->assertSame($expected, $this->rendered(new Search, ['wire:model' => $model])['title']);
     }
 
     #[Test]
     public function it_has_no_value_by_default(): void
     {
-        $this->assertNull((new Search('query'))->value);
+        $this->assertNull($this->rendered(new Search('query'))['value']);
     }
 
     #[Test]
     public function it_keeps_a_given_value(): void
     {
-        $this->assertSame('laravel', (new Search('query', value: 'laravel'))->value);
+        $this->assertSame('laravel', $this->rendered(new Search('query', value: 'laravel'))['value']);
     }
 
     #[Test]
@@ -61,7 +96,7 @@ class SearchTest extends TestCase
     {
         $this->withOldInput(['query' => $old]);
 
-        $this->assertSame($old, (new Search('query', value: 'laravel'))->value);
+        $this->assertSame($old, $this->rendered(new Search('query', value: 'laravel'))['value']);
     }
 
     #[Test]
@@ -70,7 +105,7 @@ class SearchTest extends TestCase
     {
         $this->withOldInput(['query' => $old]);
 
-        $this->assertSame('laravel', (new Search('query', value: 'laravel'))->value);
+        $this->assertSame('laravel', $this->rendered(new Search('query', value: 'laravel'))['value']);
     }
 
     #[Test]
@@ -264,6 +299,18 @@ class SearchTest extends TestCase
     }
 
     /**
+     * wire:model attributes, with and without modifiers.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function models(): iterable
+    {
+        yield 'plain' => ['wire:model'];
+        yield 'live' => ['wire:model.live'];
+        yield 'debounced' => ['wire:model.live.debounce.500ms'];
+    }
+
+    /**
      * Names as written, with the title taken from them.
      *
      * @return iterable<string, array{string, string}>
@@ -273,6 +320,19 @@ class SearchTest extends TestCase
         yield 'one word' => ['search', 'Search'];
         yield 'snake case' => ['search_query', 'Search Query'];
         yield 'kebab case' => ['search-query', 'Search Query'];
+    }
+
+    /**
+     * Bound properties, with the title taken from them.
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function modelTitles(): iterable
+    {
+        yield 'property' => ['email', 'Email'];
+        yield 'camel case' => ['firstName', 'First Name'];
+        yield 'form object' => ['profile.firstName', 'First Name'];
+        yield 'array item' => ['items.0.name', 'Name'];
     }
 
     /**

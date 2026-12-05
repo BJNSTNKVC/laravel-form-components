@@ -50,7 +50,7 @@ as `HH:MM:SS` on a 24-hour clock.
 
 | Attribute           | Default                    | Description                                                               |
 |---------------------|----------------------------|---------------------------------------------------------------------------|
-| `name`              | Required                   | Name the time is submitted under, written as a slug such as `start_time`. |
+| `name`              | The `wire:model`           | Name the time is submitted under, written as a slug such as `start_time`. |
 | `id`                | The name                   | Id of the input. Its title and error take their ids from it.              |
 | `title`             | Name in headline case      | Title naming the field.                                                   |
 | `value`             | None                       | Time the input starts with, as text or a date object such as a `Carbon`.  |
@@ -129,6 +129,23 @@ time and shows it again once the time is removed, so people see the error go awa
 in part counts as empty. This needs the field's Alpine data, `form_time`, which `php artisan form-components:install`
 registers. Without it, the field still renders and submits, a floating title doesn't follow what people enter, and
 its error simply stays.
+
+## Livewire
+
+Bind the field to a Livewire property with `wire:model` and leave out `name`:
+
+```blade
+<x-form::time wire:model="event.startTime" />
+```
+
+The field takes its name from the property as written, here `event.startTime`, so it shows the validation messages
+Livewire keeps for that property, nested properties and form objects included. Its id is the property with dots swapped
+for underscores, `event_startTime`, and its title is the last part of the property in headline case, `Start Time`.
+Modifiers such as `wire:model.live` don't change any of these. A `name` you pass still wins, written as a slug, and a
+field with neither a `name` nor a `wire:model` throws an exception when it renders.
+
+Errors Livewire adds or removes after the page loads, such as those of a failed `$this->validate()`, behave like the
+ones the page started with, so an `interactive` field hides them while it holds a value.
 
 ## Icons
 

@@ -76,4 +76,47 @@ class LivewireTest extends TestCase
                 ->assertInputValue('search', '');
         });
     }
+
+    #[Test]
+    public function it_binds_fields_to_properties(): void
+    {
+        $this->browse(function (Browser $browser): void {
+            $browser->visit('/')
+                ->type('email', 'john@example.com')
+                ->type('#profile_firstName', 'John')
+                ->click('label[for="terms"]')
+                ->select('country', 'spain')
+                ->click('label[for="plan_premium"]')
+                ->click('#save')
+                ->waitFor('#saved')
+                ->assertSeeIn('#saved', 'john@example.com, John, Terms, spain, premium');
+        });
+    }
+
+    #[Test]
+    public function it_shows_errors_of_bound_properties(): void
+    {
+        $this->browse(function (Browser $browser): void {
+            $browser->visit('/')
+                ->click('#save')
+                ->waitFor('label[for="email"] [role="alert"]');
+
+            foreach (['email', 'profile_firstName', 'terms', 'country', 'plan_basic', 'plan_premium'] as $id) {
+                $this->assertInvalid($browser, $id);
+            }
+        });
+    }
+
+    #[Test]
+    public function it_hides_an_error_livewire_shows_later(): void
+    {
+        $this->browse(function (Browser $browser): void {
+            $browser->visit('/')
+                ->click('#save')
+                ->waitFor('label[for="email"] [role="alert"]')
+                ->type('email', 'john@example.com');
+
+            $this->assertValid($browser, 'email');
+        });
+    }
 }

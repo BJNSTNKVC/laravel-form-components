@@ -9,6 +9,7 @@ use Bjnstnkvc\FormComponents\Tests\TestCase;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Illuminate\Support\Carbon;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -18,46 +19,80 @@ class TimeTest extends TestCase
     #[DataProvider('names')]
     public function it_turns_the_name_into_a_slug(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Time($name))->name);
+        $this->assertSame($expected, $this->rendered(new Time($name))['name']);
+    }
+
+    #[Test]
+    #[DataProvider('models')]
+    public function it_takes_its_name_from_wire_model(string $attribute): void
+    {
+        $this->assertSame('profile.firstName', $this->rendered(new Time, [$attribute => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_prefers_a_given_name_over_wire_model(): void
+    {
+        $this->assertSame('first_name', $this->rendered(new Time('first_name'), ['wire:model' => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_needs_a_name_or_wire_model(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->rendered(new Time);
     }
 
     #[Test]
     public function it_takes_its_id_from_the_name(): void
     {
-        $this->assertSame('start_time', (new Time('Start time'))->id);
+        $this->assertSame('start_time', $this->rendered(new Time('Start time'))['id']);
     }
 
     #[Test]
     public function it_keeps_a_given_id(): void
     {
-        $this->assertSame('shift_start', (new Time('start', id: 'shift_start'))->id);
+        $this->assertSame('shift_start', $this->rendered(new Time('start', id: 'shift_start'))['id']);
+    }
+
+    #[Test]
+    public function it_takes_its_id_from_wire_model(): void
+    {
+        $this->assertSame('profile_firstName', $this->rendered(new Time, ['wire:model' => 'profile.firstName'])['id']);
     }
 
     #[Test]
     #[DataProvider('titles')]
     public function it_takes_its_title_from_the_name(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Time($name))->title);
+        $this->assertSame($expected, $this->rendered(new Time($name))['title']);
     }
 
     #[Test]
     public function it_keeps_a_given_title(): void
     {
-        $this->assertSame('Wake-up time', (new Time('alarm', title: 'Wake-up time'))->title);
+        $this->assertSame('Wake-up time', $this->rendered(new Time('alarm', title: 'Wake-up time'))['title']);
+    }
+
+    #[Test]
+    #[DataProvider('modelTitles')]
+    public function it_takes_its_title_from_wire_model(string $model, string $expected): void
+    {
+        $this->assertSame($expected, $this->rendered(new Time, ['wire:model' => $model])['title']);
     }
 
     #[Test]
     #[DataProvider('emptyValues')]
     public function it_has_no_value_without_a_time(?string $value): void
     {
-        $this->assertNull((new Time('alarm', value: $value))->value);
+        $this->assertNull($this->rendered(new Time('alarm', value: $value))['value']);
     }
 
     #[Test]
     #[DataProvider('values')]
     public function it_turns_the_value_into_a_time(DateTimeInterface|string $value, string $expected): void
     {
-        $this->assertSame($expected, (new Time('alarm', value: $value))->value);
+        $this->assertSame($expected, $this->rendered(new Time('alarm', value: $value))['value']);
     }
 
     #[Test]
@@ -65,7 +100,7 @@ class TimeTest extends TestCase
     {
         $this->withOldInput(['alarm' => '07:15']);
 
-        $this->assertSame('07:15', (new Time('alarm', value: '06:30'))->value);
+        $this->assertSame('07:15', $this->rendered(new Time('alarm', value: '06:30'))['value']);
     }
 
     #[Test]
@@ -74,7 +109,7 @@ class TimeTest extends TestCase
     {
         $this->withOldInput(['alarm' => $old]);
 
-        $this->assertSame('06:30:00', (new Time('alarm', value: '06:30'))->value);
+        $this->assertSame('06:30:00', $this->rendered(new Time('alarm', value: '06:30'))['value']);
     }
 
     #[Test]
@@ -223,6 +258,18 @@ class TimeTest extends TestCase
     }
 
     /**
+     * wire:model attributes, with and without modifiers.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function models(): iterable
+    {
+        yield 'plain' => ['wire:model'];
+        yield 'live' => ['wire:model.live'];
+        yield 'debounced' => ['wire:model.live.debounce.500ms'];
+    }
+
+    /**
      * Names as written, with the title taken from them.
      *
      * @return iterable<string, array{string, string}>
@@ -232,6 +279,19 @@ class TimeTest extends TestCase
         yield 'one word' => ['alarm', 'Alarm'];
         yield 'snake case' => ['start_time', 'Start Time'];
         yield 'kebab case' => ['start-time', 'Start Time'];
+    }
+
+    /**
+     * Bound properties, with the title taken from them.
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function modelTitles(): iterable
+    {
+        yield 'property' => ['email', 'Email'];
+        yield 'camel case' => ['firstName', 'First Name'];
+        yield 'form object' => ['profile.firstName', 'First Name'];
+        yield 'array item' => ['items.0.name', 'Name'];
     }
 
     /**

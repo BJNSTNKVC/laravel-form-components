@@ -49,7 +49,7 @@ as `YYYY-MM-DD`.
 
 | Attribute           | Default                    | Description                                                               |
 |---------------------|----------------------------|---------------------------------------------------------------------------|
-| `name`              | Required                   | Name the date is submitted under, written as a slug such as `start_date`. |
+| `name`              | The `wire:model`           | Name the date is submitted under, written as a slug such as `start_date`. |
 | `id`                | The name                   | Id of the input. Its title and error take their ids from it.              |
 | `title`             | Name in headline case      | Title naming the field.                                                   |
 | `value`             | None                       | Date the input starts with, as text or a date object such as a `Carbon`.  |
@@ -115,6 +115,23 @@ date and shows it again once the date is removed, so people see the error go awa
 in part counts as empty. This needs the field's Alpine data, `form_date`, which `php artisan form-components:install`
 registers. Without it, the field still renders and submits, a floating title doesn't follow what people enter, and
 its error simply stays.
+
+## Livewire
+
+Bind the field to a Livewire property with `wire:model` and leave out `name`:
+
+```blade
+<x-form::date wire:model="event.startDate" />
+```
+
+The field takes its name from the property as written, here `event.startDate`, so it shows the validation messages
+Livewire keeps for that property, nested properties and form objects included. Its id is the property with dots swapped
+for underscores, `event_startDate`, and its title is the last part of the property in headline case, `Start Date`.
+Modifiers such as `wire:model.live` don't change any of these. A `name` you pass still wins, written as a slug, and a
+field with neither a `name` nor a `wire:model` throws an exception when it renders.
+
+Errors Livewire adds or removes after the page loads, such as those of a failed `$this->validate()`, behave like the
+ones the page started with, so an `interactive` field hides them while it holds a value.
 
 ## Icons
 

@@ -4,27 +4,14 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\FormComponents\Components\Radio\View\Components;
 
+use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
+use InvalidArgumentException;
 
 class Radio extends Component
 {
-    /**
-     * Name the group submits its chosen value under.
-     */
-    public readonly string $name;
-
-    /**
-     * Title naming the option, defaulting to its value or name.
-     */
-    public readonly string $title;
-
-    /**
-     * Id of the radio, defaulting to its name and value.
-     */
-    public readonly string $id;
-
     /**
      * Where the field sits: left or center.
      */
@@ -46,21 +33,30 @@ class Radio extends Component
     public readonly bool $switch;
 
     /**
-     * Whether the radio starts chosen, preferring old input.
+     * Whether the radio starts chosen without old input.
      */
-    public readonly bool $checked;
+    private readonly bool $checked;
 
     /**
      * Create a new component instance.
      */
     public function __construct(
-        string $name,
+        /**
+         * Name the field submits under, defaulting to its wire:model.
+         */
+        private readonly ?string $name = null,
         /**
          * Value the radio submits when chosen.
          */
         public readonly ?string $value = null,
-        ?string $title = null,
-        ?string $id = null,
+        /**
+         * Title naming the option, defaulting to its value or name.
+         */
+        private readonly ?string $title = null,
+        /**
+         * Id of the radio, defaulting to its name and value.
+         */
+        private readonly ?string $id = null,
         ?string $position = null,
         /**
          * Extra classes for the label wrapping the field.
@@ -71,21 +67,37 @@ class Radio extends Component
         bool|string|null $switch = null,
         bool|string|null $checked = null,
     ) {
-        $this->name = Str::slug($name, '_');
-        $this->title = $title ?: Str::headline($value ?? $name);
-        $this->id = $id ?: ($value === null ? $this->name : $this->name.'_'.Str::slug($value, '_'));
         $this->position = $position ?: config()->string('form_components.position');
         $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
         $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
         $this->switch = filter_var($switch ?? config('form_components.switch'), FILTER_VALIDATE_BOOLEAN);
-        $this->checked = request()->old() ? request()->old($this->name) === ($value ?? 'on') : filter_var($checked, FILTER_VALIDATE_BOOLEAN);
+        $this->checked = filter_var($checked, FILTER_VALIDATE_BOOLEAN);
+    }
+
+    /**
+     * Property the field is bound to with wire:model.
+     */
+    private function model(): string
+    {
+        $model = $this->attributes->whereStartsWith('wire:model')->first();
+
+        return is_string($model) ? $model : throw new InvalidArgumentException('Give the field a name or a wire:model attribute.');
     }
 
     /**
      * Get the view that represents the component.
      */
-    public function render(): View
+    public function render(): Closure
     {
-        return view('form-components::radio');
+        return function (): View {
+            $name = $this->name === null ? $this->model() : Str::slug($this->name, '_');
+
+            return view('form-components::radio', [
+                'name' => $name,
+                'title' => $this->title ?: Str::headline($this->value ?? $this->name ?? Str::afterLast($name, '.')),
+                'id' => $this->id ?: str_replace('.', '_', $this->value === null ? $name : $name.'_'.Str::slug($this->value, '_')),
+                'checked' => request()->old() ? request()->old($name) === ($this->value ?? 'on') : $this->checked,
+            ]);
+        };
     }
 }

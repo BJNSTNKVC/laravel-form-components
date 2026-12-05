@@ -37,6 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Time component.
 - A docs page for the Date-Time component.
 - A docs page for the Button component.
+- Every field binds to a Livewire property with `wire:model` alone. Without a `name`, it takes its name from the property as written, e.g. `profile.firstName`, so it shows the errors Livewire keeps for nested properties and form objects, with the id `profile_firstName` and the title `First Name`.
+- Errors Livewire adds or removes after the page loads hide while an `interactive` field holds a value, like the ones the page started with.
 
 ### Changed
 
