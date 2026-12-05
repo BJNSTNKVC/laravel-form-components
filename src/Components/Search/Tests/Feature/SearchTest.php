@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\Search\Tests\Feature;
 
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use Illuminate\Support\HtmlString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -94,6 +95,15 @@ class SearchTest extends TestCase
             ->blade('<x-form::search name="query" :title="$title" />', ['title' => '<b>Search</b>'])
             ->assertSee('&lt;b&gt;Search&lt;/b&gt;', false)
             ->assertDontSee('<b>', false);
+    }
+
+    #[Test]
+    public function it_keeps_markup_in_an_html_string_title(): void
+    {
+        $this->withViewErrors([])
+            ->blade('<x-form::search name="query" :title="$title" />', ['title' => new HtmlString('<b>Search</b>')])
+            ->assertSee('<b>Search</b>', false)
+            ->assertSee('placeholder="Search"', false);
     }
 
     #[Test]

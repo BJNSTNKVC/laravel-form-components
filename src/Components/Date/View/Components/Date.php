@@ -6,6 +6,7 @@ namespace Bjnstnkvc\FormComponents\Components\Date\View\Components;
 
 use Closure;
 use DateTimeInterface;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -69,7 +70,7 @@ class Date extends Component
         /**
          * Title naming the field, defaulting to its name.
          */
-        private readonly ?string $title = null,
+        private readonly Htmlable|string|null $title = null,
         DateTimeInterface|string|null $value = null,
         /**
          * Extra classes for the label wrapping the field.

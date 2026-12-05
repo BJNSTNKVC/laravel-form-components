@@ -144,7 +144,7 @@ Classes extending a component lose these public members:
 
 - A field without a `title` takes it from its name in headline case, e.g. `First Name` for `first_name` instead of
   `First_name`. Pass a `title` to keep the old one.
-- Titles are escaped, so markup in a title shows as text.
+- Titles are escaped, so markup in a title shows as text. Pass an `HtmlString` to keep it.
 
 - Switches bound to `false`, such as `:interactive="false"`, `:show-icon="false"` or `:switch="false"`, turn the
   option off instead of falling back to the config.

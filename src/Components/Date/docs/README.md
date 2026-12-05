@@ -92,7 +92,8 @@ cast to a date. The field reads it with [Carbon](https://carbon.nesbot.com) and 
 ```
 
 After a failed submission, the input shows what was submitted instead of its `value`, so people don't enter it again.
-Values and titles are escaped, so text from the request can't add markup to the page.
+Values and titles are escaped, so text from the request can't add markup to the page. Pass an `HtmlString` as the
+`title` to keep markup in it.
 
 ## Label types and borders
 

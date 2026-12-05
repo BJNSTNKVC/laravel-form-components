@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\Time\Tests\Feature;
 
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use Illuminate\Support\HtmlString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -105,6 +106,14 @@ class TimeTest extends TestCase
             ->blade('<x-form::time name="alarm" :title="$title" />', ['title' => '<b>Alarm</b>'])
             ->assertSee('&lt;b&gt;Alarm&lt;/b&gt;', false)
             ->assertDontSee('<b>', false);
+    }
+
+    #[Test]
+    public function it_keeps_markup_in_an_html_string_title(): void
+    {
+        $this->withViewErrors([])
+            ->blade('<x-form::time name="alarm" :title="$title" />', ['title' => new HtmlString('<b>Alarm</b>')])
+            ->assertSee('<b>Alarm</b>', false);
     }
 
     #[Test]

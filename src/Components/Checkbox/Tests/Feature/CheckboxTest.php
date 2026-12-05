@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\Checkbox\Tests\Feature;
 
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use Illuminate\Support\HtmlString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -80,6 +81,14 @@ class CheckboxTest extends TestCase
             ->blade('<x-form::checkbox name="remember" :title="$title" />', ['title' => '<b>Remember</b>'])
             ->assertSee('&lt;b&gt;Remember&lt;/b&gt;', false)
             ->assertDontSee('<b>', false);
+    }
+
+    #[Test]
+    public function it_keeps_markup_in_an_html_string_title(): void
+    {
+        $this->withViewErrors([])
+            ->blade('<x-form::checkbox name="remember" :title="$title" />', ['title' => new HtmlString('<b>Remember</b>')])
+            ->assertSee('<b>Remember</b>', false);
     }
 
     #[Test]

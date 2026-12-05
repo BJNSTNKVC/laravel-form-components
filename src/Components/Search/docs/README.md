@@ -83,7 +83,8 @@ leave them out.
 
 The input is a `search` input, so pressing Enter submits its form and mobile keyboards show a search key. A `value` or
 old input fills the field, with old input preferred so a failed submission keeps what was searched for. Values and
-titles are escaped, so text from the request can't add markup to the page.
+titles are escaped, so text from the request can't add markup to the page. Pass an `HtmlString` as the `title` to keep
+markup in it, and the placeholder shows its text alone.
 
 ## Clearing the search
 

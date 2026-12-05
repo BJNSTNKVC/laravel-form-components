@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\Email\View\Components;
 
 use Closure;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
@@ -62,7 +63,7 @@ class Email extends Component
         /**
          * Title naming the field, defaulting to its name.
          */
-        private readonly ?string $title = null,
+        private readonly Htmlable|string|null $title = null,
         /**
          * Value the input starts with, unless old input exists.
          */

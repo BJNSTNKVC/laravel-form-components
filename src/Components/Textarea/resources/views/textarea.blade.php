@@ -33,7 +33,7 @@
             'fc:pr-6' => $hasIcon && $bottom,
             'fc:focus:placeholder:text-transparent' => $labelType === 'floating',
         ])->merge([
-            'placeholder' => $title,
+            'placeholder' => html_entity_decode(strip_tags(e($title))),
             'rows' => 2,
         ]) }}
         id="{{ $id }}"

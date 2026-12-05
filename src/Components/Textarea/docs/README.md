@@ -65,9 +65,10 @@ leave them out.
 
 ## Values
 
-The `value` goes between the `<textarea>` tags, line breaks included. After a failed submission, the textarea shows
-what was submitted instead of its `value`, so people don't type it again. Values and titles are escaped, so text from
-the request can't add markup to the page or close the textarea early.
+The `value` goes between the `<textarea>` tags, line breaks included. After a failed submission, the textarea shows what
+was submitted instead of its `value`, so people don't type it again. Values and titles are escaped, so text from the
+request can't add markup to the page or close the textarea early. Pass an `HtmlString` as the `title` to keep markup in
+it, and the placeholder shows its text alone.
 
 ## Growing with its text
 

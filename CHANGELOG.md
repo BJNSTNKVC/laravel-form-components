@@ -62,7 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The text showing a File field's chosen files is left out of the tab order and hidden from screen readers, which hear the file input instead.
 - The Base component's `action` is optional, so a form without one submits to the current URL, and its `action` and `id` reach the `<form>` as plain attributes.
 - An Input without a `title` takes it from its name in headline case, e.g. `First Name` for `first_name` instead of `First_name`.
-- Input titles are escaped like the rest of the field. Pass an `HtmlString` to keep markup in a title.
+- Input titles are escaped like the rest of the field. Pass an `HtmlString` to keep markup in a title, and the placeholder shows its text alone.
 - A `type` or `placeholder` given to an Input replaces its own instead of rendering a second attribute.
 - An Email field takes its title from its name in headline case and escapes it like an Input, and a `type` or `placeholder` given to it replaces its own.
 - A Password field does the same with its title, `type` and `placeholder`.

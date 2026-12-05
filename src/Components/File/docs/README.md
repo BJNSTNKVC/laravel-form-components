@@ -101,9 +101,10 @@ Validate the files under `photos` and each of them under `photos.*`. The field s
 ## Values
 
 Browsers never let a page fill in a file input, so a failed submission can't bring back the chosen file, and the field
-ignores old input. `value` shows the name of a file people already have instead, such as the one they uploaded
-before, until they choose another. Removing the choice brings it back. `value` is only shown, never submitted. Values
-and titles are escaped, so text from the request can't add markup to the page.
+ignores old input. `value` shows the name of a file people already have instead, such as the one they uploaded before,
+until they choose another. Removing the choice brings it back. `value` is only shown, never submitted. Values and titles
+are escaped, so text from the request can't add markup to the page. Pass an `HtmlString` as the `title` to keep markup
+in it, and the placeholder shows its text alone.
 
 ```blade
 <x-form::file
