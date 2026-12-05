@@ -28,13 +28,6 @@ export default () => ({
     $hide: undefined,
 
     /**
-     * Validation error.
-     *
-     * @type { HTMLSpanElement | undefined }
-     */
-    $error: undefined,
-
-    /**
      * Initialize the password.
      *
      * @return { void }
@@ -44,7 +37,6 @@ export default () => ({
         this.$input = this.$refs.input;
         this.$show  = this.$refs.show;
         this.$hide  = this.$refs.hide;
-        this.$error = this.$refs.error;
 
         this.addEventListeners();
     },
@@ -124,6 +116,15 @@ export default () => ({
             this.$input.removeAttribute('aria-invalid');
             this.$input.removeAttribute('aria-describedby');
         }
+    },
+
+    /**
+     * Validation error, which Livewire may add or remove later.
+     *
+     * @return { HTMLSpanElement | undefined }
+     */
+    get $error() {
+        return this.$refs.error;
     },
 
     /**

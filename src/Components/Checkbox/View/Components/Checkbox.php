@@ -4,27 +4,14 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\FormComponents\Components\Checkbox\View\Components;
 
+use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
+use InvalidArgumentException;
 
 class Checkbox extends Component
 {
-    /**
-     * Name the field submits its value under.
-     */
-    public readonly string $name;
-
-    /**
-     * Title naming the field, defaulting to its name.
-     */
-    public readonly string $title;
-
-    /**
-     * Id of the checkbox, defaulting to its name.
-     */
-    public readonly string $id;
-
     /**
      * Where the field sits: left or center.
      */
@@ -46,17 +33,26 @@ class Checkbox extends Component
     public readonly bool $switch;
 
     /**
-     * Whether the checkbox starts checked, preferring old input.
+     * Whether the checkbox starts checked without old input.
      */
-    public readonly bool $checked;
+    private readonly bool $checked;
 
     /**
      * Create a new component instance.
      */
     public function __construct(
-        string $name,
-        ?string $title = null,
-        ?string $id = null,
+        /**
+         * Name the field submits under, defaulting to its wire:model.
+         */
+        private readonly ?string $name = null,
+        /**
+         * Title naming the field, defaulting to its name.
+         */
+        private readonly ?string $title = null,
+        /**
+         * Id of the checkbox, defaulting to its name.
+         */
+        private readonly ?string $id = null,
         ?string $position = null,
         /**
          * Extra classes for the label wrapping the field.
@@ -67,21 +63,37 @@ class Checkbox extends Component
         bool|string|null $switch = null,
         bool|string|null $checked = null,
     ) {
-        $this->name = Str::slug($name, '_');
-        $this->title = $title ?: Str::headline($name);
-        $this->id = $id ?: $this->name;
         $this->position = $position ?: config()->string('form_components.position');
         $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
         $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
         $this->switch = filter_var($switch ?? config('form_components.switch'), FILTER_VALIDATE_BOOLEAN);
-        $this->checked = request()->old() ? request()->old($this->name) !== null : filter_var($checked, FILTER_VALIDATE_BOOLEAN);
+        $this->checked = filter_var($checked, FILTER_VALIDATE_BOOLEAN);
+    }
+
+    /**
+     * Property the field is bound to with wire:model.
+     */
+    private function model(): string
+    {
+        $model = $this->attributes->whereStartsWith('wire:model')->first();
+
+        return is_string($model) ? $model : throw new InvalidArgumentException('Give the field a name or a wire:model attribute.');
     }
 
     /**
      * Get the view that represents the component.
      */
-    public function render(): View
+    public function render(): Closure
     {
-        return view('form-components::checkbox');
+        return function (): View {
+            $name = $this->name === null ? $this->model() : Str::slug($this->name, '_');
+
+            return view('form-components::checkbox', [
+                'name' => $name,
+                'title' => $this->title ?: Str::headline($this->name ?? Str::afterLast($name, '.')),
+                'id' => $this->id ?: str_replace('.', '_', $name),
+                'checked' => request()->old() ? request()->old($name) !== null : $this->checked,
+            ]);
+        };
     }
 }

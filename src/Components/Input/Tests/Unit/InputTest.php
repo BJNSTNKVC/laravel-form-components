@@ -6,6 +6,7 @@ namespace Bjnstnkvc\FormComponents\Components\Input\Tests\Unit;
 
 use Bjnstnkvc\FormComponents\Components\Input\View\Components\Input;
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -15,44 +16,78 @@ class InputTest extends TestCase
     #[DataProvider('names')]
     public function it_turns_the_name_into_a_slug(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Input($name))->name);
+        $this->assertSame($expected, $this->rendered(new Input($name))['name']);
+    }
+
+    #[Test]
+    #[DataProvider('models')]
+    public function it_takes_its_name_from_wire_model(string $attribute): void
+    {
+        $this->assertSame('profile.firstName', $this->rendered(new Input, [$attribute => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_prefers_a_given_name_over_wire_model(): void
+    {
+        $this->assertSame('first_name', $this->rendered(new Input('first_name'), ['wire:model' => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_needs_a_name_or_wire_model(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->rendered(new Input);
     }
 
     #[Test]
     public function it_takes_its_id_from_the_name(): void
     {
-        $this->assertSame('first_name', (new Input('First name'))->id);
+        $this->assertSame('first_name', $this->rendered(new Input('First name'))['id']);
     }
 
     #[Test]
     public function it_keeps_a_given_id(): void
     {
-        $this->assertSame('billing_name', (new Input('name', id: 'billing_name'))->id);
+        $this->assertSame('billing_name', $this->rendered(new Input('name', id: 'billing_name'))['id']);
+    }
+
+    #[Test]
+    public function it_takes_its_id_from_wire_model(): void
+    {
+        $this->assertSame('profile_firstName', $this->rendered(new Input, ['wire:model' => 'profile.firstName'])['id']);
     }
 
     #[Test]
     #[DataProvider('titles')]
     public function it_takes_its_title_from_the_name(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Input($name))->title);
+        $this->assertSame($expected, $this->rendered(new Input($name))['title']);
     }
 
     #[Test]
     public function it_keeps_a_given_title(): void
     {
-        $this->assertSame('Your name', (new Input('name', title: 'Your name'))->title);
+        $this->assertSame('Your name', $this->rendered(new Input('name', title: 'Your name'))['title']);
+    }
+
+    #[Test]
+    #[DataProvider('modelTitles')]
+    public function it_takes_its_title_from_wire_model(string $model, string $expected): void
+    {
+        $this->assertSame($expected, $this->rendered(new Input, ['wire:model' => $model])['title']);
     }
 
     #[Test]
     public function it_has_no_value_by_default(): void
     {
-        $this->assertNull((new Input('name'))->value);
+        $this->assertNull($this->rendered(new Input('name'))['value']);
     }
 
     #[Test]
     public function it_keeps_a_given_value(): void
     {
-        $this->assertSame('Freddie', (new Input('name', value: 'Freddie'))->value);
+        $this->assertSame('Freddie', $this->rendered(new Input('name', value: 'Freddie'))['value']);
     }
 
     #[Test]
@@ -61,7 +96,7 @@ class InputTest extends TestCase
     {
         $this->withOldInput(['name' => $old]);
 
-        $this->assertSame($old, (new Input('name', value: 'Freddie'))->value);
+        $this->assertSame($old, $this->rendered(new Input('name', value: 'Freddie'))['value']);
     }
 
     #[Test]
@@ -70,7 +105,7 @@ class InputTest extends TestCase
     {
         $this->withOldInput(['name' => $old]);
 
-        $this->assertSame('Freddie', (new Input('name', value: 'Freddie'))->value);
+        $this->assertSame('Freddie', $this->rendered(new Input('name', value: 'Freddie'))['value']);
     }
 
     #[Test]
@@ -216,6 +251,18 @@ class InputTest extends TestCase
     }
 
     /**
+     * wire:model attributes, with and without modifiers.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function models(): iterable
+    {
+        yield 'plain' => ['wire:model'];
+        yield 'live' => ['wire:model.live'];
+        yield 'debounced' => ['wire:model.live.debounce.500ms'];
+    }
+
+    /**
      * Names as written, with the title taken from them.
      *
      * @return iterable<string, array{string, string}>
@@ -225,6 +272,19 @@ class InputTest extends TestCase
         yield 'one word' => ['name', 'Name'];
         yield 'snake case' => ['first_name', 'First Name'];
         yield 'kebab case' => ['first-name', 'First Name'];
+    }
+
+    /**
+     * Bound properties, with the title taken from them.
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function modelTitles(): iterable
+    {
+        yield 'property' => ['email', 'Email'];
+        yield 'camel case' => ['firstName', 'First Name'];
+        yield 'form object' => ['profile.firstName', 'First Name'];
+        yield 'array item' => ['items.0.name', 'Name'];
     }
 
     /**

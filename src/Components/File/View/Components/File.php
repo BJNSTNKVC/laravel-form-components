@@ -4,27 +4,14 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\FormComponents\Components\File\View\Components;
 
+use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
+use InvalidArgumentException;
 
 class File extends Component
 {
-    /**
-     * Name the field submits its files under.
-     */
-    public readonly string $name;
-
-    /**
-     * Id of the file input, defaulting to its name.
-     */
-    public readonly string $id;
-
-    /**
-     * Title naming the field, defaulting to its name.
-     */
-    public readonly string $title;
-
     /**
      * Where the title sits: column, row or floating.
      */
@@ -64,9 +51,18 @@ class File extends Component
      * Create a new component instance.
      */
     public function __construct(
-        string $name,
-        ?string $id = null,
-        ?string $title = null,
+        /**
+         * Name the field submits under, defaulting to its wire:model.
+         */
+        private readonly ?string $name = null,
+        /**
+         * Id of the file input, defaulting to its name.
+         */
+        private readonly ?string $id = null,
+        /**
+         * Title naming the field, defaulting to its name.
+         */
+        private readonly ?string $title = null,
         /**
          * Name of a file shown until another is chosen.
          */
@@ -83,9 +79,6 @@ class File extends Component
         bool|string|null $showIcon = null,
         ?string $icon = null,
     ) {
-        $this->name = Str::slug($name, '_');
-        $this->id = $id ?: $this->name;
-        $this->title = $title ?: Str::headline($name);
         $this->labelType = $labelType ?: config()->string('form_components.label_type');
         $this->border = $border ?: config()->string('form_components.border');
         $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
@@ -115,10 +108,28 @@ class File extends Component
     }
 
     /**
+     * Property the field is bound to with wire:model.
+     */
+    private function model(): string
+    {
+        $model = $this->attributes->whereStartsWith('wire:model')->first();
+
+        return is_string($model) ? $model : throw new InvalidArgumentException('Give the field a name or a wire:model attribute.');
+    }
+
+    /**
      * Get the view that represents the component.
      */
-    public function render(): View
+    public function render(): Closure
     {
-        return view('form-components::file');
+        return function (): View {
+            $name = $this->name === null ? $this->model() : Str::slug($this->name, '_');
+
+            return view('form-components::file', [
+                'name' => $name,
+                'id' => $this->id ?: str_replace('.', '_', $name),
+                'title' => $this->title ?: Str::headline($this->name ?? Str::afterLast($name, '.')),
+            ]);
+        };
     }
 }

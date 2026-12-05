@@ -9,6 +9,7 @@ use Bjnstnkvc\FormComponents\Tests\TestCase;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Illuminate\Support\Carbon;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -18,46 +19,80 @@ class DateTest extends TestCase
     #[DataProvider('names')]
     public function it_turns_the_name_into_a_slug(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Date($name))->name);
+        $this->assertSame($expected, $this->rendered(new Date($name))['name']);
+    }
+
+    #[Test]
+    #[DataProvider('models')]
+    public function it_takes_its_name_from_wire_model(string $attribute): void
+    {
+        $this->assertSame('profile.firstName', $this->rendered(new Date, [$attribute => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_prefers_a_given_name_over_wire_model(): void
+    {
+        $this->assertSame('first_name', $this->rendered(new Date('first_name'), ['wire:model' => 'profile.firstName'])['name']);
+    }
+
+    #[Test]
+    public function it_needs_a_name_or_wire_model(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->rendered(new Date);
     }
 
     #[Test]
     public function it_takes_its_id_from_the_name(): void
     {
-        $this->assertSame('start_date', (new Date('Start date'))->id);
+        $this->assertSame('start_date', $this->rendered(new Date('Start date'))['id']);
     }
 
     #[Test]
     public function it_keeps_a_given_id(): void
     {
-        $this->assertSame('trip_start', (new Date('start', id: 'trip_start'))->id);
+        $this->assertSame('trip_start', $this->rendered(new Date('start', id: 'trip_start'))['id']);
+    }
+
+    #[Test]
+    public function it_takes_its_id_from_wire_model(): void
+    {
+        $this->assertSame('profile_firstName', $this->rendered(new Date, ['wire:model' => 'profile.firstName'])['id']);
     }
 
     #[Test]
     #[DataProvider('titles')]
     public function it_takes_its_title_from_the_name(string $name, string $expected): void
     {
-        $this->assertSame($expected, (new Date($name))->title);
+        $this->assertSame($expected, $this->rendered(new Date($name))['title']);
     }
 
     #[Test]
     public function it_keeps_a_given_title(): void
     {
-        $this->assertSame('Date of birth', (new Date('birthday', title: 'Date of birth'))->title);
+        $this->assertSame('Date of birth', $this->rendered(new Date('birthday', title: 'Date of birth'))['title']);
+    }
+
+    #[Test]
+    #[DataProvider('modelTitles')]
+    public function it_takes_its_title_from_wire_model(string $model, string $expected): void
+    {
+        $this->assertSame($expected, $this->rendered(new Date, ['wire:model' => $model])['title']);
     }
 
     #[Test]
     #[DataProvider('emptyValues')]
     public function it_has_no_value_without_a_date(?string $value): void
     {
-        $this->assertNull((new Date('birthday', value: $value))->value);
+        $this->assertNull($this->rendered(new Date('birthday', value: $value))['value']);
     }
 
     #[Test]
     #[DataProvider('values')]
     public function it_turns_the_value_into_a_date(DateTimeInterface|string $value): void
     {
-        $this->assertSame('2026-02-15', (new Date('birthday', value: $value))->value);
+        $this->assertSame('2026-02-15', $this->rendered(new Date('birthday', value: $value))['value']);
     }
 
     #[Test]
@@ -65,7 +100,7 @@ class DateTest extends TestCase
     {
         $this->withOldInput(['birthday' => '2026-03-01']);
 
-        $this->assertSame('2026-03-01', (new Date('birthday', value: '2026-02-15'))->value);
+        $this->assertSame('2026-03-01', $this->rendered(new Date('birthday', value: '2026-02-15'))['value']);
     }
 
     #[Test]
@@ -74,7 +109,7 @@ class DateTest extends TestCase
     {
         $this->withOldInput(['birthday' => $old]);
 
-        $this->assertSame('2026-02-15', (new Date('birthday', value: '2026-02-15'))->value);
+        $this->assertSame('2026-02-15', $this->rendered(new Date('birthday', value: '2026-02-15'))['value']);
     }
 
     #[Test]
@@ -223,6 +258,18 @@ class DateTest extends TestCase
     }
 
     /**
+     * wire:model attributes, with and without modifiers.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function models(): iterable
+    {
+        yield 'plain' => ['wire:model'];
+        yield 'live' => ['wire:model.live'];
+        yield 'debounced' => ['wire:model.live.debounce.500ms'];
+    }
+
+    /**
      * Names as written, with the title taken from them.
      *
      * @return iterable<string, array{string, string}>
@@ -232,6 +279,19 @@ class DateTest extends TestCase
         yield 'one word' => ['birthday', 'Birthday'];
         yield 'snake case' => ['start_date', 'Start Date'];
         yield 'kebab case' => ['start-date', 'Start Date'];
+    }
+
+    /**
+     * Bound properties, with the title taken from them.
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function modelTitles(): iterable
+    {
+        yield 'property' => ['email', 'Email'];
+        yield 'camel case' => ['firstName', 'First Name'];
+        yield 'form object' => ['profile.firstName', 'First Name'];
+        yield 'array item' => ['items.0.name', 'Name'];
     }
 
     /**

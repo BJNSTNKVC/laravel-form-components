@@ -4,34 +4,21 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\FormComponents\Components\Select\View\Components;
 
+use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
+use InvalidArgumentException;
 use Stringable;
 
 class Select extends Component
 {
     /**
-     * Name the field submits its value under.
-     */
-    public readonly string $name;
-
-    /**
-     * Id of the select, defaulting to its name.
-     */
-    public readonly string $id;
-
-    /**
-     * Title naming the field, defaulting to its name.
-     */
-    public readonly string $title;
-
-    /**
      * Options the select offers, in order.
      *
-     * @var list<array{value: string, label: string, data: string|null, selected: bool}>
+     * @var list<array{value: string, label: string, data: string|null}>
      */
-    public readonly array $options;
+    private readonly array $options;
 
     /**
      * Where the title sits: column, row or floating.
@@ -75,9 +62,18 @@ class Select extends Component
      * @param  iterable<array-key, mixed>|null  $model
      */
     public function __construct(
-        string $name,
-        ?string $id = null,
-        ?string $title = null,
+        /**
+         * Name the field submits under, defaulting to its wire:model.
+         */
+        private readonly ?string $name = null,
+        /**
+         * Id of the select, defaulting to its name.
+         */
+        private readonly ?string $id = null,
+        /**
+         * Title naming the field, defaulting to its name.
+         */
+        private readonly ?string $title = null,
         iterable|string|null $values = null,
         ?iterable $model = null,
         ?string $modelKey = null,
@@ -102,15 +98,12 @@ class Select extends Component
         bool|string|null $interactive = null,
         bool|string|null $showIcon = null,
         ?string $icon = null,
-        ?string $default = null,
+        /**
+         * Label of the option chosen without old input.
+         */
+        private readonly ?string $default = null,
     ) {
-        $this->name = Str::slug($name, '_');
-        $this->id = $id ?: $this->name;
-        $this->title = $title ?: Str::headline($name);
-        $this->options = $this->choose(
-            $model === null ? $this->parse($values) : $this->records($model, $modelKey ?: 'id', $modelValue, $jsDataKey ? $jsDataValue : null),
-            $default,
-        );
+        $this->options = $model === null ? $this->parse($values) : $this->records($model, $modelKey ?: 'id', $modelValue, $jsDataKey ? $jsDataValue : null);
         $this->labelType = $labelType ?: config()->string('form_components.label_type');
         $this->border = $border ?: config()->string('form_components.border');
         $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
@@ -173,12 +166,11 @@ class Select extends Component
     /**
      * Mark the options chosen by old input or the default.
      *
-     * @param  list<array{value: string, label: string, data: string|null}>  $options
      * @return list<array{value: string, label: string, data: string|null, selected: bool}>
      */
-    private function choose(array $options, ?string $default): array
+    private function choose(string $name): array
     {
-        $old = old($this->name);
+        $old = old($name);
         $chosen = match (true) {
             is_scalar($old) => [(string) $old],
             is_array($old) => array_map($this->text(...), array_values($old)),
@@ -187,8 +179,8 @@ class Select extends Component
 
         return array_map(fn (array $option): array => [
             ...$option,
-            'selected' => $chosen === null ? $default !== null && $option['label'] === $default : in_array($option['value'], $chosen, true),
-        ], $options);
+            'selected' => $chosen === null ? $this->default !== null && $option['label'] === $this->default : in_array($option['value'], $chosen, true),
+        ], $this->options);
     }
 
     /**
@@ -219,10 +211,29 @@ class Select extends Component
     }
 
     /**
+     * Property the field is bound to with wire:model.
+     */
+    private function model(): string
+    {
+        $model = $this->attributes->whereStartsWith('wire:model')->first();
+
+        return is_string($model) ? $model : throw new InvalidArgumentException('Give the field a name or a wire:model attribute.');
+    }
+
+    /**
      * Get the view that represents the component.
      */
-    public function render(): View
+    public function render(): Closure
     {
-        return view('form-components::select');
+        return function (): View {
+            $name = $this->name === null ? $this->model() : Str::slug($this->name, '_');
+
+            return view('form-components::select', [
+                'name' => $name,
+                'id' => $this->id ?: str_replace('.', '_', $name),
+                'title' => $this->title ?: Str::headline($this->name ?? Str::afterLast($name, '.')),
+                'options' => $this->choose($name),
+            ]);
+        };
     }
 }

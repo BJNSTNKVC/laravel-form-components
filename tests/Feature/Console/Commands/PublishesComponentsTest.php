@@ -66,7 +66,7 @@ class PublishesComponentsTest extends TestCase
         $class = (string) file_get_contents($this->publisher->publishClass('Input'));
 
         $this->assertStringContainsString('namespace App\View\Components\Form;', $class);
-        $this->assertStringContainsString("view('components.form.input')", $class);
+        $this->assertStringContainsString("view('components.form.input', [", $class);
         $this->assertFileEquals($this->publisher->getView('input'), $this->publisher->publishView('input'));
     }
 

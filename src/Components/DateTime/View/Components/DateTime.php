@@ -4,33 +4,20 @@ declare(strict_types=1);
 
 namespace Bjnstnkvc\FormComponents\Components\DateTime\View\Components;
 
+use Closure;
 use DateTimeInterface;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
+use InvalidArgumentException;
 
 class DateTime extends Component
 {
     /**
-     * Name the field submits its date and time under.
+     * Date and time the input starts with, unless old input exists.
      */
-    public readonly string $name;
-
-    /**
-     * Id of the input, defaulting to its name.
-     */
-    public readonly string $id;
-
-    /**
-     * Title naming the field, defaulting to its name.
-     */
-    public readonly string $title;
-
-    /**
-     * Date and time the input starts with, preferring old input.
-     */
-    public readonly ?string $value;
+    private readonly ?string $value;
 
     /**
      * Where the title sits: column, row or floating.
@@ -71,9 +58,18 @@ class DateTime extends Component
      * Create a new component instance.
      */
     public function __construct(
-        string $name,
-        ?string $id = null,
-        ?string $title = null,
+        /**
+         * Name the field submits under, defaulting to its wire:model.
+         */
+        private readonly ?string $name = null,
+        /**
+         * Id of the input, defaulting to its name.
+         */
+        private readonly ?string $id = null,
+        /**
+         * Title naming the field, defaulting to its name.
+         */
+        private readonly ?string $title = null,
         DateTimeInterface|string|null $value = null,
         /**
          * Extra classes for the label wrapping the field.
@@ -87,10 +83,7 @@ class DateTime extends Component
         bool|string|null $showIcon = null,
         ?string $icon = null,
     ) {
-        $this->name = Str::slug($name, '_');
-        $this->id = $id ?: $this->name;
-        $this->title = $title ?: Str::headline($name);
-        $this->value = is_string($old = old($this->name)) ? $old : ($value ? Carbon::parse($value)->toDateTimeLocalString() : null);
+        $this->value = $value ? Carbon::parse($value)->toDateTimeLocalString() : null;
         $this->labelType = $labelType ?: config()->string('form_components.label_type');
         $this->border = $border ?: config()->string('form_components.border');
         $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
@@ -120,10 +113,29 @@ class DateTime extends Component
     }
 
     /**
+     * Property the field is bound to with wire:model.
+     */
+    private function model(): string
+    {
+        $model = $this->attributes->whereStartsWith('wire:model')->first();
+
+        return is_string($model) ? $model : throw new InvalidArgumentException('Give the field a name or a wire:model attribute.');
+    }
+
+    /**
      * Get the view that represents the component.
      */
-    public function render(): View
+    public function render(): Closure
     {
-        return view('form-components::date-time');
+        return function (): View {
+            $name = $this->name === null ? $this->model() : Str::slug($this->name, '_');
+
+            return view('form-components::date-time', [
+                'name' => $name,
+                'id' => $this->id ?: str_replace('.', '_', $name),
+                'title' => $this->title ?: Str::headline($this->name ?? Str::afterLast($name, '.')),
+                'value' => is_string($old = old($name)) ? $old : $this->value,
+            ]);
+        };
     }
 }

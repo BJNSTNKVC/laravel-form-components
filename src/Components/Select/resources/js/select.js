@@ -14,13 +14,6 @@ export default () => ({
     $select: undefined,
 
     /**
-     * Validation error.
-     *
-     * @type { HTMLSpanElement | undefined }
-     */
-    $error: undefined,
-
-    /**
      * Initialize the select.
      *
      * @return { void }
@@ -28,7 +21,6 @@ export default () => ({
     init() {
         this.$field  = this.$el;
         this.$select = this.$refs.select;
-        this.$error  = this.$refs.error;
 
         this.addEventListeners();
     },
@@ -73,6 +65,15 @@ export default () => ({
             this.$select.removeAttribute('aria-invalid');
             this.$select.removeAttribute('aria-describedby');
         }
+    },
+
+    /**
+     * Validation error, which Livewire may add or remove later.
+     *
+     * @return { HTMLSpanElement | undefined }
+     */
+    get $error() {
+        return this.$refs.error;
     },
 
     /**

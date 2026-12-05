@@ -14,13 +14,6 @@ export default () => ({
     $input: undefined,
 
     /**
-     * Validation error.
-     *
-     * @type { HTMLSpanElement | undefined }
-     */
-    $error: undefined,
-
-    /**
      * Listener reacting to a choice anywhere on the page.
      *
      * @type { (event: Event) => void }
@@ -35,7 +28,6 @@ export default () => ({
     init() {
         this.$field   = this.$el;
         this.$input   = this.$refs.input;
-        this.$error   = this.$refs.error;
         this.listener = (event) => this.choose(event);
 
         this.addEventListeners();
@@ -117,6 +109,15 @@ export default () => ({
             && element.type === 'radio'
             && element.name === this.$input.name
             && element.form === this.$input.form;
+    },
+
+    /**
+     * Validation error, which Livewire may add or remove later.
+     *
+     * @return { HTMLSpanElement | undefined }
+     */
+    get $error() {
+        return this.$refs.error;
     },
 
     /**

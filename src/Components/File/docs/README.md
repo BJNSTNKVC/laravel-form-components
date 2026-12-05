@@ -58,7 +58,7 @@ the browser's own file picker. The text input below it shows what was chosen.
 
 | Attribute           | Default                    | Description                                                              |
 |---------------------|----------------------------|--------------------------------------------------------------------------|
-| `name`              | Required                   | Name the files are submitted under, written as a slug such as `photo`.   |
+| `name`              | The `wire:model`           | Name the files are submitted under, written as a slug such as `photo`.   |
 | `id`                | The name                   | Id of the file input. Its title and error take their ids from it.        |
 | `title`             | Name in headline case      | Title naming the field, also used as its placeholder.                    |
 | `value`             | None                       | Name of a file shown until another is chosen, such as one uploaded.      |
@@ -129,6 +129,24 @@ While the field is invalid, the `<label>` carries the `invalid` attribute and th
 Errors stay until the next submission. With `interactive` on, the field hides its error once a file is chosen and
 shows it again if the choice is removed, so people see the error go away as they fix it. This also needs `form_file`.
 Without it, the error simply stays.
+
+## Livewire
+
+Bind the field to a Livewire property with `wire:model` and leave out `name`:
+
+```blade
+<x-form::file wire:model="profile.photo" />
+```
+
+The field takes its name from the property as written, here `profile.photo`, so it shows the validation messages
+Livewire keeps for that property, nested properties and form objects included. Its id is the property with dots swapped
+for underscores, `profile_photo`, and its title is the last part of the property in headline case, `Photo`. Modifiers
+such as `wire:model.live` don't change any of these. A `name` you pass still wins, written as a slug, and a field with
+neither a `name` nor a `wire:model` throws an exception when it renders.
+
+Errors Livewire adds or removes after the page loads, such as those of a failed `$this->validate()`, behave like the
+ones the page started with, so an `interactive` field hides them while it holds a value. Livewire uploads the chosen
+files once your component uses its `WithFileUploads` trait.
 
 ## Icons
 

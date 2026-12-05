@@ -45,7 +45,7 @@ This renders:
 
 | Attribute           | Default                    | Description                                                              |
 |---------------------|----------------------------|--------------------------------------------------------------------------|
-| `name`              | Required                   | Name the checkbox is submitted under, written as a slug such as `terms`. |
+| `name`              | The `wire:model`           | Name the checkbox is submitted under, written as a slug such as `terms`. |
 | `title`             | Name in headline case      | Title naming the field.                                                  |
 | `id`                | The name                   | Id of the checkbox. Its title and error take their ids from it.          |
 | `position`          | `position` config          | Where the field sits: `left` or `center`.                                |
@@ -110,6 +110,23 @@ Errors stay until the next submission. With `interactive` on, the field hides it
 shows it again once it is unchecked, so people see the error go away as they fix it, for example when they have to
 accept terms. This needs the field's Alpine data, `form_checkbox`, which `php artisan form-components:install`
 registers. Without it, the field still renders and submits, and its error simply stays.
+
+## Livewire
+
+Bind the field to a Livewire property with `wire:model` and leave out `name`:
+
+```blade
+<x-form::checkbox wire:model="profile.terms" />
+```
+
+The field takes its name from the property as written, here `profile.terms`, so it shows the validation messages
+Livewire keeps for that property, nested properties and form objects included. Its id is the property with dots swapped
+for underscores, `profile_terms`, and its title is the last part of the property in headline case, `Terms`. Modifiers
+such as `wire:model.live` don't change any of these. A `name` you pass still wins, written as a slug, and a field with
+neither a `name` nor a `wire:model` throws an exception when it renders.
+
+Errors Livewire adds or removes after the page loads, such as those of a failed `$this->validate()`, behave like the
+ones the page started with, so an `interactive` field hides them while it holds a value.
 
 ## Styling
 

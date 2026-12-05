@@ -58,7 +58,7 @@ This renders:
 
 | Attribute           | Default                    | Description                                                                  |
 |---------------------|----------------------------|------------------------------------------------------------------------------|
-| `name`              | Required                   | Name the value is submitted under, written as a slug such as `search_query`. |
+| `name`              | The `wire:model`           | Name the value is submitted under, written as a slug such as `search_query`. |
 | `id`                | The name                   | Id of the input. Its title and error take their ids from it.                 |
 | `title`             | Name in headline case      | Title naming the field, also used as its placeholder.                        |
 | `value`             | None                       | Search the input starts with.                                                |
@@ -117,6 +117,23 @@ While the field is invalid, the `<label>` carries the `invalid` attribute and th
 Errors stay until the next submission. With `interactive` on, the field hides its error while the input holds a value
 and shows it again once the value is removed or cleared, so people see the error go away as they fix it. This also
 needs `form_search`. Without it, the error simply stays.
+
+## Livewire
+
+Bind the field to a Livewire property with `wire:model` and leave out `name`:
+
+```blade
+<x-form::search wire:model="filters.query" />
+```
+
+The field takes its name from the property as written, here `filters.query`, so it shows the validation messages
+Livewire keeps for that property, nested properties and form objects included. Its id is the property with dots swapped
+for underscores, `filters_query`, and its title is the last part of the property in headline case, `Query`. Modifiers
+such as `wire:model.live` don't change any of these. A `name` you pass still wins, written as a slug, and a field with
+neither a `name` nor a `wire:model` throws an exception when it renders.
+
+Errors Livewire adds or removes after the page loads, such as those of a failed `$this->validate()`, behave like the
+ones the page started with, so an `interactive` field hides them while it holds a value.
 
 ## Icons
 

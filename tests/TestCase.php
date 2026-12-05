@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Tests;
 
 use Bjnstnkvc\FormComponents\Tests\Concerns\LoadsThePackage;
+use Closure;
+use Illuminate\Contracts\View\View;
 use Illuminate\Session\Store;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Lang;
+use Illuminate\View\Component;
 use Orchestra\Testbench\TestCase as Testbench;
 
 abstract class TestCase extends Testbench
@@ -46,6 +49,26 @@ abstract class TestCase extends Testbench
         request()->setLaravelSession($session);
 
         return $this;
+    }
+
+    /**
+     * Data the component's view renders with, given its attributes.
+     *
+     * @param  array<string, mixed>  $attributes
+     * @return array<string, mixed>
+     */
+    protected function rendered(Component $component, array $attributes = []): array
+    {
+        $view = $component->withAttributes($attributes)->resolveView();
+
+        $this->assertInstanceOf(Closure::class, $view);
+
+        $view = $view($data = $component->data());
+
+        $this->assertInstanceOf(View::class, $view);
+
+        /** @var array<string, mixed> */
+        return $view->with($data)->getData();
     }
 
     /**
