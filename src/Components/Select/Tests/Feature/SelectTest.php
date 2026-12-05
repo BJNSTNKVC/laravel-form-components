@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\Select\Tests\Feature;
 
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use Illuminate\Support\HtmlString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -104,6 +105,14 @@ class SelectTest extends TestCase
             ->blade('<x-form::select name="country" :title="$title" />', ['title' => '<b>Country</b>'])
             ->assertSee('&lt;b&gt;Country&lt;/b&gt;', false)
             ->assertDontSee('<b>', false);
+    }
+
+    #[Test]
+    public function it_keeps_markup_in_an_html_string_title(): void
+    {
+        $this->withViewErrors([])
+            ->blade('<x-form::select name="country" :title="$title" />', ['title' => new HtmlString('<b>Country</b>')])
+            ->assertSee('<b>Country</b>', false);
     }
 
     #[Test]

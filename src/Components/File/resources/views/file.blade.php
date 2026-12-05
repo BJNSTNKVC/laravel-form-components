@@ -45,7 +45,7 @@
             'fc:pr-10' => $hasIcon && ! $bottom,
             'fc:pr-6' => $hasIcon && $bottom,
         ])->merge([
-            'placeholder' => $title,
+            'placeholder' => html_entity_decode(strip_tags(e($title))),
         ]) }}
         type="text"
         value="{{ $value }}"

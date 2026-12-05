@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\Radio\View\Components;
 
 use Closure;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
@@ -52,7 +53,7 @@ class Radio extends Component
         /**
          * Title naming the option, defaulting to its value or name.
          */
-        private readonly ?string $title = null,
+        private readonly Htmlable|string|null $title = null,
         /**
          * Id of the radio, defaulting to its name and value.
          */

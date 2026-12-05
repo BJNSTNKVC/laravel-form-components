@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\Textarea\Tests\Feature;
 
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use Illuminate\Support\HtmlString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -95,6 +96,15 @@ class TextareaTest extends TestCase
             ->blade('<x-form::textarea name="bio" :title="$title" />', ['title' => '<b>Bio</b>'])
             ->assertSee('&lt;b&gt;Bio&lt;/b&gt;', false)
             ->assertDontSee('<b>', false);
+    }
+
+    #[Test]
+    public function it_keeps_markup_in_an_html_string_title(): void
+    {
+        $this->withViewErrors([])
+            ->blade('<x-form::textarea name="bio" :title="$title" />', ['title' => new HtmlString('<b>Bio</b>')])
+            ->assertSee('<b>Bio</b>', false)
+            ->assertSee('placeholder="Bio"', false);
     }
 
     #[Test]

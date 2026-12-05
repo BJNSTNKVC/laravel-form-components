@@ -35,7 +35,7 @@
             'fc:focus:placeholder:text-transparent' => $labelType === 'floating',
         ])->merge([
             'type' => 'search',
-            'placeholder' => $title,
+            'placeholder' => html_entity_decode(strip_tags(e($title))),
         ]) }}
         id="{{ $id }}"
         name="{{ $name }}"

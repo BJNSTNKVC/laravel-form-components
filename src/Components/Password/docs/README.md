@@ -89,10 +89,11 @@ leave them out.
 
 ## Values
 
-The input is a `password` input, so browsers hide what is typed and offer to save or fill in passwords. A `value` or
-old input fills the field, but Laravel leaves `password`, `password_confirmation` and `current_password` out of old
-input by default, so fields with those names come back empty after a failed submission. Values and titles are escaped,
-so text from the request can't add markup to the page.
+The input is a `password` input, so browsers hide what is typed and offer to save or fill in passwords. A `value` or old
+input fills the field, but Laravel leaves `password`, `password_confirmation` and `current_password` out of old input by
+default, so fields with those names come back empty after a failed submission. Values and titles are escaped, so text
+from the request can't add markup to the page. Pass an `HtmlString` as the `title` to keep markup in it, and the
+placeholder shows its text alone.
 
 ## Showing the password
 

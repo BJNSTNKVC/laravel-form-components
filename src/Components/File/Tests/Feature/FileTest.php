@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\File\Tests\Feature;
 
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use Illuminate\Support\HtmlString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -152,6 +153,15 @@ class FileTest extends TestCase
             ->blade('<x-form::file name="photo" :title="$title" />', ['title' => '<b>Photo</b>'])
             ->assertSee('&lt;b&gt;Photo&lt;/b&gt;', false)
             ->assertDontSee('<b>', false);
+    }
+
+    #[Test]
+    public function it_keeps_markup_in_an_html_string_title(): void
+    {
+        $this->withViewErrors([])
+            ->blade('<x-form::file name="photo" :title="$title" />', ['title' => new HtmlString('<b>Photo</b>')])
+            ->assertSee('<b>Photo</b>', false)
+            ->assertSee('placeholder="Photo"', false);
     }
 
     #[Test]

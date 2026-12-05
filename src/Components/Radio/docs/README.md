@@ -86,7 +86,7 @@ leave them out.
 
 After a failed submission, the group shows what was submitted instead of `checked`: the radio whose value was sent is
 chosen, and the others are not, so people don't have to choose again. Titles and values are escaped, so text from the
-request can't add markup to the page.
+request can't add markup to the page. Pass an `HtmlString` as the `title` to keep markup in it.
 
 ## Switches and radios
 

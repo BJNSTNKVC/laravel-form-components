@@ -111,7 +111,8 @@ The field shows the date and time a date object holds, in its own time zone, wit
 such as with `$event->starts_at->timezone($user->timezone)`, to show it in the visitor's time.
 
 After a failed submission, the input shows what was submitted instead of its `value`, so people don't enter it again.
-Values and titles are escaped, so text from the request can't add markup to the page.
+Values and titles are escaped, so text from the request can't add markup to the page. Pass an `HtmlString` as the
+`title` to keep markup in it.
 
 ## Label types and borders
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\Select\View\Components;
 
 use Closure;
+use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\View\Component;
@@ -73,7 +74,7 @@ class Select extends Component
         /**
          * Title naming the field, defaulting to its name.
          */
-        private readonly ?string $title = null,
+        private readonly Htmlable|string|null $title = null,
         iterable|string|null $values = null,
         ?iterable $model = null,
         ?string $modelKey = null,

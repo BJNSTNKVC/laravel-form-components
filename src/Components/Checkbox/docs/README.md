@@ -74,8 +74,8 @@ leave them out.
 ```
 
 After a failed submission, the checkbox shows what was submitted instead of `checked`: checked if it was sent, and
-unchecked if it was left out, so people don't have to set it again. Titles are escaped, so text from the request
-can't add markup to the page.
+unchecked if it was left out, so people don't have to set it again. Titles are escaped, so text from the request can't
+add markup to the page. Pass an `HtmlString` as the `title` to keep markup in it.
 
 ## Switches and checkboxes
 

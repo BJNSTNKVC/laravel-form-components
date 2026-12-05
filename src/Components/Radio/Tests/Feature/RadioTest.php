@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bjnstnkvc\FormComponents\Components\Radio\Tests\Feature;
 
 use Bjnstnkvc\FormComponents\Tests\TestCase;
+use Illuminate\Support\HtmlString;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -123,6 +124,14 @@ class RadioTest extends TestCase
             ->blade('<x-form::radio name="plan" :title="$title" />', ['title' => '<b>Pro</b>'])
             ->assertSee('&lt;b&gt;Pro&lt;/b&gt;', false)
             ->assertDontSee('<b>', false);
+    }
+
+    #[Test]
+    public function it_keeps_markup_in_an_html_string_title(): void
+    {
+        $this->withViewErrors([])
+            ->blade('<x-form::radio name="plan" :title="$title" />', ['title' => new HtmlString('<b>Pro</b>')])
+            ->assertSee('<b>Pro</b>', false);
     }
 
     #[Test]

@@ -73,7 +73,8 @@ The input is an `email` input, so browsers offer an email keyboard on phones and
 address. Validate it on the server as well, e.g. with the `email` rule, as the browser check is easy to skip.
 
 After a failed submission, the input shows what was submitted instead of its `value`, so people don't type it again.
-Values and titles are escaped, so text from the request can't add markup to the page.
+Values and titles are escaped, so text from the request can't add markup to the page. Pass an `HtmlString` as the
+`title` to keep markup in it, and the placeholder shows its text alone.
 
 ## Label types and borders
 
