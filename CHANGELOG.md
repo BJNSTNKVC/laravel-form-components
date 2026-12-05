@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-05
+
 ### Added
 
 - A changelog recording notable changes for each release.
@@ -266,7 +268,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Button, Checkbox, Date, DateTime, Error, Input, Password, Radio, Select, Textarea and Time components.
 
-[Unreleased]: https://github.com/BJNSTNKVC/laravel-form-components/compare/1.5.1...HEAD
+[Unreleased]: https://github.com/BJNSTNKVC/laravel-form-components/compare/2.0.0...HEAD
+[2.0.0]: https://github.com/BJNSTNKVC/laravel-form-components/compare/1.5.1...2.0.0
 [1.5.1]: https://github.com/BJNSTNKVC/laravel-form-components/compare/1.5.0...1.5.1
 [1.5.0]: https://github.com/BJNSTNKVC/laravel-form-components/compare/1.4.6...1.5.0
 [1.4.6]: https://github.com/BJNSTNKVC/laravel-form-components/compare/1.4.5...1.4.6
