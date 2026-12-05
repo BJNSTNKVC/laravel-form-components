@@ -41,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Errors Livewire adds or removes after the page loads hide while an `interactive` field holds a value, like the ones the page started with.
 - Guides for installation, configuration, theming and publishing components, and a contributing guide for working on the package locally.
 - An upgrade guide listing every breaking change since 1.x and what to do about it.
+- AI guidelines and a `form-components-development` skill for [Laravel Boost](https://github.com/laravel/boost), so AI assistants use the components and their attributes as documented.
 
 ### Changed
 

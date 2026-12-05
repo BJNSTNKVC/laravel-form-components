@@ -106,3 +106,17 @@ from the property and shows the property's validation messages, nested propertie
 
 See [Livewire](../src/Components/Input/docs/README.md#livewire) in the Input docs for how the name, id and title are
 worked out.
+
+## AI assistants
+
+The package ships guidelines and a `form-components-development` skill for [Laravel Boost](https://github.com/laravel/boost),
+so AI assistants write forms with the components instead of guessing at them. Boost offers them when you install it or
+run its update command:
+
+```bash
+php artisan boost:install
+```
+
+```bash
+php artisan boost:update
+```
