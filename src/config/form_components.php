@@ -20,15 +20,15 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Form Components
+    | Components
     |--------------------------------------------------------------------------
     |
-    | Here you may specify which components you would like to use as well
-    | as their default behaviours.
+    | Here you may specify which components are registered, keyed by the tag
+    | name they are rendered with. Comment out any component you don't use
+    | and it will no longer be loaded by the package.
     |
     */
 
-    // List of all Components that are going to be loaded. Feel free to comment out the components you don't need.
     'components' => [
         'base' => Base::class,
         'button' => Button::class,
@@ -47,52 +47,178 @@ return [
         'select' => Select::class,
     ],
 
-    // Determine whether pages rendering a component link its stylesheet on their own.
+    /*
+    |--------------------------------------------------------------------------
+    | Inject Styles
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether pages rendering a component link its
+    | stylesheet on their own. Disable it when you bundle the styles with
+    | the rest of your application's assets.
+    |
+    */
+
     'inject_styles' => true,
 
-    // Form Components prefix (E.g. <x-form-button>).
+    /*
+    |--------------------------------------------------------------------------
+    | Tag Prefix & Separator
+    |--------------------------------------------------------------------------
+    |
+    | The prefix and separator make up the start of every component tag. By
+    | default components are rendered as <x-form::input>, while setting the
+    | separator to "-" renders them as <x-form-input> instead.
+    |
+    */
+
     'prefix' => 'form',
 
-    // Form Components separator (E.g. <x-form::button>).
     'separator' => '::',
 
-    // Form Components default label type (options: column, row, floating).
+    /*
+    |--------------------------------------------------------------------------
+    | Label Type
+    |--------------------------------------------------------------------------
+    |
+    | This option controls where a field's title is placed in relation to
+    | the field itself. A component's own attribute overrides this value.
+    |
+    | Supported: "column", "row", "floating"
+    |
+    */
+
     'label_type' => 'column',
 
-    // Form Components default border style (options: bottom, full).
+    /*
+    |--------------------------------------------------------------------------
+    | Border & Radius
+    |--------------------------------------------------------------------------
+    |
+    | These options control the border drawn around a field and the shape of
+    | its corners. The radius only applies when the full border is used.
+    |
+    | Supported borders: "bottom", "full"
+    | Supported radii: "squared", "rounded-s", "rounded"
+    |
+    */
+
     'border' => 'bottom',
 
-    // Form Components default border radius (options: squared, rounded-s, rounded).
     'radius' => 'rounded-s',
 
-    // Form Components default icon visibility state.
+    /*
+    |--------------------------------------------------------------------------
+    | Icons Visibility
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether fields show their icon by default. The
+    | icons themselves are defined in the "icons" option further below.
+    |
+    */
+
     'icon' => true,
 
-    // Form Components default checkbox/radio position (options: left, center).
+    /*
+    |--------------------------------------------------------------------------
+    | Checkboxes & Radios
+    |--------------------------------------------------------------------------
+    |
+    | These options control where checkboxes and radios sit within their
+    | field and whether they are drawn as switches instead of boxes.
+    |
+    | Supported positions: "left", "center"
+    |
+    */
+
     'position' => 'center',
 
-    // Determine whether the checkbox/radio components should be displayed as a switch.
     'switch' => true,
 
-    // Form Components default button radius (options: squared, rounded-s, rounded-m, rounded).
+    /*
+    |--------------------------------------------------------------------------
+    | Button Radius
+    |--------------------------------------------------------------------------
+    |
+    | This option controls the shape of a button's corners. A component's
+    | own attribute overrides this value.
+    |
+    | Supported: "squared", "rounded-s", "rounded-m", "rounded"
+    |
+    */
+
     'button_radius' => 'rounded',
 
-    // Determine whether the Component title would change on invalid input.
+    /*
+    |--------------------------------------------------------------------------
+    | Invalidated Title
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether a field's title takes on the error
+    | colour while the field holds an invalid value.
+    |
+    */
+
     'invalidated_title' => false,
 
-    // Determine whether the password visibility button is rendered.
+    /*
+    |--------------------------------------------------------------------------
+    | Password Visibility
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether the Password field renders a button
+    | that toggles the visibility of the password being typed.
+    |
+    */
+
     'password_visibility' => true,
 
-    // Determine whether the search clearing button  is rendered.
+    /*
+    |--------------------------------------------------------------------------
+    | Search Clearing
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether the Search field renders a button that
+    | clears its current value.
+    |
+    */
+
     'search_clearing' => true,
 
-    // Determine whether the Text Area height should expand with input.
+    /*
+    |--------------------------------------------------------------------------
+    | Auto Expand
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether a Textarea grows in height to fit the
+    | text typed into it.
+    |
+    */
+
     'auto_expand' => false,
 
-    // Determine whether the validation errors should disappear on input.
+    /*
+    |--------------------------------------------------------------------------
+    | Interactive Errors
+    |--------------------------------------------------------------------------
+    |
+    | This option determines whether a field's validation error disappears
+    | once the user starts typing a new value into it.
+    |
+    */
+
     'interactive' => false,
 
-    // List of image formats to be rendered as <img> tag. Feel free to comment out, replace or expand the list.
+    /*
+    |--------------------------------------------------------------------------
+    | Image Formats
+    |--------------------------------------------------------------------------
+    |
+    | Icons whose file ends in one of these extensions are rendered as an
+    | <img> tag, while other SVG files are inlined. Feel free to remove,
+    | replace or add any extension you need.
+    |
+    */
+
     'image_formats' => [
         '.apng',
         '.avif',
@@ -112,7 +238,17 @@ return [
         '.tiff',
     ],
 
-    // List of default component icons. Feel free to comment out or replace these.
+    /*
+    |--------------------------------------------------------------------------
+    | Icons
+    |--------------------------------------------------------------------------
+    |
+    | Here you may define the icon of each field as raw markup, a path to an
+    | image or a path to an SVG file. Leave a value empty to render the
+    | field without an icon.
+    |
+    */
+
     'icons' => [
         'date' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 3.25C7.41421 3.25 7.75 3.58579 7.75 4V5.66763C10.5777 5.4158 13.4223 5.4158 16.25 5.66763V4C16.25 3.58579 16.5858 3.25 17 3.25C17.4142 3.25 17.75 3.58579 17.75 4V5.81644C19.243 6.02754 20.4226 7.20847 20.6222 8.71484L20.7088 9.36779C21.0728 12.1141 21.0414 14.8984 20.6154 17.6359C20.4044 18.9919 19.3028 20.0335 17.937 20.1681L16.744 20.2858C13.589 20.5969 10.411 20.5969 7.25593 20.2858L6.06292 20.1681C4.69718 20.0335 3.59552 18.9919 3.38451 17.6359C2.95855 14.8984 2.92711 12.1141 3.29115 9.36779L3.3777 8.71484C3.57738 7.20845 4.75693 6.02751 6.25 5.81643V4C6.25 3.58579 6.58579 3.25 7 3.25ZM7.44516 7.2028C10.4744 6.90408 13.5256 6.90408 16.5548 7.2028L17.4602 7.2921C18.327 7.37757 19.0208 8.04854 19.1352 8.91194L19.2218 9.56489C19.252 9.793 19.2794 10.0214 19.3039 10.25H4.69606C4.72055 10.0214 4.7479 9.79301 4.77814 9.5649L4.86469 8.91194C4.97914 8.04854 5.67296 7.37757 6.53971 7.2921L7.44516 7.2028ZM4.57683 11.75C4.47865 13.6381 4.57538 15.5332 4.86667 17.4052C4.97251 18.0854 5.52509 18.6078 6.21013 18.6754L7.40314 18.793C10.4603 19.0945 13.5397 19.0945 16.5968 18.793L17.7898 18.6754C18.4748 18.6078 19.0274 18.0854 19.1333 17.4052C19.4246 15.5332 19.5213 13.6381 19.4231 11.75H4.57683Z" /></svg>',
         'date-time' => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M7 3.25C7.41421 3.25 7.75 3.58579 7.75 4V5.66763C10.5777 5.4158 13.4223 5.4158 16.25 5.66763V4C16.25 3.58579 16.5858 3.25 17 3.25C17.4142 3.25 17.75 3.58579 17.75 4V5.81644C19.243 6.02754 20.4226 7.20847 20.6222 8.71484L20.7088 9.36779C21.0728 12.1141 21.0414 14.8984 20.6154 17.6359C20.4044 18.9919 19.3028 20.0335 17.937 20.1681L16.744 20.2858C13.589 20.5969 10.411 20.5969 7.25593 20.2858L6.06292 20.1681C4.69718 20.0335 3.59552 18.9919 3.38451 17.6359C2.95855 14.8984 2.92711 12.1141 3.29115 9.36779L3.3777 8.71484C3.57738 7.20845 4.75693 6.02751 6.25 5.81643V4C6.25 3.58579 6.58579 3.25 7 3.25ZM7.44516 7.2028C10.4744 6.90408 13.5256 6.90408 16.5548 7.2028L17.4602 7.2921C18.327 7.37757 19.0208 8.04854 19.1352 8.91194L19.2218 9.56489C19.252 9.793 19.2794 10.0214 19.3039 10.25H4.69606C4.72055 10.0214 4.7479 9.79301 4.77814 9.5649L4.86469 8.91194C4.97914 8.04854 5.67296 7.37757 6.53971 7.2921L7.44516 7.2028ZM4.57683 11.75C4.47865 13.6381 4.57538 15.5332 4.86667 17.4052C4.97251 18.0854 5.52509 18.6078 6.21013 18.6754L7.40314 18.793C10.4603 19.0945 13.5397 19.0945 16.5968 18.793L17.7898 18.6754C18.4748 18.6078 19.0274 18.0854 19.1333 17.4052C19.4246 15.5332 19.5213 13.6381 19.4231 11.75H4.57683Z" /></svg>',
