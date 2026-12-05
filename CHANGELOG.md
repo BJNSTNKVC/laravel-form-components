@@ -39,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A docs page for the Button component.
 - Every field binds to a Livewire property with `wire:model` alone. Without a `name`, it takes its name from the property as written, e.g. `profile.firstName`, so it shows the errors Livewire keeps for nested properties and form objects, with the id `profile_firstName` and the title `First Name`.
 - Errors Livewire adds or removes after the page loads hide while an `interactive` field holds a value, like the ones the page started with.
+- Guides for installation, configuration, theming and publishing components, and a contributing guide for working on the package locally.
 
 ### Changed
 
@@ -85,6 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A Button without a `title` takes it from its name in headline case, e.g. `Save Changes` for `save_changes` instead of `Save_changes`, and escapes it. Give the button content of its own to show markup.
 - A `type` given to a Button replaces its own `submit` instead of rendering a second `type`.
 - Buttons and Button links show an outline in the brand colour on keyboard focus.
+- The README is a short landing page with light and dark artwork, a quick start and links to each component's docs and the guides.
 
 ### Fixed
 

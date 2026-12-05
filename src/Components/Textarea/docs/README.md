@@ -143,7 +143,7 @@ one of the `image_formats` from the config renders as an `<img>`. An SVG file wh
 
 The field takes the font of the page and its text and border colour from `--fc-field-foreground`, with no fill of its
 own unless you set `--fc-field`. Errors take `--fc-danger`, and the corners of full borders take `--fc-radius-small`
-and `--fc-radius-pill`. See [Theming](../../../../README.md#theming) for every variable. Add your own classes to the
+and `--fc-radius-pill`. See [Theming](../../../../docs/theming.md) for every variable. Add your own classes to the
 textarea with `class` and to the `<label>` with `label`. Consecutive fields space themselves.
 
 ## Accessibility

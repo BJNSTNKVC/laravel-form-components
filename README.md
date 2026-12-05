@@ -1,560 +1,99 @@
-# Laravel Form Components Library
+# Laravel Form Components
 
-A collection of pre-made simple Laravel Blade form components.
+Blade form components for Laravel that render a field's title, value, icon and validation messages from a single tag.
+They bring their own stylesheet, theme through CSS variables, turn dark with your app, and bind to Livewire properties.
 
-![Laravel Form Components](docs/images/components/Components.png)
+<picture>
+    <source
+        media="(prefers-color-scheme: dark)"
+        srcset="docs/images/dark.png"
+    >
+    <img
+        src="docs/images/light.png"
+        alt="Every component with its title above, beside and inside the field"
+    >
+</picture>
 
-## Installation & setup
+## Requirements
 
-You can install the package via composer:
+- PHP 8.3 or later
+- Laravel 12 or 13
+- [Alpine.js](https://alpinejs.dev), which the install command adds if your app has none
 
-    composer require bjnstnkvc/form-components
+## Quick start
 
-The package will automatically register its service provider. Then set up its scripts with:
+Install the package:
 
-    php artisan form-components:install
-
-This registers each field's [Alpine.js](https://alpinejs.dev) data in the script that starts Alpine, which is usually
-`resources/js/app.js`. If Livewire brings Alpine to your app, it registers them once Alpine starts instead. If your app
-has no Alpine yet, it adds Alpine to `package.json` and starts it in `resources/js/app.js`. Components you left out of
-the `components` config value are skipped, and running it again only adds what is missing. Rebuild your scripts
-afterwards with `npm install` and `npm run build`.
-
-## Usage
-
-### Config
-
-Publish the components' config file with:
-
-    php artisan vendor:publish --provider="Bjnstnkvc\FormComponents\FormComponentsServiceProvider" --tag=form-config
-
-This will publish a file called ```form_components.php``` in your config-directory.
-
-### Translations
-
-Text the components show on their own, such as the names screen readers announce for the Password visibility and
-Search clear buttons, comes from the package's translation files. Publish them with:
-
-    php artisan vendor:publish --provider="Bjnstnkvc\FormComponents\FormComponentsServiceProvider" --tag=form-lang
-
-This copies them to `lang/vendor/form-components`, where you can change the English text or add a folder for each
-language your app uses, e.g. `lang/vendor/form-components/de/password.php`.
-
-### Styles
-
-Pages that render a component load its stylesheet on their own. The package serves the stylesheet and links it at the
-start of the page's `<head>`, so your own styles come after it and win. There is nothing to publish and no tag to add.
-
-If your app sets a Content Security Policy nonce with `Vite::useCspNonce()`, the link carries it, so a strict
-`style-src` keeps working.
-
-To place the stylesheet yourself, set `inject_styles` to `false` in `form_components.php` and add the following Blade
-directive to your layout file:
-
-    @componentStyles
-
-This links the minified stylesheet. Link the readable one instead with:
-
-    @componentStyles('full')
-
-A page that uses the directive is never given a second copy, so you can also keep injection on and use the directive
-where a component only appears later, e.g. when Livewire adds it after the page loads.
-
-### Alpine.js
-
-Behaviour such as revealing a password, clearing a search or hiding errors as you type runs on [Alpine.js](https://alpinejs.dev),
-which your app provides. Each field keeps its Alpine data in its own script, and `resources/js/index.js` exports them
-all under their file names. `php artisan form-components:install` registers them for you, or register the fields you
-use in your `resources/js/app.js` file yourself:
-
-```js
-import Alpine from 'alpinejs';
-import * as form from '../../vendor/bjnstnkvc/form-components/src/resources/js/index.js';
-
-Alpine.data('form_password', form.password);
-Alpine.data('form_search', form.search);
-
-Alpine.start();
+```bash
+composer require bjnstnkvc/form-components
 ```
 
-If Livewire brings Alpine to your app, register them once it starts instead:
+Register the components' scripts and rebuild your assets:
 
-```js
-import * as form from '../../vendor/bjnstnkvc/form-components/src/resources/js/index.js';
-
-document.addEventListener('alpine:init', () => {
-    window.Alpine.data('form_password', form.password);
-});
+```bash
+php artisan form-components:install
 ```
 
-| Component | Export | Alpine data |
-|-----------|--------|-------------|
-| Checkbox | `checkbox` | `form_checkbox` |
-| Date | `date` | `form_date` |
-| DateTime | `dateTime` | `form_date_time` |
-| Email | `email` | `form_email` |
-| File | `file` | `form_file` |
-| Input | `input` | `form_input` |
-| Password | `password` | `form_password` |
-| Radio | `radio` | `form_radio` |
-| Search | `search` | `form_search` |
-| Select | `select` | `form_select` |
-| Textarea | `textarea` | `form_textarea` |
-| Time | `time` | `form_time` |
-
-### Livewire
-
-Bind a field to a Livewire property with `wire:model` and leave out its name. The field takes its name, id and title
-from the property and shows the property's validation messages, nested properties and form objects included:
-
-```blade
-<x-form::input wire:model="profile.firstName" />
+```bash
+npm install && npm run build
 ```
 
-### Form Components
-
-In order to use the Form components, use standard [Blade Component syntax from the [docs](https://laravel.com/docs/9.x/blade#rendering-components). By the default, the Form
-components can be used with the `form` prefix.
-Form components are using attributes which dictate how the component will be rendered.
-
-Following attributes are worth mentioning:
-
-- **name** - Name of the component (when not provided the `wire:model` property will be used).
-- **id** - ID of the component (when not provided the `name` will be used).
-- **title** - Title of the component (when not provided the `name` will be used).
-- **placeholder** - Placeholder of the component (when not provided the `name` will be used).
-- **value** - Value of the component, under the hood it makes use of the `old()` helper.
-- **label** - Additional classes to be attached to the component label tag.
-- **label-type** - Style in which the components are going to be displayed (by default, it's set to `column`).
-- **border** - Border radius of the component (by default, it's set to `rounded-s`).
-- **border-radius** - Border radius of the component (by default, it's set to `rounded-s`).
-- **invalidated-title** - Determine whether the component title would change on invalid input (by default, set
-  to `false`).
-- **show-icon** - Determine whether the component icon  errors should appear (by default, set to `true`).
-- **icon** - Component icon in case `show-icon` property is set to `true`. Note that some components have a default icon set in `form_components.php` config file (more can be found [here](#customisation)).
-- **interactive** - Determine whether the validation errors should disappear on input (by default, set to `false`).
-
-All other attributes wil be merged directly on to the HTML component element.
-
-#### Base
+Write a form:
 
 ```blade
 <x-form::base
     action="{{ route('profile.update') }}"
     method="PUT"
 >
-    <x-form::input name="name" />
+    <x-form::input name="full_name" />
+
+    <x-form::email name="email" />
+
+    <x-form::password name="password" />
+
+    <x-form::button name="save" />
 </x-form::base>
 ```
 
-The form adds the CSRF token and, for `PUT`, `PATCH` and `DELETE`, the `_method` field. See the
-[Base docs](src/Components/Base/docs/README.md) for everything it does.
-
-#### Error
-
-```blade
-<x-form::error name="email" />
-```
-
-Every field shows its own validation messages, so use it to show a field's messages somewhere else on the page. See the
-[Error docs](src/Components/Error/docs/README.md) for everything it does.
-
-#### Input
-
-```blade
-<x-form::input
-    name="full_name"
-    value="Freddie Mercury"
-/>
-```
-
-The field shows its title, its value or the old input after a failed submission, and its validation messages. See the
-[Input docs](src/Components/Input/docs/README.md) for everything it does, including the label types, borders, errors
-and icons every field shares.
-
-#### Password
-
-```blade
-<x-form::password
-    name="password"
-    autocomplete="current-password"
-/>
-```
-
-The field hides what is typed, shows a lock icon and has a button that shows and hides the password. See the
-[Password docs](src/Components/Password/docs/README.md) for everything it does.
-
-#### Email
-
-```blade
-<x-form::email
-    name="email"
-    autocomplete="email"
-/>
-```
-
-The field takes email addresses and shows an envelope icon. See the [Email docs](src/Components/Email/docs/README.md)
-for everything it does.
-
-#### Search
-
-```blade
-<x-form::search
-    name="search"
-    placeholder="Search posts"
-/>
-```
-
-The field shows a magnifier icon and, while it holds text, a button that clears it. See the
-[Search docs](src/Components/Search/docs/README.md) for everything it does.
-
-#### Textarea
-
-```blade
-<x-form::textarea
-    name="bio"
-    auto-expand="true"
-/>
-```
-
-The field takes longer text and, with `auto-expand` on, grows to fit it. See the
-[Textarea docs](src/Components/Textarea/docs/README.md) for everything it does.
-
-#### Select
-
-```blade
-<x-form::select
-    name="country"
-    values="it: Italy, es: Spain"
-    placeholder="Choose a country"
-/>
-```
-
-The field offers options written as text, given as an array or taken from models. See the
-[Select docs](src/Components/Select/docs/README.md) for everything it does.
-
-#### Date
-
-```blade
-<x-form::date
-    name="start_date"
-    :value="$trip->starts_at"
-/>
-```
-
-The field shows the browser's date input with a calendar icon, and takes its value as text or a date object. See the
-[Date docs](src/Components/Date/docs/README.md) for everything it does.
-
-#### Time
-
-```blade
-<x-form::time
-    name="start_time"
-    :value="$event->starts_at"
-/>
-```
-
-The field shows the browser's time input with a clock icon, takes seconds by default, and takes its value as text or a
-date object. See the [Time docs](src/Components/Time/docs/README.md) for everything it does.
-
-#### Date-Time
-
-```blade
-<x-form::date-time
-    name="starts_at"
-    :value="$event->starts_at"
-/>
-```
-
-The field shows the browser's local date and time input with a calendar icon, takes seconds by default, and takes its
-value as text or a date object. See the [Date-Time docs](src/Components/DateTime/docs/README.md) for everything it does.
-
-#### File
-
-```blade
-<x-form::file
-    name="photo"
-    accept="image/*"
-/>
-```
-
-The field shows an upload icon and the name of the chosen file, or how many were chosen. See the
-[File docs](src/Components/File/docs/README.md) for everything it does.
-
-### Checkboxes and Radio Buttons
-
-#### Checkbox
-
-```blade
-<x-form::checkbox
-    name="newsletter"
-    checked
-/>
-```
-
-The field is a switch or a plain checkbox, centred or on the left. See the
-[Checkbox docs](src/Components/Checkbox/docs/README.md) for everything it does.
-
-#### Radio
-
-```blade
-<x-form::radio
-    name="plan"
-    value="basic"
-/>
-
-<x-form::radio
-    name="plan"
-    value="pro"
-    checked
-/>
-```
-
-Radios sharing a name form a group, drawn as switches or plain radios, centred or on the left. See the
-[Radio docs](src/Components/Radio/docs/README.md) for everything it does.
-
-### Buttons
-
-#### Button
-
-```blade
-<x-form::button name="save" />
-```
-
-The button submits its form, or with a `link` becomes a link drawn the same way, with the corners you choose. See the
-[Button docs](src/Components/Button/docs/README.md) for everything it does.
-
-## Border
-
-All components come with two different border styles, `full` and `bottom`. In order to change component border style,
-add `border` property equal to one of the options listed above to your component of choice.
-
-If you'd like to set a certain border style by default for all components, simply change `component_border` in your published `form_components.php` file.
-
-Depending on the `label-type` choice, component will look as follows:
-
-| label-type="column"                                               | label-type="row"                                            | label-type="floating"                                                 |
-|-------------------------------------------------------------------|-------------------------------------------------------------|-----------------------------------------------------------------------|
-| ![Border Bottom Column](docs/images/components/border/Column.png) | ![Border Bottom Row](docs/images/components/border/Row.png) | ![Border Bottom Floating](docs/images/components/border/Floating.gif) |
-
-## Border Radius
-
-All components come with three different border radius styles, `squared`, `rounded-s`, `rounded`. In order to change component border radius style,
-add `border-radius` property equal to one of the options listed above to your component of choice.
-
-If you'd like to set a certain border radius style by default for all components, simply change `component_radius`
-property in your published `form_components.php` file.
-
-| border-radius="squared"                                                      | border-radius="rounded-s"                                                                  | border-radius="rounded"                                                      |
-|------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
-| ![Border Radius Squared](docs/images/components/border%20radius/Squared.png) | ![Border Radius Rounded Small](docs/images/components/border%20radius/Rounded%20Small.png) | ![Border Radius Rounded](docs/images/components/border%20radius/Rounded.png) |
-
-## Invalidated Title
-
-All components are shipped with an ability to highlight component title in case the filed was invalid. In order to turn this feature on,
-add `invalidated-title="true"` to your component of choice.
-
-If you'd like this feature to be turned on by default for all components, simply change `invalidated_title`
-property in your published `form_components.php` file.
-
-| label-type="column"                                                                           | label-type="row"                                                                        | label-type="floating"                                                                          |
-|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------|
-| ![Invalidated Title Column Label Type](docs/images/components/column/Invalidated%20Title.png) | ![Invalidated Title Row Label Type](docs/images/components/row/Invalidated%20Title.png) | ![Invalidated Title Float Label Type](docs/images/components/floating/Invalidated%20Title.gif) |
-
-## Interactivity
-
-All components are shipped with an ability to remove validation errors on input. In order to turn this feature on,
-add `interactive="true"` to your component of choice.
-
-If you'd like this feature to be turned on by default for all components, simply change `interactive`
-property in your published `form_components.php` file.
-
-![Input Interactivity](docs/images/components/Input%20Interactivity.gif)
-
-## Theming
-
-Components pick up the font of the page they sit on and draw their colours and corners from CSS variables. Set any of
-them in your own stylesheet, in any order relative to the components' one:
-
-```css
-:root {
-    --fc-primary: #4f46e5;
-    --fc-font: "Inter", sans-serif;
-    --fc-radius-small: 0.25rem;
-}
-```
-
-| Variable                  | Styles                                                      | Default                     |
-|---------------------------|-------------------------------------------------------------|-----------------------------|
-| `--fc-primary`            | Button background, checked switches, checkboxes and radios  | Black, white in dark mode   |
-| `--fc-primary-foreground` | Button text and the knob of a checked switch                | White, black in dark mode   |
-| `--fc-field`              | Field background                                            | Transparent                 |
-| `--fc-field-foreground`   | Field text and border                                       | The browser's field text    |
-| `--fc-danger`             | Validation errors and invalid fields                        | Red, lighter in dark mode   |
-| `--fc-muted`              | Disabled buttons and unchecked switches                     | Grey                        |
-| `--fc-font`               | Font family                                                 | The surrounding font        |
-| `--fc-radius-small`       | `rounded-s` corners                                         | `0.5rem`                    |
-| `--fc-radius-medium`      | `rounded-m` button corners                                  | `0.75rem`                   |
-| `--fc-radius-pill`        | `rounded` corners                                           | Fully rounded               |
-
-Variables set on an element only theme the components inside it, so a single form can carry its own brand.
-
-### Dark Mode
-
-Components turn dark inside an element with the `dark` class, the convention Tailwind CSS and Laravel's starter kits
-use, or wherever the page declares a dark colour scheme:
-
-```css
-:root {
-    color-scheme: light dark;
-}
-```
-
-Give a variable separate light and dark values with `light-dark()`:
-
-```css
-:root {
-    --fc-primary: light-dark(#4f46e5, #818cf8);
-}
-```
-
-## Customisation
-
-### Config
-
-- **inject_styles** - *Determine whether pages rendering a component link its stylesheet on their own, defaults to true.*
-
-
-- **prefix** - *Form Components prefix, defaults to 'form' (E.g. <x-form-button>).*
-
-
-- **separator** - *Form Components separator, defaults to '::' (E.g. <x-form::button>).*
-
-
-- **label_type** - *Form Components label style, defaults to 'column' (options: column, row, floating).*
-
-
-- **radius** - *Form Components default border radius (options: squared, rounded-s, rounded).*
-
-
-- **icon** - *Form Components default icon visibility state.*
-
-
-- **position** - *Form Components default checkbox/radio position, defaults to 'center' (options: left, center).*
-
-
-- **switch** - *Determine whether the checkbox/radio components should be displayed as a switch.*
-
-
-- **button_radius** - *Form Components default button radius (options: squared, rounded-s, rounded-m, rounded).*
-
-
-- **invalidated_title** - *Determine whether the Component title would change on invalid input.*
-
-
-- **password_visibility** - *Determine whether the password visibility button is rendered.*
-
-
-- **search_clearing** - *Determine whether the search clearing button is rendered.*
-
-
-- **auto_expand** - *Determine whether the Text Area height should expand with input.*
-
-
-- **interactive** - *Determine whether the errors should disappear on input.*
-
-
-- **image_formats** - *List of image formats to be rendered as <img> tag* 
-  - Example 1 : `svg` format ***IS*** part of the array, component icon will be rendered as `<img src="...">` tag. 
-  - Example 2 : `svg` format is ***NOT*** part of the array, component icon will be rendered as `<svg>...</svg>` tag. 
-
-
-- **default_icons** - *List of default icons for each component.* 
-
-> **Note:** You might need to clear config cache using `php artisan cache:clear` command after you make changes to `.env`
-file.
-
-### Publishing
-
-When a component needs more than its options allow, copy it into your app and change it freely:
-
-    php artisan components:publish Password
-
-Pass the components you want, or nothing to copy them all. Each one is copied as:
-
-| File | Copied to |
-|------|-----------|
-| Class | `app/View/Components/Form/Password.php` |
-| View | `resources/views/components/form/password.blade.php` |
-| Script | `resources/js/components/form/password.js` |
-
-The command publishes `form_components.php` if your app has none yet and points the component at its copy there, so
-`<x-form::password>` renders your copy while the other components keep coming from the package. If your app already
-registers the component with Alpine, the registration switches to the copied script:
-
-```js
-import formPassword from './components/form/password.js';
-
-Alpine.data('form_password', formPassword);
-```
-
-Run `npm run build` afterwards to bundle it. `php artisan form-components:install` registers copied scripts the same
-way. An existing copy is kept unless you pass `--force`.
-
-The copied view keeps its `fc:` classes, which the package stylesheet already styles. Style what you add with your
-app's own classes, as `fc:` classes the package doesn't use aren't in its stylesheet.
-
-### Restoring
-
-Switch copied components back to the package ones with:
-
-    php artisan components:restore Password
-
-Pass the components you want, or nothing to restore every copied one. The config and the Alpine registration point
-at the package again, and the copied files stay in place unless you pass `--delete`:
-
-    php artisan components:restore Password --delete
-
-> **Note:** If your app caches its config, run `php artisan config:clear` after you publish or restore components.
-
-## Local development
-
-Everything needed to work on the package runs in Docker. Start the containers with:
-
-    docker compose up -d
-
-Include the browser used by browser tests with:
-
-    docker compose --profile browser up -d
-
-Open a shell in the PHP or Node container with:
-
-    docker compose exec php sh
-    docker compose exec node sh
-
-Install the PHP dependencies with:
-
-    docker compose exec php composer install
-
-Once they are installed, the PHP container serves a Testbench app on http://localhost:8000, or on the `APP_PORT` set in `.env`. Try components by hand in a playground of your own, kept in `workbench/` and set up in a `testbench.yaml` that takes the place of the committed `testbench.yaml.dist`. Git ignores both, so the playground stays local and never has to match the tests, which bring the pages they need.
-
-Run the tests, the tests with coverage, or the browser tests with:
-
-    docker compose exec php composer test
-    docker compose --profile coverage run --rm coverage composer test:coverage
-    docker compose exec php composer test:browser
-
-Browser tests need the browser container running. Watch them live through noVNC on http://localhost:7900, or on the `SELENIUM_VNC_PORT` set in `.env`.
-
-Test against Laravel 12 or 13 by switching the installed version:
-
-    docker compose exec php composer update --with "laravel/framework:^12.0"
-    docker compose exec php composer update --with "laravel/framework:^13.0"
-
-Stop the containers with:
-
-    docker compose --profile browser down
+Each field shows its title, the old input after a failed submission and its validation messages. The stylesheet links
+itself on every page that renders a component, so there is no tag to add. In a Livewire component, bind a field with
+`wire:model="email"` and leave out its name.
+
+## Components
+
+| Component                                               | Renders                                                     |
+|---------------------------------------------------------|-------------------------------------------------------------|
+| [Base](src/Components/Base/docs/README.md)              | A form with its CSRF token and method field.                |
+| [Input](src/Components/Input/docs/README.md)            | A text field, and the options every field shares.           |
+| [Email](src/Components/Email/docs/README.md)            | An email field.                                             |
+| [Password](src/Components/Password/docs/README.md)      | A password field with a button that shows the password.     |
+| [Search](src/Components/Search/docs/README.md)          | A search field with a button that clears it.                |
+| [Textarea](src/Components/Textarea/docs/README.md)      | A text area that can grow to fit its text.                  |
+| [Select](src/Components/Select/docs/README.md)          | A select with options from text, an array or models.        |
+| [Date](src/Components/Date/docs/README.md)              | A date field.                                               |
+| [Time](src/Components/Time/docs/README.md)              | A time field.                                               |
+| [Date-Time](src/Components/DateTime/docs/README.md)     | A local date and time field.                                |
+| [File](src/Components/File/docs/README.md)              | A file field that names the chosen files.                   |
+| [Checkbox](src/Components/Checkbox/docs/README.md)      | A switch or a plain checkbox.                               |
+| [Radio](src/Components/Radio/docs/README.md)            | A switch or a plain radio, grouped by name.                 |
+| [Button](src/Components/Button/docs/README.md)          | A submit button, or a link drawn as one.                    |
+| [Error](src/Components/Error/docs/README.md)            | A field's validation messages anywhere on the page.         |
+
+## Guides
+
+- [Installation](docs/installation.md): what the install command does, and setting up styles and scripts by hand.
+- [Configuration](docs/configuration.md): the config file, its defaults and the translations.
+- [Theming](docs/theming.md): colours, fonts, corners and dark mode.
+- [Publishing components](docs/publishing.md): copying a component into your app to change it freely.
+
+## Changelog
+
+See the [changelog](CHANGELOG.md) for what changed in each release.
+
+## Contributing
+
+See [contributing](CONTRIBUTING.md) to run the package locally and open a pull request.
 
 ## License
 
-The MIT License (MIT). Please see [License File](LICENSE) for more information.
+The MIT License (MIT). See the [license file](LICENSE) for more information.
