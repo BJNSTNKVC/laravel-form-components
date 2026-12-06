@@ -204,6 +204,7 @@ class DateTimeTest extends TestCase
     {
         $icon = (new DateTime('deadline'))->icon;
 
+        $this->assertIsString($icon);
         $this->assertStringStartsWith('<svg', $icon);
         $this->assertSame(config('form_components.icons.date-time'), $icon);
     }

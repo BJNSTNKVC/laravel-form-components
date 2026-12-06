@@ -11,35 +11,20 @@ use Illuminate\View\Component;
 class Button extends Component
 {
     /**
-     * Id of the button, defaulting to its name in camel case.
-     */
-    public readonly ?string $id;
-
-    /**
-     * Text the button shows without content of its own.
-     */
-    public readonly string $title;
-
-    /**
-     * Corners of the button: squared, rounded-s, rounded-m or rounded.
-     */
-    public readonly string $borderRadius;
-
-    /**
      * Create a new component instance.
+     *
+     * @param  string|null  $name  Name the id and title are taken from.
+     * @param  string|null  $id  Id of the button, defaulting to its name in camel case.
+     * @param  string|null  $title  Text the button shows without content of its own.
+     * @param  string|null  $link  Address that turns the button into a link.
+     * @param  string|null  $borderRadius  Corners of the button: squared, rounded-s, rounded-m or rounded.
      */
     public function __construct(
-        /**
-         * Name the id and title are taken from.
-         */
         public readonly ?string $name = null,
-        ?string $id = null,
-        ?string $title = null,
-        /**
-         * Address that turns the button into a link.
-         */
+        public ?string $id = null,
+        public ?string $title = null,
         public readonly ?string $link = null,
-        ?string $borderRadius = null,
+        public ?string $borderRadius = null,
     ) {
         $this->id = $id ?: ($name === null || $name === '' ? null : Str::camel($name));
         $this->title = $title ?: Str::headline((string) $name);

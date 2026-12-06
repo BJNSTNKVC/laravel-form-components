@@ -14,61 +14,33 @@ use InvalidArgumentException;
 class Checkbox extends Component
 {
     /**
-     * Where the field sits: left or center.
-     */
-    public readonly string $position;
-
-    /**
-     * Whether the title takes the error colour when invalid.
-     */
-    public readonly bool $invalidatedTitle;
-
-    /**
-     * Whether the error hides while the checkbox is checked.
-     */
-    public readonly bool $interactive;
-
-    /**
-     * Whether the checkbox is drawn as a switch.
-     */
-    public readonly bool $switch;
-
-    /**
-     * Whether the checkbox starts checked without old input.
-     */
-    private readonly bool $checked;
-
-    /**
      * Create a new component instance.
+     *
+     * @param  string|null  $name  Name the field submits under, defaulting to its wire:model.
+     * @param  Htmlable|string|null  $title  Title naming the field, defaulting to its name.
+     * @param  string|null  $id  Id of the checkbox, defaulting to its name.
+     * @param  string|null  $position  Where the field sits: left or center.
+     * @param  string|null  $label  Extra classes for the label wrapping the field.
+     * @param  bool|string|null  $invalidatedTitle  Whether the title takes the error colour when invalid.
+     * @param  bool|string|null  $interactive  Whether the error hides while the checkbox is checked.
+     * @param  bool|string|null  $switch  Whether the checkbox is drawn as a switch.
+     * @param  bool|string|null  $checked  Whether the checkbox starts checked without old input.
      */
     public function __construct(
-        /**
-         * Name the field submits under, defaulting to its wire:model.
-         */
         private readonly ?string $name = null,
-        /**
-         * Title naming the field, defaulting to its name.
-         */
         private readonly Htmlable|string|null $title = null,
-        /**
-         * Id of the checkbox, defaulting to its name.
-         */
         private readonly ?string $id = null,
-        ?string $position = null,
-        /**
-         * Extra classes for the label wrapping the field.
-         */
+        public ?string $position = null,
         public readonly ?string $label = null,
-        bool|string|null $invalidatedTitle = null,
-        bool|string|null $interactive = null,
-        bool|string|null $switch = null,
-        bool|string|null $checked = null,
+        public bool|string|null $invalidatedTitle = null,
+        public bool|string|null $interactive = null,
+        public bool|string|null $switch = null,
+        private readonly bool|string|null $checked = null,
     ) {
         $this->position = $position ?: config()->string('form_components.position');
         $this->invalidatedTitle = filter_var($invalidatedTitle ?? config('form_components.invalidated_title'), FILTER_VALIDATE_BOOLEAN);
         $this->interactive = filter_var($interactive ?? config('form_components.interactive'), FILTER_VALIDATE_BOOLEAN);
         $this->switch = filter_var($switch ?? config('form_components.switch'), FILTER_VALIDATE_BOOLEAN);
-        $this->checked = filter_var($checked, FILTER_VALIDATE_BOOLEAN);
     }
 
     /**
@@ -93,7 +65,7 @@ class Checkbox extends Component
                 'name' => $name,
                 'title' => $this->title ?: Str::headline($this->name ?? Str::afterLast($name, '.')),
                 'id' => $this->id ?: str_replace('.', '_', $name),
-                'checked' => request()->old() ? request()->old($name) !== null : $this->checked,
+                'checked' => request()->old() ? request()->old($name) !== null : filter_var($this->checked, FILTER_VALIDATE_BOOLEAN),
             ]);
         };
     }

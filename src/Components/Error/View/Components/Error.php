@@ -11,12 +11,11 @@ class Error extends Component
 {
     /**
      * Create a new component instance.
+     *
+     * @param  string  $name  Field whose validation messages the component shows.
      */
     public function __construct(
-        /**
-         * Field whose validation messages the component shows.
-         */
-        public readonly string $name
+        public readonly string $name,
     ) {}
 
     /**

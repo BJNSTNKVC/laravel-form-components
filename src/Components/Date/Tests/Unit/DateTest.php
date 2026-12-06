@@ -204,6 +204,7 @@ class DateTest extends TestCase
     {
         $icon = (new Date('birthday'))->icon;
 
+        $this->assertIsString($icon);
         $this->assertStringStartsWith('<svg', $icon);
         $this->assertSame(config('form_components.icons.date'), $icon);
     }

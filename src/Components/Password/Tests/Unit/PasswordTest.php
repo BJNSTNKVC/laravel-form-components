@@ -200,6 +200,7 @@ class PasswordTest extends TestCase
     {
         $icon = (new Password('password'))->icon;
 
+        $this->assertIsString($icon);
         $this->assertStringStartsWith('<svg', $icon);
         $this->assertSame(config('form_components.icons.password.icon'), $icon);
     }

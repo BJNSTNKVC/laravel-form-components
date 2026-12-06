@@ -15,96 +15,49 @@ use Stringable;
 class Select extends Component
 {
     /**
-     * Options the select offers, in order.
-     *
-     * @var list<array{value: string, label: string, data: string|null}>
-     */
-    private readonly array $options;
-
-    /**
-     * Where the title sits: column, row or floating.
-     */
-    public readonly string $labelType;
-
-    /**
-     * Border style: bottom or full.
-     */
-    public readonly string $border;
-
-    /**
-     * Corners of a full border: squared, rounded-s or rounded.
-     */
-    public readonly string $borderRadius;
-
-    /**
-     * Whether the title takes the error colour when invalid.
-     */
-    public readonly bool $invalidatedTitle;
-
-    /**
-     * Whether the error hides while an option is chosen.
-     */
-    public readonly bool $interactive;
-
-    /**
-     * Whether the icon is shown.
-     */
-    public readonly bool $showIcon;
-
-    /**
-     * Markup of the icon shown at the end of the select.
-     */
-    public readonly string $icon;
-
-    /**
      * Create a new component instance.
      *
-     * @param  iterable<array-key, mixed>|string|null  $values
-     * @param  iterable<array-key, mixed>|null  $model
+     * @param  string|null  $name  Name the field submits under, defaulting to its wire:model.
+     * @param  string|null  $id  Id of the select, defaulting to its name.
+     * @param  Htmlable|string|null  $title  Title naming the field, defaulting to its name.
+     * @param  iterable<array-key, mixed>|string|null  $values  Options as comma separated text or an array.
+     * @param  iterable<array-key, mixed>|null  $model  Records the options are taken from.
+     * @param  string|null  $modelKey  Record attribute used as the option value.
+     * @param  string|null  $modelValue  Record attribute used as the option label.
+     * @param  string|null  $jsDataKey  Name of the data attribute added to each model option.
+     * @param  string|null  $jsDataValue  Record attribute used as the data attribute value.
+     * @param  string|null  $placeholder  Text of an empty first option.
+     * @param  string|null  $label  Extra classes for the label wrapping the field.
+     * @param  string|null  $labelType  Where the title sits: column, row or floating.
+     * @param  string|null  $border  Border style: bottom or full.
+     * @param  string|null  $borderRadius  Corners of a full border: squared, rounded-s or rounded.
+     * @param  bool|string|null  $invalidatedTitle  Whether the title takes the error colour when invalid.
+     * @param  bool|string|null  $interactive  Whether the error hides while an option is chosen.
+     * @param  bool|string|null  $showIcon  Whether the icon is shown.
+     * @param  string|null  $icon  Markup of the icon shown at the end of the select.
+     * @param  string|null  $default  Label of the option chosen without old input.
      */
     public function __construct(
-        /**
-         * Name the field submits under, defaulting to its wire:model.
-         */
         private readonly ?string $name = null,
-        /**
-         * Id of the select, defaulting to its name.
-         */
         private readonly ?string $id = null,
-        /**
-         * Title naming the field, defaulting to its name.
-         */
         private readonly Htmlable|string|null $title = null,
-        iterable|string|null $values = null,
-        ?iterable $model = null,
-        ?string $modelKey = null,
-        ?string $modelValue = null,
-        /**
-         * Name of the data attribute added to each model option.
-         */
+        private readonly iterable|string|null $values = null,
+        private readonly ?iterable $model = null,
+        private readonly ?string $modelKey = null,
+        private readonly ?string $modelValue = null,
         public readonly ?string $jsDataKey = null,
-        ?string $jsDataValue = null,
-        /**
-         * Text of an empty first option.
-         */
+        private readonly ?string $jsDataValue = null,
         public readonly ?string $placeholder = null,
-        /**
-         * Extra classes for the label wrapping the field.
-         */
         public readonly ?string $label = null,
-        ?string $labelType = null,
-        ?string $border = null,
-        ?string $borderRadius = null,
-        bool|string|null $invalidatedTitle = null,
-        bool|string|null $interactive = null,
-        bool|string|null $showIcon = null,
-        ?string $icon = null,
-        /**
-         * Label of the option chosen without old input.
-         */
+        public ?string $labelType = null,
+        public ?string $border = null,
+        public ?string $borderRadius = null,
+        public bool|string|null $invalidatedTitle = null,
+        public bool|string|null $interactive = null,
+        public bool|string|null $showIcon = null,
+        public ?string $icon = null,
         private readonly ?string $default = null,
     ) {
-        $this->options = $model === null ? $this->parse($values) : $this->records($model, $modelKey ?: 'id', $modelValue, $jsDataKey ? $jsDataValue : null);
         $this->labelType = $labelType ?: config()->string('form_components.label_type');
         $this->border = $border ?: config()->string('form_components.border');
         $this->borderRadius = $borderRadius ?: config()->string('form_components.radius');
@@ -171,6 +124,7 @@ class Select extends Component
      */
     private function choose(string $name): array
     {
+        $options = $this->model === null ? $this->parse($this->values) : $this->records($this->model, $this->modelKey ?: 'id', $this->modelValue, $this->jsDataKey ? $this->jsDataValue : null);
         $old = old($name);
         $chosen = match (true) {
             is_scalar($old) => [(string) $old],
@@ -181,7 +135,7 @@ class Select extends Component
         return array_map(fn (array $option): array => [
             ...$option,
             'selected' => $chosen === null ? $this->default !== null && $option['label'] === $this->default : in_array($option['value'], $chosen, true),
-        ], $this->options);
+        ], $options);
     }
 
     /**

@@ -245,6 +245,7 @@ class SearchTest extends TestCase
     {
         $icon = (new Search('query'))->icon;
 
+        $this->assertIsString($icon);
         $this->assertStringStartsWith('<svg', $icon);
         $this->assertSame(config('form_components.icons.search.icon'), $icon);
     }

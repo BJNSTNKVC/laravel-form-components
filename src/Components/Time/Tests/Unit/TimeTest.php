@@ -204,6 +204,7 @@ class TimeTest extends TestCase
     {
         $icon = (new Time('alarm'))->icon;
 
+        $this->assertIsString($icon);
         $this->assertStringStartsWith('<svg', $icon);
         $this->assertSame(config('form_components.icons.time'), $icon);
     }
