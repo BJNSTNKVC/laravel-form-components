@@ -10,15 +10,13 @@ use Illuminate\View\Component;
 class Base extends Component
 {
     /**
-     * HTTP method the form submits with.
-     */
-    public readonly string $method;
-
-    /**
      * Create a new component instance.
+     *
+     * @param  string  $method  HTTP method the form submits with.
      */
-    public function __construct(string $method = 'POST')
-    {
+    public function __construct(
+        public string $method = 'POST',
+    ) {
         $this->method = strtoupper($method);
     }
 

@@ -16,73 +16,34 @@ use InvalidArgumentException;
 class DateTime extends Component
 {
     /**
-     * Date and time the input starts with, unless old input exists.
-     */
-    private readonly ?string $value;
-
-    /**
-     * Where the title sits: column, row or floating.
-     */
-    public readonly string $labelType;
-
-    /**
-     * Border style: bottom or full.
-     */
-    public readonly string $border;
-
-    /**
-     * Corners of a full border: squared, rounded-s or rounded.
-     */
-    public readonly string $borderRadius;
-
-    /**
-     * Whether the title takes the error colour when invalid.
-     */
-    public readonly bool $invalidatedTitle;
-
-    /**
-     * Whether the error hides while the input holds a value.
-     */
-    public readonly bool $interactive;
-
-    /**
-     * Whether the icon is shown.
-     */
-    public readonly bool $showIcon;
-
-    /**
-     * Markup of the icon shown beside the date and time.
-     */
-    public readonly string $icon;
-
-    /**
      * Create a new component instance.
+     *
+     * @param  string|null  $name  Name the field submits under, defaulting to its wire:model.
+     * @param  string|null  $id  Id of the input, defaulting to its name.
+     * @param  Htmlable|string|null  $title  Title naming the field, defaulting to its name.
+     * @param  DateTimeInterface|string|null  $value  Date and time the input starts with, unless old input exists.
+     * @param  string|null  $label  Extra classes for the label wrapping the field.
+     * @param  string|null  $labelType  Where the title sits: column, row or floating.
+     * @param  string|null  $border  Border style: bottom or full.
+     * @param  string|null  $borderRadius  Corners of a full border: squared, rounded-s or rounded.
+     * @param  bool|string|null  $invalidatedTitle  Whether the title takes the error colour when invalid.
+     * @param  bool|string|null  $interactive  Whether the error hides while the input holds a value.
+     * @param  bool|string|null  $showIcon  Whether the icon is shown.
+     * @param  string|null  $icon  Markup of the icon shown beside the date and time.
      */
     public function __construct(
-        /**
-         * Name the field submits under, defaulting to its wire:model.
-         */
         private readonly ?string $name = null,
-        /**
-         * Id of the input, defaulting to its name.
-         */
         private readonly ?string $id = null,
-        /**
-         * Title naming the field, defaulting to its name.
-         */
         private readonly Htmlable|string|null $title = null,
-        DateTimeInterface|string|null $value = null,
-        /**
-         * Extra classes for the label wrapping the field.
-         */
+        private DateTimeInterface|string|null $value = null,
         public readonly ?string $label = null,
-        ?string $labelType = null,
-        ?string $border = null,
-        ?string $borderRadius = null,
-        bool|string|null $invalidatedTitle = null,
-        bool|string|null $interactive = null,
-        bool|string|null $showIcon = null,
-        ?string $icon = null,
+        public ?string $labelType = null,
+        public ?string $border = null,
+        public ?string $borderRadius = null,
+        public bool|string|null $invalidatedTitle = null,
+        public bool|string|null $interactive = null,
+        public bool|string|null $showIcon = null,
+        public ?string $icon = null,
     ) {
         $this->value = $value ? Carbon::parse($value)->toDateTimeLocalString() : null;
         $this->labelType = $labelType ?: config()->string('form_components.label_type');

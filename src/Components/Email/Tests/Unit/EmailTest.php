@@ -200,6 +200,7 @@ class EmailTest extends TestCase
     {
         $icon = (new Email('email'))->icon;
 
+        $this->assertIsString($icon);
         $this->assertStringStartsWith('<svg', $icon);
         $this->assertSame(config('form_components.icons.email'), $icon);
     }

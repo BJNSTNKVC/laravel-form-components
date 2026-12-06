@@ -190,6 +190,7 @@ class FileTest extends TestCase
     {
         $icon = (new File('photo'))->icon;
 
+        $this->assertIsString($icon);
         $this->assertStringStartsWith('<svg', $icon);
         $this->assertSame(config('form_components.icons.file'), $icon);
     }
